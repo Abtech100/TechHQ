@@ -1,0 +1,6 @@
+{
+    "mdb.mcp.server": "autoStartEnabled",
+    "mongodbLanguageServer.trace.server": {
+        
+    }
+}
