@@ -44,7 +44,7 @@ const userSchema = new mongoose.Schema(
     },
     avatarColor: {
       type: String,
-      default: '#00e5ff'
+      default: '#09541e'
     },
     isVerified: {
       type: Boolean,

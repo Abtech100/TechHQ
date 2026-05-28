@@ -6,6 +6,7 @@
 
 const User = require('../auth/auth.model');
 const Post = require('../posts/posts.model');
+const User = require("../models/User");
 
 /**
  * Get user profile
@@ -220,4 +221,32 @@ exports.followUser = async (req, res) => {
       message: error.message || 'Failed to follow user'
     });
   }
+};
+
+exports.getUsers = async (req, res) => {
+  const users = await User.find();
+  res.json(users);
+};
+
+exports.createUser = async (req, res) => {
+  const user = await User.create(req.body);
+  res.status(201).json(user);
+};
+
+exports.updateUser = async (req, res) => {
+  const updated = await User.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    { new: true }
+  );
+
+  res.json(updated);
+};
+
+exports.deleteUser = async (req, res) => {
+  await User.findByIdAndDelete(req.params.id);
+
+  res.json({
+    message: "User deleted"
+  });
 };

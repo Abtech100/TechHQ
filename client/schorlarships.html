@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarships — Tech HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070f;--bg2:#0c0c1c;--bg-card:rgba(255,255,255,0.03);
+  --accent:#00e5ff;--accent-dim:rgba(0,229,255,0.08);
+  --pink:#ff2d78;--green:#00ff88;--purple:#7c3aed;--amber:#f59e0b;
+  --text:#dde6ff;--text2:#7a8ba0;--text3:#3d4f66;
+  --border:rgba(0,229,255,0.12);--border2:rgba(0,229,255,0.32);
+  --nav:68px;
+}
+[data-theme="light"]{--bg:#f0f4ff;--bg2:#e4eaf8;--bg-card:rgba(0,40,120,0.045);--accent:#007acc;--accent-dim:rgba(0,122,204,0.09);--pink:#d0145a;--green:#006e38;--purple:#5a22cc;--amber:#b45309;--text:#0d1117;--text2:#4a5a72;--text3:#8899b0;--border:rgba(0,122,204,0.18);--border2:rgba(0,122,204,0.42)}
+[data-theme="light"] nav{background:rgba(240,244,255,0.94)}
+[data-theme="light"] .s-card,[data-theme="light"] .sch-card{background:rgba(255,255,255,0.72)}
+[data-theme="light"] footer{background:var(--bg2)}
+[data-theme="light"] .modal-inner{background:#e8eeff}
+[data-theme="light"] .modal-overlay{background:rgba(190,205,240,0.78)}
+[data-theme="light"] .filter-pill.active{background:var(--accent);color:#fff}
+[data-theme="light"] .tag{background:rgba(0,0,80,0.05)}
+[data-theme="light"] .form-ctrl{background:rgba(255,255,255,0.85);color:var(--text)}
+[data-theme="light"] .form-ctrl option{background:#e8eeff}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;padding-left:var(--sidebar-width);padding-top:var(--nav);transition:background .3s,color .3s,padding-left .3s,padding-top .3s}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-right:1px solid var(--border);z-index:1000;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:1.5rem 1rem;gap:1.5rem;overflow:hidden}
+.logo{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:0 0 24px rgba(0,229,255,.45);flex-shrink:0;cursor:pointer;margin-bottom:1rem}
+.logo span{color:var(--pink)}
+.nav-links{display:flex;flex-direction:column;gap:.35rem;width:100%}
+.nav-link{display:block;padding:.85rem 1rem;border-radius:10px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all .2s;border:1px solid transparent;width:100%;text-decoration:none}
+.nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-dim);border-color:var(--border2)}
+.topbar{position:fixed;top:0;left:var(--sidebar-width);right:0;height:var(--nav);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:999;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1.5rem;}
+.menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);color:var(--text2);font-size:1.3rem;cursor:pointer;transition:all .22s;flex-shrink:0}
+.menu-btn:hover{border-color:var(--border2);color:var(--accent);background:var(--accent-dim)}
+.topbar-actions{display:flex;align-items:center;gap:.85rem;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.search-wrap{position:relative;width:220px;min-width:180px}
+.search-wrap svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%)}
+.search-input{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:100%;outline:none;transition:all .2s}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 12px rgba(0,229,255,.12)}
+.search-input::placeholder{color:var(--text3)}
+.btn-post{background:var(--accent);color:#050510;font-family:'Oxanium',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.1em;padding:.65rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
+.btn-post:hover{box-shadow:0 0 24px rgba(0,229,255,.45);transform:translateY(-1px)}
+
+.btn-primary{background:var(--green);color:#040f08;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.1em;padding:.45rem 1.25rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
+.btn-primary:hover{box-shadow:0 0 24px rgba(0,255,136,.4);transform:translateY(-1px)}
+
+/* PAGE HEADER */
+.page-header{padding:calc(var(--nav) + 3rem) 2rem 0;max-width:1400px;margin:0 auto}
+.page-hero{background:linear-gradient(135deg,rgba(0,255,136,.06) 0%,rgba(0,229,255,.04) 50%,transparent 100%);border:1px solid rgba(0,255,136,.15);border-radius:20px;padding:2.5rem 2.5rem 2rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,255,136,.08) 0%,transparent 70%);pointer-events:none}
+.page-hero-label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.page-hero h1{font-family:'Oxanium',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.75rem}
+.page-hero h1 span{color:var(--green);text-shadow:0 0 30px rgba(0,255,136,.3)}
+.page-hero p{color:var(--text2);font-size:1rem;max-width:580px;line-height:1.75;margin-bottom:1.5rem}
+.hero-stats-row{display:flex;gap:2rem;flex-wrap:wrap}
+.hstat{text-align:left}
+.hstat-num{font-family:'Oxanium',sans-serif;font-size:1.65rem;font-weight:800;line-height:1}
+.hstat-num.green{color:var(--green)}
+.hstat-num.cyan{color:var(--accent)}
+.hstat-num.amber{color:var(--amber)}
+.hstat-label{font-size:.68rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-top:.15rem}
+
+/* LAYOUT */
+.page-wrap{max-width:1400px;margin:0 auto;padding:2rem 1.5rem;display:grid;grid-template-columns:260px 1fr;gap:1.5rem}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:calc(var(--nav)+1rem);height:fit-content;display:flex;flex-direction:column;gap:1rem}
+.s-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.25rem}
+.s-head{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.filter-pill{display:flex;align-items:center;justify-content:space-between;padding:.5rem .85rem;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:.22rem;border:1px solid transparent;font-weight:600;font-size:.875rem;color:var(--text2);width:100%;background:none;text-align:left}
+.filter-pill:hover{color:var(--text);background:rgba(0,255,136,.07);border-color:rgba(0,255,136,.18)}
+.filter-pill.active{color:var(--green);background:rgba(0,255,136,.1);border-color:rgba(0,255,136,.28)}
+.pill-count{font-size:.68rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
+.range-label{font-size:.78rem;color:var(--text2);margin-bottom:.4rem;font-weight:600}
+.range-input{width:100%;accent-color:var(--green);margin-bottom:.35rem}
+.range-val{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--green)}
+.tag{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all .2s;font-family:'IBM Plex Mono',monospace;display:inline-block;margin:.18rem .15rem}
+.tag:hover{border-color:var(--green);color:var(--green)}
+
+/* MAIN CONTENT */
+.main-content{min-width:0}
+.toolbar{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.toolbar-title{font-family:'Oxanium',sans-serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem;flex:1}
+.toolbar-title::before{content:'';width:3px;height:18px;background:var(--green);border-radius:2px;box-shadow:0 0 8px var(--green);flex-shrink:0}
+.sort-select{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .8rem;color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.82rem;outline:none;cursor:pointer;transition:all .2s;appearance:none;padding-right:1.8rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2300e5ff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center}
+.sort-select:focus{border-color:var(--green)}
+.sort-select option{background:#0c0c1e}
+.search-bar{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:220px;outline:none;transition:all .2s}
+.search-bar:focus{border-color:var(--green);box-shadow:0 0 12px rgba(0,255,136,.1)}
+.search-bar::placeholder{color:var(--text3)}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+
+/* SCHOLARSHIP CARD */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.2rem}
+.sch-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all .28s;cursor:pointer;position:relative;overflow:hidden;animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sch-card:hover{border-color:rgba(0,255,136,.32);background:rgba(0,255,136,.025);transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 28px rgba(0,255,136,.05)}
+.sch-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:opacity .25s}
+.sch-card:hover::after{opacity:1}
+.sch-card.featured{border-color:rgba(0,255,136,.3);background:linear-gradient(135deg,rgba(0,255,136,.05),rgba(0,229,255,.03))}
+.sch-card.featured::after{opacity:1}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:.75rem}
+.org-logo{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;border:1px solid var(--border)}
+.card-badges{display:flex;gap:.4rem;flex-wrap:wrap}
+.badge{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .55rem;border-radius:4px;border:1px solid;font-weight:500;white-space:nowrap}
+.badge-open{color:var(--green);border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.07)}
+.badge-closing{color:var(--amber);border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.07)}
+.badge-closed{color:var(--text3);border-color:var(--border);background:rgba(255,255,255,.03)}
+.badge-featured{color:var(--accent);border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.07)}
+.badge-fullride{color:var(--pink);border-color:rgba(255,45,120,.3);background:rgba(255,45,120,.07)}
+.sch-title{font-family:'Oxanium',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.5rem;line-height:1.4}
+.sch-org{font-size:.82rem;color:var(--text2);margin-bottom:.85rem;font-weight:600}
+.sch-details{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1rem}
+.detail-item{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem}
+[data-theme="light"] .detail-item{background:rgba(0,0,80,.04)}
+.detail-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:.2rem}
+.detail-val{font-size:.9rem;font-weight:700;color:var(--text)}
+.detail-val.green{color:var(--green)}
+.detail-val.amber{color:var(--amber)}
+.deadline-bar{margin-bottom:1rem}
+.deadline-label{font-size:.72rem;color:var(--text2);margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:center}
+.deadline-label span{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--amber)}
+.progress-track{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;transition:width .6s ease;background:linear-gradient(90deg,var(--green),var(--accent))}
+.progress-fill.warn{background:linear-gradient(90deg,var(--amber),var(--pink))}
+.sch-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1rem}
+.card-footer{display:flex;align-items:center;gap:.75rem;padding-top:.9rem;border-top:1px solid var(--border)}
+.btn-apply{flex:1;background:var(--green);color:#040f08;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.08em;padding:.55rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
+.btn-apply:hover{box-shadow:0 0 20px rgba(0,255,136,.4)}
+.btn-save{width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;flex-shrink:0}
+.btn-save:hover,.btn-save.saved{border-color:var(--amber);color:var(--amber)}
+.btn-share{width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
+.btn-share:hover{border-color:var(--accent);color:var(--accent)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,5,16,.88);backdrop-filter:blur(12px);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-inner{background:#0c0c1e;border:1px solid rgba(0,255,136,.28);border-radius:18px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 0 70px rgba(0,255,136,.1);animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-head{padding:1.4rem 1.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;z-index:1}
+.modal-ttl{font-family:'Oxanium',sans-serif;font-size:1.15rem;font-weight:700;color:var(--green)}
+.modal-x{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:1rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.modal-x:hover{border-color:var(--pink);color:var(--pink)}
+.modal-body{padding:1.5rem 1.75rem}
+.modal-org-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding:1rem;background:rgba(0,255,136,.04);border:1px solid rgba(0,255,136,.12);border-radius:10px}
+.modal-org-logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:rgba(255,255,255,.06)}
+.modal-org-info h3{font-family:'Oxanium',sans-serif;font-size:1rem;font-weight:700;color:var(--text)}
+.modal-org-info p{font-size:.82rem;color:var(--text2)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+.info-cell{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem}
+[data-theme="light"] .info-cell{background:rgba(0,0,80,.04)}
+.info-cell-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem}
+.info-cell-val{font-size:.95rem;font-weight:700;color:var(--text)}
+.info-cell-val.green{color:var(--green)}
+.info-cell-val.amber{color:var(--amber)}
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem;margin-top:1.2rem}
+.req-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.req-list li{font-size:.9rem;color:var(--text2);display:flex;align-items:flex-start;gap:.6rem;line-height:1.5}
+.req-list li::before{content:'→';color:var(--green);font-family:'IBM Plex Mono',monospace;font-size:.78rem;margin-top:.15rem;flex-shrink:0}
+.modal-desc{font-size:.92rem;color:var(--text2);line-height:1.75}
+.modal-foot{padding:1rem 1.75rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.75rem}
+.btn-apply-full{flex:1;background:var(--green);color:#040f08;font-family:'Oxanium',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:.08em;padding:.65rem;border-radius:10px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
+.btn-apply-full:hover{box-shadow:0 0 24px rgba(0,255,136,.45)}
+.btn-modal-cancel{padding:.65rem 1.2rem;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.9rem;cursor:pointer;transition:all .2s}
+.btn-modal-cancel:hover{border-color:var(--border2);color:var(--text)}
+
+/* EMPTY / LOADING */
+.empty{text-align:center;padding:4rem 2rem;color:var(--text3);font-family:'IBM Plex Mono',monospace;font-size:.85rem;grid-column:1/-1}
+.skel{background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:6px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+[data-theme="light"] .skel{background:linear-gradient(90deg,rgba(0,0,50,.06) 25%,rgba(0,0,50,.12) 50%,rgba(0,0,50,.06) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:#0c0c1e;border:1px solid var(--green);border-radius:10px;padding:.85rem 1.4rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 0 32px rgba(0,255,136,.18);z-index:3000;transform:translateY(80px);opacity:0;transition:all .3s ease}
+.toast.show{transform:translateY(0);opacity:1}
+[data-theme="light"] .toast{background:#e8eeff}
+
+/* NOTIFY BANNER */
+.notify-banner{background:linear-gradient(90deg,rgba(0,255,136,.07),rgba(0,229,255,.05));border:1px solid rgba(0,255,136,.18);border-radius:10px;padding:.85rem 1.25rem;display:flex;align-items:center;gap:.85rem;margin-bottom:1.25rem}
+.notify-icon{font-size:1.25rem}
+.notify-text{font-size:.875rem;color:var(--text2);flex:1}
+.notify-text strong{color:var(--text)}
+.btn-notify{padding:.38rem 1rem;border-radius:6px;background:var(--green);color:#040f08;font-family:'Oxanium',sans-serif;font-size:.75rem;font-weight:800;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;transition:all .2s}
+.btn-notify:hover{box-shadow:0 0 16px rgba(0,255,136,.35)}
+
+/* PAGINATION */
+.pagination{display:flex;justify-content:center;gap:.5rem;margin-top:2rem;flex-wrap:wrap}
+.page-btn{padding:.45rem .9rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:'Oxanium',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s}
+.page-btn:hover,.page-btn.active{border-color:var(--green);color:var(--green);background:rgba(0,255,136,.07)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);margin-top:5rem;padding:2.5rem 2rem;text-align:center}
+.footer-logo{font-family:'Oxanium',sans-serif;font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-bottom:.5rem}
+.footer-logo span{color:var(--pink)}
+.footer-sub{font-size:.82rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
+.footer-link{font-size:.8rem;color:var(--text2);cursor:pointer;transition:color .2s;text-decoration:none}
+.footer-link:hover{color:var(--accent)}
+
+@media(max-width:900px){.page-wrap{grid-template-columns:1fr}.sidebar{position:static}}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav id="navmenu">
+  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span> HQ</span></div>
+  <div class="nav-links">
+    <a class="nav-link" href="TechHQ.html">Home</a>
+    <a class="nav-link" href="TechHQ.html">Tech News</a>
+    <a class="nav-link active" href="scholarships.html">Scholarships</a>
+    <a class="nav-link" href="hackathons.html">Hackathons</a>
+    <a class="nav-link" href="learning.html">Learning</a>
+    <a class="nav-link" href="TechHQ.html">Community</a>
+  </div>
+</nav>
+<header class="topbar">
+  <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <div class="topbar-actions">
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="btn-primary" onclick="showToast('Set up alerts in your profile settings','🔔')">🔔 Get Alerts</button>
+  </div>
+</header>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-hero">
+    <div class="page-hero-label"><span class="live-dot"></span>Updated daily — Scholarships & Grants</div>
+    <h1>Find Your <span>Scholarship</span><br>Fund Your Future</h1>
+    <p>Hundreds of scholarships, grants, and fellowships for tech students and professionals across Africa and beyond. Filter by amount, deadline, field, or eligibility.</p>
+    <div class="hero-stats-row">
+      <div class="hstat"><div class="hstat-num green" id="stat-open">340+</div><div class="hstat-label">Open Now</div></div>
+      <div class="hstat"><div class="hstat-num cyan">$12M+</div><div class="hstat-label">Total Award Value</div></div>
+      <div class="hstat"><div class="hstat-num amber" id="stat-closing">28</div><div class="hstat-label">Closing This Week</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="s-card">
+      <div class="s-head">// Filter by Status</div>
+      <button class="filter-pill active" onclick="setFilter('all',this)">All Scholarships<span class="pill-count" id="fc-all">—</span></button>
+      <button class="filter-pill" onclick="setFilter('open',this)">🟢 Open Now<span class="pill-count" id="fc-open">—</span></button>
+      <button class="filter-pill" onclick="setFilter('closing',this)">🟡 Closing Soon<span class="pill-count" id="fc-closing">—</span></button>
+      <button class="filter-pill" onclick="setFilter('fullride',this)">💰 Full Ride<span class="pill-count" id="fc-fullride">—</span></button>
+    </div>
+    <div class="s-card">
+      <div class="s-head">// Field of Study</div>
+      <button class="filter-pill" onclick="setFieldFilter('all',this)">All Fields</button>
+      <button class="filter-pill" onclick="setFieldFilter('cs',this)">Computer Science</button>
+      <button class="filter-pill" onclick="setFieldFilter('data',this)">Data Science / AI</button>
+      <button class="filter-pill" onclick="setFieldFilter('cyber',this)">Cybersecurity</button>
+      <button class="filter-pill" onclick="setFieldFilter('engineering',this)">Engineering</button>
+      <button class="filter-pill" onclick="setFieldFilter('design',this)">UI/UX & Design</button>
+      <button class="filter-pill" onclick="setFieldFilter('business',this)">Tech Business</button>
+    </div>
+    <div class="s-card">
+      <div class="s-head">// Region</div>
+      <button class="filter-pill" onclick="setRegionFilter('all',this)">Global</button>
+      <button class="filter-pill" onclick="setRegionFilter('africa',this)">🌍 Africa</button>
+      <button class="filter-pill" onclick="setRegionFilter('nigeria',this)">🇳🇬 Nigeria</button>
+      <button class="filter-pill" onclick="setRegionFilter('usa',this)">🇺🇸 USA / Canada</button>
+      <button class="filter-pill" onclick="setRegionFilter('europe',this)">🇪🇺 Europe</button>
+    </div>
+    <div class="s-card">
+      <div class="s-head">// Min Award ($)</div>
+      <div class="range-label">Minimum amount: <span class="range-val" id="range-display">$0</span></div>
+      <input class="range-input" type="range" min="0" max="100000" step="1000" value="0" id="amount-range" oninput="setAmountFilter(this.value)">
+    </div>
+    <div class="s-card">
+      <div class="s-head">// Popular Tags</div>
+      <div id="tag-cloud"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <div class="notify-banner">
+      <span class="notify-icon">🎓</span>
+      <div class="notify-text"><strong>7 new scholarships</strong> were added in the last 24 hours. Turn on alerts so you never miss a deadline.</div>
+      <button class="btn-notify" onclick="showToast('Alerts enabled! We\'ll email you new scholarships.','✅')">Enable Alerts</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-title" id="feed-title">All Scholarships</div>
+      <div class="search-wrap">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="search-bar" type="text" placeholder="Search scholarships…" oninput="doSearch(this.value)">
+      </div>
+      <select class="sort-select" onchange="setSort(this.value)">
+        <option value="deadline">Sort: Deadline</option>
+        <option value="amount">Sort: Amount ↑</option>
+        <option value="newest">Sort: Newest</option>
+      </select>
+    </div>
+
+    <div class="cards-grid" id="cards-grid"></div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-inner" id="modal-inner">
+    <div class="modal-head">
+      <div class="modal-ttl" id="modal-title">Scholarship Details</div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn-apply-full" id="modal-apply-btn">Apply Now →</button>
+      <button class="btn-modal-cancel" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<footer>
+  <div class="footer-logo">TECH<span> HQ</span></div>
+  <div class="footer-sub">// Your tech headquarters, all in one place</div>
+  <div class="footer-links">
+    <a class="footer-link" href="techhq.html">Home</a>
+    <a class="footer-link" href="scholarships.html">Scholarships</a>
+    <a class="footer-link" href="hackathons.html">Hackathons</a>
+    <a class="footer-link" href="learning.html">Learning</a>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const SCHOLARSHIPS = [
+  {id:1,title:"Google AI/ML Scholarship 2025",org:"Google LLC",logo:"🔵",amount:50000,currency:"USD",type:"Partial",status:"open",featured:true,deadline:"2025-07-31",opened:"2025-01-15",region:"africa",field:"data",tags:["AI","Machine Learning","Google"],description:"Google's flagship scholarship for African students pursuing studies in AI and Machine Learning. Includes mentorship from Google engineers, access to Google Cloud credits, and a direct internship pathway.",requirements:["Currently enrolled in a BSc/MSc program","GPA of 3.5 or above","African citizenship or permanent resident","Submit 2 reference letters","500-word personal statement"],link:"https://buildyourfuture.withgoogle.com/scholarships"},
+  {id:2,title:"Mastercard Foundation Scholars Program",org:"Mastercard Foundation",logo:"🟠",amount:0,currency:"USD",type:"Full Ride",status:"open",featured:true,deadline:"2025-06-15",opened:"2025-02-01",region:"africa",field:"cs",tags:["Full Ride","Africa","STEM"],description:"Full scholarship covering tuition, accommodation, living expenses, and travel for academically gifted yet economically disadvantaged African students at partner universities worldwide.",requirements:["African citizenship","Demonstrated financial need","Strong academic record","Leadership potential","Between 18–25 years old"],link:"https://mastercardfdn.org/scholars"},
+  {id:3,title:"Microsoft Azure AI Scholarship",org:"Microsoft",logo:"🪟",amount:25000,currency:"USD",type:"Partial",status:"open",featured:false,deadline:"2025-08-20",opened:"2025-03-10",region:"global",field:"data",tags:["Azure","AI","Microsoft","Cloud"],description:"Microsoft's scholarship for students building skills in Azure cloud and artificial intelligence. Recipients receive Azure credits, training resources, and potential internship opportunities.",requirements:["Enrolled in a Computer Science or related program","Demonstrated interest in cloud technologies","Submit project portfolio","Minimum 3.0 GPA"],link:"https://microsoft.com/scholarships"},
+  {id:4,title:"ALX Africa Tech Scholarship",org:"ALX Africa",logo:"🌍",amount:15000,currency:"USD",type:"Partial",status:"open",featured:false,deadline:"2025-06-30",opened:"2025-01-20",region:"africa",field:"cs",tags:["Africa","Software Engineering","ALX"],description:"ALX is offering full and partial scholarships for its flagship software engineering program to talented Africans who cannot afford the program fees.",requirements:["African resident","Age 18–30","High school certificate minimum","Pass online aptitude test","Demonstrate financial need"],link:"https://alxafrica.com"},
+  {id:5,title:"Women Techmakers Scholars Program",org:"Google + WTM",logo:"💜",amount:10000,currency:"USD",type:"Partial",status:"closing",featured:false,deadline:"2025-06-08",opened:"2025-02-14",region:"global",field:"cs",tags:["Women in Tech","Google","Diversity"],description:"The Women Techmakers Scholars Program provides scholarships and community support for women excelling in computer science and technology.",requirements:["Identify as a woman","Enrolled in a tech/CS undergraduate degree","Demonstrated leadership skills","Letter of recommendation","Essay submission"],link:"https://buildyourfuture.withgoogle.com/scholarships/wtm"},
+  {id:6,title:"AfDB-CREA Digital Skills Fellowship",org:"African Development Bank",logo:"🏦",amount:8000,currency:"USD",type:"Fellowship",status:"open",featured:false,deadline:"2025-09-01",opened:"2025-04-01",region:"africa",field:"engineering",tags:["Fellowship","Digital Skills","Africa","Development"],description:"The AfDB fellowship supports young African professionals seeking advanced digital skills training across engineering, data analytics, cybersecurity, and software development.",requirements:["African national","Bachelor's degree minimum","Under 35 years old","3+ years professional experience","English or French proficiency"],link:"https://afdb.org"},
+  {id:7,title:"Cisco Networking Academy Scholarship",org:"Cisco Systems",logo:"🔗",amount:5000,currency:"USD",type:"Partial",status:"open",featured:false,deadline:"2025-10-15",opened:"2025-03-25",region:"global",field:"cyber",tags:["Networking","Cybersecurity","Cisco","CCNA"],description:"Cisco offers scholarships to students pursuing networking and cybersecurity certifications through the Cisco Networking Academy. Covers course fees and exam vouchers.",requirements:["Enrolled in Cisco NetAcad program","Good academic standing","Complete application form","Agree to community service component"],link:"https://netacad.com/scholarships"},
+  {id:8,title:"Meta Immersive Learning Scholarship",org:"Meta (Facebook)",logo:"🌐",amount:20000,currency:"USD",type:"Partial",status:"closing",featured:false,deadline:"2025-06-05",opened:"2025-01-30",region:"global",field:"design",tags:["Meta","AR/VR","Design","Immersive Tech"],description:"Meta's scholarship for students building expertise in AR, VR, and immersive technologies. Winners get funding, hardware kits, and direct mentorship from Meta engineers.",requirements:["Interest in AR/VR development","Enrolled in design/CS/engineering","Submit portfolio or prototype","Written essay on future of immersive tech"],link:"https://scholarships.meta.com"},
+  {id:9,title:"Andela Learning Community Grant",org:"Andela",logo:"🦅",amount:3000,currency:"USD",type:"Grant",status:"open",featured:false,deadline:"2025-11-30",opened:"2025-05-01",region:"africa",field:"cs",tags:["Andela","Africa","Software Dev","Community"],description:"Andela's learning grant supports African developers looking to upskill through structured learning programs, covering course fees and access to the Andela community.",requirements:["Based in Africa","Software development background","Complete skills assessment","Commit to community mentorship"],link:"https://andela.com"},
+  {id:10,title:"Tony Elumelu Foundation Tech Entrepreneurship",org:"Tony Elumelu Foundation",logo:"🦁",amount:5000,currency:"USD",type:"Grant",status:"open",featured:false,deadline:"2025-07-15",opened:"2025-02-20",region:"africa",field:"business",tags:["Entrepreneurship","Nigeria","Africa","Startup"],description:"TEF's entrepreneurship programme supports African tech startup founders with seed capital, mentorship, and network access across the continent.",requirements:["African entrepreneur","Tech-enabled business idea","Age 18–35","Registered or planned business","Online application and business plan"],link:"https://tonyelumelufoundation.org"},
+  {id:11,title:"IBM SkillsBuild Scholarship",org:"IBM",logo:"🔷",amount:12000,currency:"USD",type:"Partial",status:"open",featured:false,deadline:"2025-08-31",opened:"2025-03-15",region:"global",field:"data",tags:["IBM","Data Science","Cloud","AI"],description:"IBM offers scholarships in partnership with universities for students pursuing cloud computing, data science, and AI certifications through IBM SkillsBuild.",requirements:["Currently enrolled student","Interest in cloud/AI","Complete IBM SkillsBuild courses","Recommendation from faculty"],link:"https://skillsbuild.org"},
+  {id:12,title:"Flutterwave Future of Payments Scholarship",org:"Flutterwave",logo:"🌊",amount:7500,currency:"USD",type:"Partial",status:"closing",featured:false,deadline:"2025-06-10",opened:"2025-04-10",region:"africa",field:"business",tags:["Fintech","Nigeria","Payments","Africa"],description:"Flutterwave's scholarship for African students pursuing degrees related to fintech, payments systems, and digital financial services.",requirements:["Nigerian or African citizen","BSc/MSc in finance, CS, or engineering","Demonstrated interest in fintech","Short essay on the future of payments in Africa"],link:"https://flutterwave.com/ng/scholarships"},
+];
+
+// ── STATE ─────────────────────────────────────────────────────
+let filter='all', fieldFilter='all', regionFilter='all', searchQuery='', sortBy='deadline', minAmount=0;
+const saved = new Set();
+const PAGE_SIZE = 9;
+let currentPage = 1;
+
+// ── FILTERING + SORTING ───────────────────────────────────────
+function getFiltered(){
+  return SCHOLARSHIPS.filter(s=>{
+    if(filter==='open'     && s.status!=='open')     return false;
+    if(filter==='closing'  && s.status!=='closing')  return false;
+    if(filter==='fullride' && s.type!=='Full Ride')  return false;
+    if(fieldFilter!=='all' && s.field!==fieldFilter) return false;
+    if(regionFilter!=='all'&& s.region!==regionFilter&&s.region!=='global') return false;
+    if(s.amount < minAmount) return false;
+    if(searchQuery){
+      const q=searchQuery.toLowerCase();
+      if(!s.title.toLowerCase().includes(q)&&!s.org.toLowerCase().includes(q)&&!s.tags.some(t=>t.toLowerCase().includes(q))) return false;
+    }
+    return true;
+  }).sort((a,b)=>{
+    if(sortBy==='deadline') return new Date(a.deadline)-new Date(b.deadline);
+    if(sortBy==='amount')   return b.amount-a.amount;
+    if(sortBy==='newest')   return new Date(b.opened)-new Date(a.opened);
+    return 0;
+  });
+}
+
+function daysLeft(dateStr){
+  const d=Math.ceil((new Date(dateStr)-Date.now())/(1000*60*60*24));
+  return d;
+}
+
+function deadlineProgress(opened,deadline){
+  const total=new Date(deadline)-new Date(opened);
+  const elapsed=Date.now()-new Date(opened);
+  return Math.max(0,Math.min(100,100-(elapsed/total*100)));
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function renderCards(){
+  const data=getFiltered();
+  const grid=document.getElementById('cards-grid');
+  const start=(currentPage-1)*PAGE_SIZE, end=start+PAGE_SIZE;
+  const pageData=data.slice(start,end);
+
+  updateCounts(data);
+
+  if(!pageData.length){
+    grid.innerHTML='<div class="empty">🎓 No scholarships match your filters.<br><span style="font-size:.75rem;margin-top:.5rem;display:block">Try clearing some filters to see more results.</span></div>';
+    document.getElementById('pagination').innerHTML='';
+    return;
+  }
+
+  grid.innerHTML = pageData.map((s,i)=>{
+    const days=daysLeft(s.deadline);
+    const warn=days<=14;
+    const prog=deadlineProgress(s.opened,s.deadline);
+    const statusBadge = s.status==='open'?'<span class="badge badge-open">Open</span>':s.status==='closing'?'<span class="badge badge-closing">Closing Soon</span>':'<span class="badge badge-closed">Closed</span>';
+    const typeBadge   = s.type==='Full Ride'?'<span class="badge badge-fullride">Full Ride</span>':s.type==='Fellowship'?'<span class="badge badge-featured">Fellowship</span>':s.type==='Grant'?'<span class="badge badge-featured">Grant</span>':'';
+    const amtDisplay  = s.amount===0?'Full Ride':'$'+s.amount.toLocaleString();
+    return `<div class="sch-card ${s.featured?'featured':''}" style="animation-delay:${i*0.06}s" onclick="openModal(${s.id})">
+      <div class="card-top">
+        <div class="org-logo">${s.logo}</div>
+        <div class="card-badges">${statusBadge}${s.featured?'<span class="badge badge-featured">★ Featured</span>':''}${typeBadge}</div>
+      </div>
+      <div class="sch-title">${s.title}</div>
+      <div class="sch-org">${s.org}</div>
+      <div class="sch-details">
+        <div class="detail-item">
+          <div class="detail-label">Award</div>
+          <div class="detail-val green">${amtDisplay}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Region</div>
+          <div class="detail-val">${s.region==='global'?'🌐 Global':'🌍 '+s.region.charAt(0).toUpperCase()+s.region.slice(1)}</div>
+        </div>
+      </div>
+      <div class="deadline-bar">
+        <div class="deadline-label">Deadline: ${new Date(s.deadline).toDateString()}<span>${warn&&days>0?'⚠️ '+days+' days left':days<=0?'Closed':days+' days left'}</span></div>
+        <div class="progress-track"><div class="progress-fill ${warn?'warn':''}" style="width:${prog}%"></div></div>
+      </div>
+      <div class="sch-tags">${s.tags.slice(0,3).map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
+      <div class="card-footer">
+        <button class="btn-apply" onclick="event.stopPropagation();applyNow(${s.id})">Apply Now →</button>
+        <button class="btn-save ${saved.has(s.id)?'saved':''}" id="save-${s.id}" onclick="event.stopPropagation();toggleSave(${s.id})" title="Save">${saved.has(s.id)?'★':'☆'}</button>
+        <button class="btn-share" onclick="event.stopPropagation();shareItem('${s.title.replace(/'/g,"\\'")}')">↗</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  renderPagination(data.length);
+}
+
+function updateCounts(data){
+  document.getElementById('fc-all').textContent     = SCHOLARSHIPS.length;
+  document.getElementById('fc-open').textContent    = SCHOLARSHIPS.filter(s=>s.status==='open').length;
+  document.getElementById('fc-closing').textContent = SCHOLARSHIPS.filter(s=>s.status==='closing').length;
+  document.getElementById('fc-fullride').textContent= SCHOLARSHIPS.filter(s=>s.type==='Full Ride').length;
+  document.getElementById('stat-open').textContent  = SCHOLARSHIPS.filter(s=>s.status==='open').length+'+';
+  document.getElementById('stat-closing').textContent= SCHOLARSHIPS.filter(s=>s.status==='closing').length;
+}
+
+function renderPagination(total){
+  const pages=Math.ceil(total/PAGE_SIZE);
+  if(pages<=1){document.getElementById('pagination').innerHTML='';return;}
+  let html='';
+  for(let i=1;i<=pages;i++){
+    html+=`<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  document.getElementById('pagination').innerHTML=html;
+}
+
+function goPage(p){currentPage=p;renderCards();window.scrollTo({top:document.querySelector('.page-wrap').offsetTop-80,behavior:'smooth'});}
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal(id){
+  const s=SCHOLARSHIPS.find(x=>x.id===id); if(!s) return;
+  const days=daysLeft(s.deadline);
+  document.getElementById('modal-title').textContent='🎓 '+s.title;
+  document.getElementById('modal-body').innerHTML=`
+    <div class="modal-org-row">
+      <div class="modal-org-logo">${s.logo}</div>
+      <div class="modal-org-info"><h3>${s.org}</h3><p>${s.type} · ${s.region==='global'?'Global':s.region.charAt(0).toUpperCase()+s.region.slice(1)}</p></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-label">Award Amount</div><div class="info-cell-val green">${s.amount===0?'Full Ride Scholarship':'$'+s.amount.toLocaleString()}</div></div>
+      <div class="info-cell"><div class="info-cell-label">Deadline</div><div class="info-cell-val amber">${new Date(s.deadline).toDateString()}</div></div>
+      <div class="info-cell"><div class="info-cell-label">Days Remaining</div><div class="info-cell-val ${days<=14?'amber':'green'}">${days>0?days+' days':'Closed'}</div></div>
+      <div class="info-cell"><div class="info-cell-label">Field</div><div class="info-cell-val">${s.field.charAt(0).toUpperCase()+s.field.slice(1)}</div></div>
+    </div>
+    <div class="section-label">// Description</div>
+    <div class="modal-desc">${s.description}</div>
+    <div class="section-label">// Requirements</div>
+    <ul class="req-list">${s.requirements.map(r=>`<li>${r}</li>`).join('')}</ul>
+    <div class="section-label">// Tags</div>
+    <div style="margin-top:.35rem">${s.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
+  `;
+  document.getElementById('modal-apply-btn').onclick=()=>applyNow(id);
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function applyNow(id){
+  const s=SCHOLARSHIPS.find(x=>x.id===id);
+  if(s?.link){window.open(s.link,'_blank');}
+  showToast('Opening application portal…','🚀');
+}
+
+function toggleSave(id){
+  if(saved.has(id)){saved.delete(id);showToast('Removed from saved','📌');}
+  else{saved.add(id);showToast('Scholarship saved!','⭐');}
+  renderCards();
+}
+
+function shareItem(title){
+  if(navigator.share)navigator.share({title,url:location.href});
+  else{navigator.clipboard.writeText(location.href);showToast('Link copied!','📋');}
+}
+
+// ── FILTERS ───────────────────────────────────────────────────
+function setFilter(f,el){
+  filter=f; currentPage=1;
+  document.querySelectorAll('.s-card:nth-child(1) .filter-pill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+function setFieldFilter(f,el){
+  fieldFilter=f; currentPage=1;
+  document.querySelectorAll('.s-card:nth-child(2) .filter-pill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+function setRegionFilter(r,el){
+  regionFilter=r; currentPage=1;
+  document.querySelectorAll('.s-card:nth-child(3) .filter-pill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+function setAmountFilter(v){
+  minAmount=Number(v);
+  document.getElementById('range-display').textContent='$'+Number(v).toLocaleString();
+  currentPage=1; renderCards();
+}
+let searchT;
+function doSearch(v){clearTimeout(searchT);searchT=setTimeout(()=>{searchQuery=v;currentPage=1;renderCards();},350);}
+function setSort(v){sortBy=v;currentPage=1;renderCards();}
+
+// ── TAGS ──────────────────────────────────────────────────────
+function renderTags(){
+  const allTags=[...new Set(SCHOLARSHIPS.flatMap(s=>s.tags))].slice(0,16);
+  document.getElementById('tag-cloud').innerHTML=allTags.map(t=>`<span class="tag" onclick="searchQuery='${t}';doSearch('${t}')">#${t}</span>`).join('');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg,icon='✅'){
+  document.getElementById('toast-msg').textContent=msg;
+  document.getElementById('toast-icon').textContent=icon;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ── THEME ─────────────────────────────────────────────────────
+function toggleTheme(){
+  const r=document.documentElement,isL=r.getAttribute('data-theme')==='light';
+  r.setAttribute('data-theme',isL?'dark':'light');
+  document.getElementById('theme-btn').textContent=isL?'🌙':'☀️';
+  localStorage.setItem('techhq-theme',isL?'dark':'light');
+}
+(function(){const s=localStorage.getItem('techhq-theme');if(s==='light'){document.documentElement.setAttribute('data-theme','light');document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('theme-btn');if(b)b.textContent='☀️';})}})();
+
+// ── INIT ──────────────────────────────────────────────────────
+renderCards();
+renderTags();
+</script>
+</body>
+</html>

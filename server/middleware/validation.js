@@ -71,12 +71,13 @@ exports.validatePost = [
     .withMessage('Invalid category'),
   
   body('tags.*')
+    .optional({ checkFalsy: true })
     .trim()
     .isLength({ min: 1, max: 50 })
     .withMessage('Each tag must be between 1 and 50 characters'),
   
   body('sourceUrl')
-    .optional()
+    .optional({ checkFalsy: true })
     .trim()
     .isURL()
     .withMessage('Invalid URL format')

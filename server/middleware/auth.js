@@ -72,3 +72,33 @@ exports.requireModerator = (req, res, next) => {
   }
   next();
 };
+
+const verifyAdmin = (req, res, next) => {
+  try {
+    const token = req.headers.authorization;
+
+    if (!token) {
+      return res.status(401).json({
+        message: "Access denied"
+      });
+    }
+
+    const verified = jwt.verify(token, process.env.JWT_SECRET);
+
+    if (verified.role !== "admin") {
+      return res.status(403).json({
+        message: "Admins only"
+      });
+    }
+
+    req.user = verified;
+
+    next();
+  } catch (error) {
+    res.status(401).json({
+      message: "Invalid token"
+    });
+  }
+};
+
+module.exports = verifyAdmin;

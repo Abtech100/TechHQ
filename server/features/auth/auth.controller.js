@@ -3,10 +3,12 @@
  * User registration, login, and token management
  * Location: server/features/auth/
  */
-
+const bcrypt = require("bcryptjs");
+const Admin = require("../models/Admin");
 const User = require('./auth.model');
 const jwt = require('jsonwebtoken');
 const { AVATAR_COLORS, TOKEN_EXPIRY } = require('../shared/constants/constants');
+
 
 // Generate JWT token
 const generateToken = (userId, role) => {
@@ -76,10 +78,7 @@ exports.register = async (req, res) => {
   }
 };
 
-/**
- * User login
- * POST /api/auth/login
- */
+
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -120,6 +119,87 @@ exports.login = async (req, res) => {
       status: 'error',
       message: error.message || 'Login failed'
     });
+  }
+};
+
+exports.registerAdmin = async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    const existingAdmin = await Admin.findOne({ email });
+    if (existingAdmin) {
+      return res.status(400).json({
+        message: 'Admin already exists'
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const admin = await Admin.create({
+      name,
+      email,
+      password: hashedPassword
+    });
+
+    res.status(201).json({
+      status: 'success',
+      message: 'Admin registered successfully',
+      data: {
+        id: admin._id,
+        name: admin.name,
+        email: admin.email
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: error.message || 'Admin registration failed'
+    });
+  }
+};
+
+exports.loginAdmin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const admin = await Admin.findOne({ email });
+
+    if (!admin) {
+      return res.status(404).json({
+        message: "Admin not found"
+      });
+    }
+
+    const validPassword = await bcrypt.compare(
+      password,
+      admin.password
+    );
+
+    if (!validPassword) {
+      return res.status(400).json({
+        message: "Invalid credentials"
+      });
+    }
+
+    const token = jwt.sign(
+      {
+        id: admin._id,
+        role: admin.role
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.json({
+      token,
+      admin: {
+        id: admin._id,
+        name: admin.name,
+        email: admin.email
+      }
+    });
+  } catch (error) {
+    res.status(500).json(error);
   }
 };
 

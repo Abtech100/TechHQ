@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hackathons — Tech HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070f;--bg2:#0c0c1c;--bg-card:rgba(255,255,255,0.03);
+  --accent:#00e5ff;--accent-dim:rgba(0,229,255,0.08);
+  --pink:#ff2d78;--green:#00ff88;--purple:#7c3aed;--amber:#f59e0b;
+  --text:#dde6ff;--text2:#7a8ba0;--text3:#3d4f66;
+  --border:rgba(0,229,255,0.12);--border2:rgba(0,229,255,0.32);
+  --nav:68px;
+}
+[data-theme="light"]{--bg:#f0f4ff;--bg2:#e4eaf8;--bg-card:rgba(0,40,120,0.045);--accent:#007acc;--accent-dim:rgba(0,122,204,0.09);--pink:#d0145a;--green:#006e38;--purple:#5a22cc;--amber:#b45309;--text:#0d1117;--text2:#4a5a72;--text3:#8899b0;--border:rgba(0,122,204,0.18);--border2:rgba(0,122,204,0.42)}
+[data-theme="light"] nav{background:rgba(240,244,255,0.94)}
+[data-theme="light"] .s-card,[data-theme="light"] .hack-card,[data-theme="light"] .countdown-block{background:rgba(255,255,255,0.72)}
+[data-theme="light"] footer{background:var(--bg2)}
+[data-theme="light"] .modal-inner{background:#e8eeff}
+[data-theme="light"] .modal-overlay{background:rgba(190,205,240,0.78)}
+[data-theme="light"] .tag{background:rgba(0,0,80,0.05)}
+[data-theme="light"] .timer-box{background:rgba(0,0,80,.06);border-color:rgba(255,45,120,.2)}
+[data-theme="light"] .track-chip{background:rgba(0,0,80,.05)}
+[data-theme="light"] .detail-item{background:rgba(0,0,80,.04)}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;padding-left:var(--sidebar-width);padding-top:var(--nav);transition:background .3s,color .3s,padding-left .3s,padding-top .3s}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--pink);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-right:1px solid var(--border);z-index:1000;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:1.5rem 1rem;gap:1.5rem;overflow:hidden}
+.logo{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:0 0 24px rgba(0,229,255,.45);flex-shrink:0;cursor:pointer;margin-bottom:1rem}
+.logo span{color:var(--pink)}
+.nav-links{display:flex;flex-direction:column;gap:.35rem;width:100%}
+.nav-link{display:block;padding:.85rem 1rem;border-radius:10px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all .2s;border:1px solid transparent;width:100%;text-decoration:none}
+.nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-dim);border-color:var(--border2)}
+.topbar{position:fixed;top:0;left:var(--sidebar-width);right:0;height:var(--nav);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:999;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1.5rem;}
+.menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);color:var(--text2);font-size:1.3rem;cursor:pointer;transition:all .22s;flex-shrink:0}
+.menu-btn:hover{border-color:var(--border2);color:var(--accent);background:var(--accent-dim)}
+.topbar-actions{display:flex;align-items:center;gap:.85rem;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.search-wrap{position:relative;width:220px;min-width:180px}
+.search-wrap svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%)}
+.search-input{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:100%;outline:none;transition:all .2s}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 12px rgba(0,229,255,.12)}
+.search-input::placeholder{color:var(--text3)}
+.btn-post{background:var(--accent);color:#050510;font-family:'Oxanium',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.1em;padding:.65rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
+.btn-post:hover{box-shadow:0 0 24px rgba(0,229,255,.45);transform:translateY(-1px)}
+
+.btn-pink{background:var(--pink);color:#fff;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.1em;padding:.45rem 1.25rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
+.btn-pink:hover{box-shadow:0 0 22px rgba(255,45,120,.45);transform:translateY(-1px)}
+
+/* PAGE HERO */
+.page-header{padding:calc(var(--nav)+3rem) 2rem 0;max-width:1400px;margin:0 auto}
+.page-hero{background:linear-gradient(135deg,rgba(255,45,120,.07) 0%,rgba(0,229,255,.04) 60%,transparent 100%);border:1px solid rgba(255,45,120,.18);border-radius:20px;padding:2.5rem 2.5rem 2rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.page-hero::before{content:'⚡';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-size:8rem;opacity:.06;pointer-events:none}
+.page-hero-label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.page-hero h1{font-family:'Oxanium',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.75rem}
+.page-hero h1 span{color:var(--pink);text-shadow:0 0 30px rgba(255,45,120,.3)}
+.page-hero p{color:var(--text2);font-size:1rem;max-width:560px;line-height:1.75;margin-bottom:1.5rem}
+.hero-stats-row{display:flex;gap:2rem;flex-wrap:wrap}
+.hstat-num{font-family:'Oxanium',sans-serif;font-size:1.65rem;font-weight:800;line-height:1}
+.hstat-num.pink{color:var(--pink)}
+.hstat-num.amber{color:var(--amber)}
+.hstat-num.green{color:var(--green)}
+.hstat-label{font-size:.68rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-top:.15rem}
+
+/* FEATURED COUNTDOWN */
+.featured-wrap{max-width:1400px;margin:0 auto;padding:0 1.5rem 1.5rem}
+.section-title{font-family:'Oxanium',sans-serif;font-size:.95rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.section-title::before{content:'';width:3px;height:16px;background:var(--pink);border-radius:2px;box-shadow:0 0 8px var(--pink)}
+.countdown-block{background:linear-gradient(135deg,rgba(255,45,120,.07),rgba(0,229,255,.04));border:1px solid rgba(255,45,120,.22);border-radius:16px;padding:1.75rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+.cd-info h2{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:.35rem}
+.cd-info p{color:var(--text2);font-size:.9rem;margin-bottom:.85rem}
+.cd-meta{display:flex;gap:1rem;flex-wrap:wrap}
+.cd-chip{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--pink);border:1px solid rgba(255,45,120,.25);padding:.2rem .6rem;border-radius:4px;background:rgba(255,45,120,.06)}
+.cd-timer{display:flex;gap:.75rem;flex-shrink:0}
+.timer-box{background:rgba(255,45,120,.08);border:1px solid rgba(255,45,120,.22);border-radius:10px;padding:.75rem 1rem;text-align:center;min-width:64px}
+.timer-num{font-family:'Oxanium',sans-serif;font-size:2rem;font-weight:800;color:var(--pink);line-height:1;display:block}
+.timer-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;display:block;margin-top:.2rem}
+
+/* LAYOUT */
+.page-wrap{max-width:1400px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:240px 1fr;gap:1.5rem}
+.sidebar{position:sticky;top:calc(var(--nav)+1rem);height:fit-content;display:flex;flex-direction:column;gap:1rem}
+.s-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.25rem}
+.s-head{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
+.filter-pill{display:flex;align-items:center;justify-content:space-between;padding:.5rem .85rem;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:.22rem;border:1px solid transparent;font-weight:600;font-size:.875rem;color:var(--text2);width:100%;background:none;text-align:left}
+.filter-pill:hover{color:var(--text);background:rgba(255,45,120,.07);border-color:rgba(255,45,120,.2)}
+.filter-pill.active{color:var(--pink);background:rgba(255,45,120,.1);border-color:rgba(255,45,120,.28)}
+.pill-count{font-size:.68rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
+.tag{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all .2s;font-family:'IBM Plex Mono',monospace;display:inline-block;margin:.18rem .15rem}
+.tag:hover{border-color:var(--pink);color:var(--pink)}
+.main-content{min-width:0}
+.toolbar{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.toolbar-title{font-family:'Oxanium',sans-serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem;flex:1}
+.toolbar-title::before{content:'';width:3px;height:18px;background:var(--pink);border-radius:2px;box-shadow:0 0 8px var(--pink)}
+.sort-select{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .8rem;color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.82rem;outline:none;cursor:pointer;transition:all .2s;appearance:none;padding-right:1.8rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ff2d78' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center}
+.sort-select option{background:#0c0c1e}
+.search-bar{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:220px;outline:none;transition:all .2s}
+.search-bar:focus{border-color:var(--pink);box-shadow:0 0 12px rgba(255,45,120,.1)}
+.search-bar::placeholder{color:var(--text3)}
+.search-wrap-bar{position:relative}
+.search-wrap-bar svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+
+/* HACKATHON CARD */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.2rem}
+.hack-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .28s;animation:fadeUp .4s ease both;cursor:pointer}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hack-card:hover{border-color:rgba(255,45,120,.32);transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 28px rgba(255,45,120,.06)}
+.hack-card.featured{border-color:rgba(255,45,120,.3)}
+.card-banner{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;overflow:hidden}
+.card-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(7,7,15,.9))}
+.banner-label{position:absolute;top:.65rem;right:.65rem;z-index:1}
+.card-body{padding:1.25rem}
+.hack-title{font-family:'Oxanium',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.35rem;line-height:1.4}
+.hack-org{font-size:.8rem;color:var(--text2);margin-bottom:.9rem}
+.prize-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem;flex-wrap:wrap}
+.prize-badge{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(255,45,120,.1));border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:.45rem .85rem;font-family:'Oxanium',sans-serif;font-size:.95rem;font-weight:800;color:var(--amber)}
+.mode-badge{font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;padding:.22rem .55rem;border-radius:4px;border:1px solid}
+.mode-online{color:var(--green);border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.07)}
+.mode-hybrid{color:var(--accent);border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.07)}
+.mode-inperson{color:var(--purple);border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.07)}
+.tracks-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.9rem}
+.track-chip{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Mono',monospace}
+.hack-meta-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-bottom:.9rem}
+.meta-cell{text-align:center;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:7px;padding:.45rem .4rem}
+[data-theme="light"] .meta-cell{background:rgba(0,0,80,.04)}
+.meta-label{font-family:'IBM Plex Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.15rem}
+.meta-val{font-size:.82rem;font-weight:700;color:var(--text)}
+.deadline-bar{margin-bottom:1rem}
+.dl-label{font-size:.72rem;color:var(--text2);display:flex;justify-content:space-between;margin-bottom:.38rem}
+.dl-label span{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-size:.68rem}
+.progress-track{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--amber))}
+.card-footer{display:flex;gap:.6rem;padding-top:.9rem;border-top:1px solid var(--border)}
+.btn-register{flex:1;background:var(--pink);color:#fff;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.08em;padding:.52rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
+.btn-register:hover{box-shadow:0 0 20px rgba(255,45,120,.4)}
+.btn-icon{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
+.btn-icon:hover{border-color:var(--pink);color:var(--pink)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,5,16,.88);backdrop-filter:blur(12px);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-inner{background:#0c0c1e;border:1px solid rgba(255,45,120,.28);border-radius:18px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 0 70px rgba(255,45,120,.1);animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-head{padding:1.4rem 1.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;z-index:1}
+.modal-ttl{font-family:'Oxanium',sans-serif;font-size:1.1rem;font-weight:700;color:var(--pink)}
+.modal-x{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:1rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.modal-x:hover{border-color:var(--pink);color:var(--pink)}
+.modal-body{padding:1.5rem 1.75rem}
+.detail-item{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem;margin-bottom:.55rem}
+.detail-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:.25rem}
+.detail-val{font-size:.9rem;font-weight:700;color:var(--text)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.1rem}
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem;margin-top:1.2rem}
+.modal-desc{font-size:.92rem;color:var(--text2);line-height:1.75}
+.req-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.req-list li{font-size:.9rem;color:var(--text2);display:flex;align-items:flex-start;gap:.6rem;line-height:1.5}
+.req-list li::before{content:'→';color:var(--pink);font-family:'IBM Plex Mono',monospace;font-size:.78rem;margin-top:.15rem;flex-shrink:0}
+.modal-foot{padding:1rem 1.75rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.75rem}
+.btn-register-full{flex:1;background:var(--pink);color:#fff;font-family:'Oxanium',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:.08em;padding:.65rem;border-radius:10px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
+.btn-register-full:hover{box-shadow:0 0 24px rgba(255,45,120,.45)}
+.btn-cancel{padding:.65rem 1.2rem;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.9rem;cursor:pointer;transition:all .2s}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:#0c0c1e;border:1px solid var(--pink);border-radius:10px;padding:.85rem 1.4rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 0 32px rgba(255,45,120,.18);z-index:3000;transform:translateY(80px);opacity:0;transition:all .3s ease}
+.toast.show{transform:translateY(0);opacity:1}
+[data-theme="light"] .toast{background:#e8eeff}
+footer{border-top:1px solid var(--border);margin-top:5rem;padding:2.5rem 2rem;text-align:center}
+.footer-logo{font-family:'Oxanium',sans-serif;font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-bottom:.5rem}
+.footer-logo span{color:var(--pink)}
+.footer-sub{font-size:.82rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
+.footer-link{font-size:.8rem;color:var(--text2);cursor:pointer;transition:color .2s;text-decoration:none}
+.footer-link:hover{color:var(--accent)}
+@media(max-width:900px){.page-wrap{grid-template-columns:1fr}.sidebar{position:static}}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}.cd-timer{display:none}.info-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav id="navmenu">
+  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span> HQ</span></div>
+  <div class="nav-links">
+    <a class="nav-link" href="TechHQ.html">Home</a>
+    <a class="nav-link" href="TechHQ.html">Tech News</a>
+    <a class="nav-link" href="scholarships.html">Scholarships</a>
+    <a class="nav-link active" href="hackathons.html">Hackathons</a>
+    <a class="nav-link" href="learning.html">Learning</a>
+    <a class="nav-link" href="TechHQ.html">Community</a>
+  </div>
+</nav>
+<header class="topbar">
+  <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <div class="topbar-actions">
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button class="btn-pink" onclick="showToast('Hackathon submission portal coming soon! 🔥','🔥')">⚡ Submit Hackathon</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="page-header">
+  <div class="page-hero">
+    <div class="page-hero-label"><span class="live-dot"></span>85 Active Hackathons — Updated Daily</div>
+    <h1>Compete. Build.<br><span>Win Big.</span></h1>
+    <p>From solo sprints to global team competitions — find hackathons across Africa and the world, with prizes ranging from certificates to $500,000 cash awards.</p>
+    <div class="hero-stats-row">
+      <div class="hstat"><div class="hstat-num pink">85</div><div class="hstat-label">Active Now</div></div>
+      <div class="hstat"><div class="hstat-num amber">$2.4M+</div><div class="hstat-label">Total Prizes</div></div>
+      <div class="hstat"><div class="hstat-num green">12</div><div class="hstat-label">Ending This Week</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED COUNTDOWN -->
+<div class="featured-wrap">
+  <div class="section-title">⚡ Most Anticipated Hackathon</div>
+  <div class="countdown-block">
+    <div class="cd-info">
+      <h2>🏆 African Dev Cup 2025</h2>
+      <p>Africa's largest developer competition — FinTech, AgriTech, HealthTech, and EdTech tracks. Teams of 2–5. Remote or in-person.</p>
+      <div class="cd-meta">
+        <span class="cd-chip">$100,000 Prize Pool</span>
+        <span class="cd-chip">🌍 Pan-African</span>
+        <span class="cd-chip">Teams 2–5</span>
+        <span class="cd-chip">6-Month Incubation</span>
+      </div>
+    </div>
+    <div class="cd-timer" id="countdown-timer">
+      <div class="timer-box"><span class="timer-num" id="cd-d">--</span><span class="timer-label">Days</span></div>
+      <div class="timer-box"><span class="timer-num" id="cd-h">--</span><span class="timer-label">Hours</span></div>
+      <div class="timer-box"><span class="timer-num" id="cd-m">--</span><span class="timer-label">Mins</span></div>
+      <div class="timer-box"><span class="timer-num" id="cd-s">--</span><span class="timer-label">Secs</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="s-card">
+      <div class="s-head">// Status</div>
+      <button class="filter-pill active" onclick="setFilter('all',this)">All<span class="pill-count" id="fc-all">—</span></button>
+      <button class="filter-pill" onclick="setFilter('open',this)">🔴 Registration Open<span class="pill-count" id="fc-open">—</span></button>
+      <button class="filter-pill" onclick="setFilter('ongoing',this)">⚡ Ongoing<span class="pill-count" id="fc-ongoing">—</span></button>
+      <button class="filter-pill" onclick="setFilter('upcoming',this)">📅 Upcoming<span class="pill-count" id="fc-upcoming">—</span></button>
+    </div>
+    <div class="s-card">
+      <div class="s-head">// Mode</div>
+      <button class="filter-pill" onclick="setModeFilter('all',this)">All Modes</button>
+      <button class="filter-pill" onclick="setModeFilter('online',this)">🌐 Online / Remote</button>
+      <button class="filter-pill" onclick="setModeFilter('in-person',this)">🏟️ In-Person</button>
+      <button class="filter-pill" onclick="setModeFilter('hybrid',this)">🔀 Hybrid</button>
+    </div>
+    <div class="s-card">
+      <div class="s-head">// Track / Theme</div>
+      <button class="filter-pill" onclick="setTrackFilter('all',this)">All Tracks</button>
+      <button class="filter-pill" onclick="setTrackFilter('fintech',this)">💳 FinTech</button>
+      <button class="filter-pill" onclick="setTrackFilter('health',this)">❤️ HealthTech</button>
+      <button class="filter-pill" onclick="setTrackFilter('ai',this)">🤖 AI / ML</button>
+      <button class="filter-pill" onclick="setTrackFilter('web3',this)">🔗 Web3</button>
+      <button class="filter-pill" onclick="setTrackFilter('climate',this)">🌱 Climate Tech</button>
+      <button class="filter-pill" onclick="setTrackFilter('open',this)">🎯 Open Theme</button>
+    </div>
+    <div class="s-card">
+      <div class="s-head">// Region</div>
+      <button class="filter-pill" onclick="setRegionFilter('all',this)">Global</button>
+      <button class="filter-pill" onclick="setRegionFilter('africa',this)">🌍 Africa</button>
+      <button class="filter-pill" onclick="setRegionFilter('nigeria',this)">🇳🇬 Nigeria</button>
+      <button class="filter-pill" onclick="setRegionFilter('global',this)">🌐 International</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-title" id="feed-title">All Hackathons</div>
+      <div class="search-wrap-bar">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff2d78" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="search-bar" type="text" placeholder="Search hackathons…" oninput="doSearch(this.value)">
+      </div>
+      <select class="sort-select" onchange="setSort(this.value)">
+        <option value="deadline">Sort: Deadline</option>
+        <option value="prize">Sort: Prize ↑</option>
+        <option value="newest">Sort: Newest</option>
+      </select>
+    </div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div class="modal-ttl" id="modal-title">Hackathon Details</div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn-register-full" id="modal-register-btn">Register Now →</button>
+      <button class="btn-cancel" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toast-icon">⚡</span><span id="toast-msg">Done!</span></div>
+
+<footer>
+  <div class="footer-logo">TECH<span> HQ</span></div>
+  <div class="footer-sub">// Your tech headquarters, all in one place</div>
+  <div class="footer-links">
+    <a class="footer-link" href="techhq.html">Home</a>
+    <a class="footer-link" href="scholarships.html">Scholarships</a>
+    <a class="footer-link" href="hackathons.html">Hackathons</a>
+    <a class="footer-link" href="learning.html">Learning</a>
+  </div>
+</footer>
+
+<script>
+const HACKATHONS=[
+  {id:1,title:"African Dev Cup 2025",org:"AfriDev Foundation",emoji:"🏆",color:"linear-gradient(135deg,#ff2d78,#f59e0b)",status:"open",mode:"hybrid",region:"africa",tracks:["FinTech","AgriTech","HealthTech","EdTech"],prize:100000,currency:"USD",prizeLabel:"$100,000",teamMin:2,teamMax:5,deadline:"2025-06-15",startDate:"2025-07-01",endDate:"2025-07-03",featured:true,participants:3200,link:"#",description:"Africa's largest hackathon returns for its 5th edition. Build solutions for Africa's most pressing challenges across FinTech, AgriTech, HealthTech, and EdTech. Top 3 teams get cash prizes + 6-month incubation.",requirements:["African resident","Teams of 2–5","Register on platform","Submit concept note by deadline","Attend virtual kickoff"]},
+  {id:2,title:"HackNaija 2025",org:"HackNaija.io",emoji:"🇳🇬",color:"linear-gradient(135deg,#008751,#008751)",status:"open",mode:"in-person",region:"nigeria",tracks:["FinTech","Open Theme","AI"],prize:5000000,currency:"NGN",prizeLabel:"₦5,000,000",teamMin:1,teamMax:4,deadline:"2025-05-30",startDate:"2025-06-14",endDate:"2025-06-15",featured:true,participants:1800,link:"#",description:"Nigeria's flagship hackathon. Build solutions tackling real Nigerian problems — from payments to agriculture. In-person finale in Lagos with live demo day.",requirements:["Nigerian resident or citizen","Solo or team up to 4","Laptop required for in-person","Prototype must be functional"]},
+  {id:3,title:"Google Solution Challenge 2025",org:"Google Developers",emoji:"🔵",color:"linear-gradient(135deg,#4285f4,#0f9d58)",status:"ongoing",mode:"online",region:"global",tracks:["Climate","Education","Health","Inclusivity"],prize:15000,currency:"USD",prizeLabel:"$15,000",teamMin:2,teamMax:4,deadline:"2025-05-31",startDate:"2025-02-01",endDate:"2025-05-31",featured:false,participants:12000,link:"#",description:"Google's global challenge for university students to build solutions for the UN Sustainable Development Goals using Google technologies.",requirements:["University student","Use at least one Google technology","Submit working prototype","Google Developer Student Club membership preferred"]},
+  {id:4,title:"ETHGlobal Superhack",org:"ETHGlobal",emoji:"⬡",color:"linear-gradient(135deg,#627EEA,#a855f7)",status:"open",mode:"hybrid",region:"global",tracks:["Web3","DeFi","NFT","Infrastructure"],prize:75000,currency:"USD",prizeLabel:"$75,000",teamMin:1,teamMax:5,deadline:"2025-07-01",startDate:"2025-07-18",endDate:"2025-07-20",featured:false,participants:2400,link:"#",description:"ETHGlobal's flagship hackathon for Web3 builders. Use Ethereum, Layer 2s, and protocol tooling to build the next generation of decentralized applications.",requirements:["Web3 development interest","Solo or team of up to 5","Online participation available","Submit on Devfolio"]},
+  {id:5,title:"MLH Global Hack Week",org:"Major League Hacking",emoji:"🌍",color:"linear-gradient(135deg,#00e5ff,#7c3aed)",status:"upcoming",mode:"online",region:"global",tracks:["AI","Open Source","Web Dev","Games"],prize:25000,currency:"USD",prizeLabel:"$25,000",teamMin:1,teamMax:4,deadline:"2025-07-15",startDate:"2025-08-01",endDate:"2025-08-07",featured:false,participants:5000,link:"#",description:"MLH's week-long global hackathon series with daily workshops, challenges, and prizes. Perfect for beginners and experienced hackers alike.",requirements:["Any skill level welcome","Individual or team","Register on MLH website","Attend at least 3 workshops"]},
+  {id:6,title:"Fintech Frontier Challenge",org:"Interswitch Group",emoji:"💳",color:"linear-gradient(135deg,#f59e0b,#ef4444)",status:"open",mode:"hybrid",region:"nigeria",tracks:["FinTech","Payments","Banking"],prize:3000000,currency:"NGN",prizeLabel:"₦3,000,000",teamMin:2,teamMax:3,deadline:"2025-06-25",startDate:"2025-07-10",endDate:"2025-07-11",featured:false,participants:620,link:"#",description:"Interswitch challenges developers to reinvent payment experiences for underserved communities across Nigeria. Winners get cash prizes and potential partnerships.",requirements:["Nigerian developer","Teams of 2–3","Build on Interswitch APIs","Must demo working product"]},
+  {id:7,title:"NASA Space Apps Challenge",org:"NASA",emoji:"🚀",color:"linear-gradient(135deg,#0b3d91,#fc3d21)",status:"upcoming",mode:"in-person",region:"global",tracks:["Space","Climate","AI","Data Science"],prize:0,currency:"USD",prizeLabel:"Global Recognition",teamMin:1,teamMax:6,deadline:"2025-09-30",startDate:"2025-10-03",endDate:"2025-10-05",featured:false,participants:29000,link:"#",description:"The world's largest hackathon runs in over 300 cities globally. Use NASA open data to solve real space and earth science challenges.",requirements:["Any skill level","Participate in your city","Teams of 1–6","Register on spaceapps.nasa.gov"]},
+  {id:8,title:"Zindi Africa Data Science Hackathon",org:"Zindi Africa",emoji:"📊",color:"linear-gradient(135deg,#8b5cf6,#00e5ff)",status:"ongoing",mode:"online",region:"africa",tracks:["AI","Data Science","ML"],prize:10000,currency:"USD",prizeLabel:"$10,000",teamMin:1,teamMax:3,deadline:"2025-06-30",startDate:"2025-05-01",endDate:"2025-06-30",featured:false,participants:1100,link:"#",description:"Zindi's data science competition for African machine learning engineers. Solve real-world African business problems using ML and AI approaches.",requirements:["African data scientist or ML engineer","Submit predictions via Zindi platform","Solo or team of up to 3","Use any ML framework"]},
+];
+
+let filter='all',modeFilter='all',trackFilter='all',regionFilter='all',searchQuery='',sortBy='deadline';
+const registered=new Set();
+
+function getFiltered(){
+  return HACKATHONS.filter(h=>{
+    if(filter!=='all'&&h.status!==filter) return false;
+    if(modeFilter!=='all'&&h.mode!==modeFilter) return false;
+    if(regionFilter!=='all'&&h.region!==regionFilter&&h.region!=='global') return false;
+    if(trackFilter!=='all'&&!h.tracks.some(t=>t.toLowerCase().includes(trackFilter))) return false;
+    if(searchQuery){const q=searchQuery.toLowerCase();if(!h.title.toLowerCase().includes(q)&&!h.org.toLowerCase().includes(q)&&!h.tracks.some(t=>t.toLowerCase().includes(q))) return false;}
+    return true;
+  }).sort((a,b)=>{
+    if(sortBy==='deadline') return new Date(a.deadline)-new Date(b.deadline);
+    if(sortBy==='prize')    return b.prize-a.prize;
+    return 0;
+  });
+}
+
+function daysLeft(d){return Math.ceil((new Date(d)-Date.now())/(1000*60*60*24));}
+function deadlineProgress(dl){
+  const total=30*24*60*60*1000,elapsed=total-Math.max(0,new Date(dl)-Date.now());
+  return Math.max(0,Math.min(100,(elapsed/total)*100));
+}
+
+function renderCards(){
+  const data=getFiltered();
+  updateCounts();
+  if(!data.length){
+    document.getElementById('cards-grid').innerHTML='<div style="text-align:center;padding:4rem 2rem;color:var(--text3);font-family:IBM Plex Mono,monospace;font-size:.85rem;grid-column:1/-1">⚡ No hackathons match your filters.</div>';
+    return;
+  }
+  document.getElementById('cards-grid').innerHTML=data.map((h,i)=>{
+    const days=daysLeft(h.deadline);
+    const modeClass=h.mode==='online'?'mode-online':h.mode==='hybrid'?'mode-hybrid':'mode-inperson';
+    const modeLabel=h.mode==='online'?'🌐 Online':h.mode==='hybrid'?'🔀 Hybrid':'🏟️ In-Person';
+    const statusColor=h.status==='open'?'var(--green)':h.status==='ongoing'?'var(--amber)':'var(--accent)';
+    const statusLabel=h.status==='open'?'Open':'ongoing'?'Live Now':'Upcoming';
+    return `<div class="hack-card ${h.featured?'featured':''}" style="animation-delay:${i*.06}s" onclick="openModal(${h.id})">
+      <div class="card-banner" style="background:${h.color}">
+        <span style="font-size:2.2rem;position:relative;z-index:1">${h.emoji}</span>
+        <div class="banner-label"><span style="font-family:IBM Plex Mono,monospace;font-size:.6rem;color:white;background:rgba(0,0,0,.5);padding:.2rem .5rem;border-radius:4px;text-transform:uppercase;letter-spacing:.08em">${h.status==='open'?'● REG OPEN':h.status==='ongoing'?'● LIVE':'○ UPCOMING'}</span></div>
+      </div>
+      <div class="card-body">
+        <div class="hack-title">${h.title}</div>
+        <div class="hack-org">${h.org}</div>
+        <div class="prize-row">
+          <div class="prize-badge">${h.prizeLabel}</div>
+          <span class="mode-badge ${modeClass}">${modeLabel}</span>
+        </div>
+        <div class="tracks-row">${h.tracks.slice(0,3).map(t=>`<span class="track-chip">#${t}</span>`).join('')}${h.tracks.length>3?`<span class="track-chip">+${h.tracks.length-3}</span>`:''}</div>
+        <div class="hack-meta-row">
+          <div class="meta-cell"><div class="meta-label">Team Size</div><div class="meta-val">${h.teamMin===h.teamMax?h.teamMin:h.teamMin+'–'+h.teamMax}</div></div>
+          <div class="meta-cell"><div class="meta-label">Participants</div><div class="meta-val">${h.participants.toLocaleString()}</div></div>
+          <div class="meta-cell"><div class="meta-label">Region</div><div class="meta-val">${h.region==='global'?'🌐':h.region==='nigeria'?'🇳🇬':'🌍'}</div></div>
+        </div>
+        <div class="deadline-bar">
+          <div class="dl-label">Reg deadline: ${new Date(h.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}<span>${days>0?days+'d left':'Closed'}</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${deadlineProgress(h.deadline)}%"></div></div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-register ${registered.has(h.id)?'':''}'" onclick="event.stopPropagation();registerNow(${h.id})">${registered.has(h.id)?'✓ Registered':'Register Now →'}</button>
+          <button class="btn-icon" onclick="event.stopPropagation();shareItem('${h.title.replace(/'/g,"\\'")}')">↗</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateCounts(){
+  document.getElementById('fc-all').textContent=HACKATHONS.length;
+  document.getElementById('fc-open').textContent=HACKATHONS.filter(h=>h.status==='open').length;
+  document.getElementById('fc-ongoing').textContent=HACKATHONS.filter(h=>h.status==='ongoing').length;
+  document.getElementById('fc-upcoming').textContent=HACKATHONS.filter(h=>h.status==='upcoming').length;
+}
+
+function openModal(id){
+  const h=HACKATHONS.find(x=>x.id===id);if(!h) return;
+  document.getElementById('modal-title').textContent=h.emoji+' '+h.title;
+  document.getElementById('modal-body').innerHTML=`
+    <div style="background:${h.color};border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1.2rem">${h.emoji}</div>
+    <div style="font-family:'Oxanium',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.3rem">${h.title}</div>
+    <div style="font-size:.85rem;color:var(--text2);margin-bottom:1.1rem">${h.org} · ${h.mode==='online'?'🌐 Online':h.mode==='hybrid'?'🔀 Hybrid':'🏟️ In-Person'}</div>
+    <div class="info-grid">
+      <div class="detail-item"><div class="detail-label">Prize Pool</div><div class="detail-val" style="color:var(--amber)">${h.prizeLabel}</div></div>
+      <div class="detail-item"><div class="detail-label">Team Size</div><div class="detail-val">${h.teamMin}–${h.teamMax} people</div></div>
+      <div class="detail-item"><div class="detail-label">Reg Deadline</div><div class="detail-val" style="color:var(--pink)">${new Date(h.deadline).toDateString()}</div></div>
+      <div class="detail-item"><div class="detail-label">Hackathon Dates</div><div class="detail-val">${new Date(h.startDate).toDateString()}</div></div>
+    </div>
+    <div class="section-label">// Tracks</div>
+    <div style="margin:.4rem 0 1rem">${h.tracks.map(t=>`<span class="track-chip" style="margin:.18rem">${t}</span>`).join('')}</div>
+    <div class="section-label">// About</div>
+    <div class="modal-desc">${h.description}</div>
+    <div class="section-label">// Requirements</div>
+    <ul class="req-list">${h.requirements.map(r=>`<li>${r}</li>`).join('')}</ul>
+    <div style="margin-top:1rem;font-family:IBM Plex Mono,monospace;font-size:.7rem;color:var(--text3)">${h.participants.toLocaleString()} participants registered</div>
+  `;
+  document.getElementById('modal-register-btn').onclick=()=>registerNow(id);
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function registerNow(id){
+  registered.add(id);
+  showToast('Registration confirmed! Check your email. 🎉','✅');
+  closeModal();
+  renderCards();
+}
+function shareItem(t){if(navigator.share)navigator.share({title:t,url:location.href});else{navigator.clipboard.writeText(location.href);showToast('Link copied!','📋');}}
+
+// Filters
+function setFilter(f,el){filter=f;document.querySelectorAll('.s-card:nth-child(1) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
+function setModeFilter(f,el){modeFilter=f;document.querySelectorAll('.s-card:nth-child(2) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
+function setTrackFilter(f,el){trackFilter=f;document.querySelectorAll('.s-card:nth-child(3) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
+function setRegionFilter(f,el){regionFilter=f;document.querySelectorAll('.s-card:nth-child(4) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
+let searchT;
+function doSearch(v){clearTimeout(searchT);searchT=setTimeout(()=>{searchQuery=v;renderCards();},350);}
+function setSort(v){sortBy=v;renderCards();}
+
+// Countdown
+function startCountdown(){
+  const target=new Date('2025-06-15T23:59:59');
+  function tick(){
+    const diff=target-Date.now();
+    if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
+    const d=Math.floor(diff/(1000*60*60*24)),h=Math.floor((diff%(1000*60*60*24))/(1000*60*60)),m=Math.floor((diff%(1000*60*60))/(1000*60)),s=Math.floor((diff%60000)/1000);
+    document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  }
+  tick();setInterval(tick,1000);
+}
+
+function showToast(msg,icon='⚡'){
+  document.getElementById('toast-msg').textContent=msg;
+  document.getElementById('toast-icon').textContent=icon;
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);
+}
+function toggleTheme(){const r=document.documentElement,isL=r.getAttribute('data-theme')==='light';r.setAttribute('data-theme',isL?'dark':'light');document.getElementById('theme-btn').textContent=isL?'🌙':'☀️';localStorage.setItem('techhq-theme',isL?'dark':'light');}
+(function(){const s=localStorage.getItem('techhq-theme');if(s==='light'){document.documentElement.setAttribute('data-theme','light');document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('theme-btn');if(b)b.textContent='☀️';})}})();
+
+renderCards();
+startCountdown();
+</script>
+</body>
+</html>
