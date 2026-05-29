@@ -41,7 +41,10 @@ class ApiService {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'API request failed');
+        const details = Array.isArray(data.errors)
+          ? data.errors.map(error => error.message).filter(Boolean).join(' ')
+          : '';
+        throw new Error(details || data.message || 'API request failed');
       }
 
       return data;
@@ -63,6 +66,13 @@ class ApiService {
     return this.request('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password })
+    });
+  }
+
+  async adminLogin(email, password, mfaCode) {
+    return this.request('/auth/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, mfaCode })
     });
   }
 
@@ -118,6 +128,12 @@ class ApiService {
   // ===== USERS ENDPOINTS =====
   async getUserProfile(id) {
     return this.request(`/users/${id}`, { method: 'GET' });
+  }
+
+  async getUsers(page = 1, limit = 20, search = '') {
+    const params = new URLSearchParams({ page, limit });
+    if (search) params.set('search', search);
+    return this.request(`/users?${params}`, { method: 'GET' });
   }
 
   async updateUserProfile(id, userData) {

@@ -13,7 +13,7 @@ exports.handleValidationErrors = (req, res, next) => {
       status: 'error',
       message: 'Validation failed',
       errors: errors.array().map(err => ({
-        field: err.param,
+        field: err.path || err.param,
         message: err.msg
       }))
     });

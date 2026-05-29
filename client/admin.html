@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Tech HQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#080a10;--panel:#111722;--panel2:#151d2b;--line:#263346;
+      --text:#e7edf7;--muted:#91a1b6;--low:#5d6b7e;
+      --cyan:#00d7ff;--green:#00d084;--red:#ff476f;--amber:#ffb020;--violet:#9a7cff;
+    }
+    body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Rajdhani,system-ui,sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .shell{min-height:100vh;display:grid;grid-template-columns:240px 1fr}
+    .side{border-right:1px solid var(--line);background:#0b1018;padding:1.2rem;position:sticky;top:0;height:100vh}
+    .brand{font-family:Oxanium,sans-serif;font-size:1.3rem;font-weight:800;color:var(--cyan);letter-spacing:.05em;margin-bottom:1.5rem}
+    .brand span{color:var(--red)}
+    .nav{display:flex;flex-direction:column;gap:.45rem}
+    .nav button,.link-btn{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;border-radius:8px;padding:.65rem .75rem;text-decoration:none}
+    .nav button.active,.nav button:hover,.link-btn:hover{border-color:var(--line);background:var(--panel);color:var(--text)}
+    .side-bottom{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;display:grid;gap:.55rem}
+    .main{padding:1.2rem 1.4rem 2rem}
+    .top{height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin:-1.2rem -1.4rem 1.2rem;padding:0 1.4rem;background:#0c121b}
+    .top h1{font-size:1.05rem;font-family:Oxanium,sans-serif}
+    .admin-meta{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-bottom:1rem}
+    .metric{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:1rem}
+    .metric-label{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
+    .metric-value{font-family:Oxanium,sans-serif;font-size:1.6rem;font-weight:800;margin-top:.35rem}
+    .toolbar{display:flex;gap:.65rem;align-items:center;justify-content:space-between;margin:1rem 0}
+    .filters{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+    .input,.select,.textarea{background:#0c121b;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:.62rem .75rem;outline:none}
+    .input:focus,.select:focus,.textarea:focus{border-color:var(--cyan)}
+    .input{min-width:220px}
+    .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:.62rem .85rem;font-weight:700}
+    .btn:hover{border-color:var(--cyan)}
+    .btn.primary{background:var(--cyan);color:#041015;border-color:var(--cyan)}
+    .btn.danger{color:var(--red);border-color:rgba(255,71,111,.4);background:rgba(255,71,111,.08)}
+    .btn.good{color:var(--green);border-color:rgba(0,208,132,.35);background:rgba(0,208,132,.08)}
+    .table-wrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:.75rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+    th{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;background:#0c121b}
+    td{font-size:.92rem}
+    tr:last-child td{border-bottom:none}
+    .title{font-weight:700;color:var(--text)}
+    .sub{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+    .badge{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:.15rem .45rem;font-size:.72rem;color:var(--muted);white-space:nowrap}
+    .badge.featured{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
+    .actions{display:flex;gap:.45rem;justify-content:flex-end;flex-wrap:wrap}
+    .hidden{display:none!important}
+    .login{min-height:100vh;display:grid;place-items:center;padding:1rem}
+    .login-panel{width:min(420px,100%);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:1.4rem}
+    .login-panel h1{font-family:Oxanium,sans-serif;color:var(--cyan);margin-bottom:.3rem}
+    .login-panel p{color:var(--muted);margin-bottom:1rem}
+    .form{display:grid;gap:.8rem}
+    .msg{min-height:1.2rem;color:var(--red);font-size:.86rem}
+    .toast{position:fixed;right:1rem;bottom:1rem;background:#0c121b;border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem;color:var(--text);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+    .toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:920px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto}.side-bottom{position:static;margin-top:1rem}.grid{grid-template-columns:repeat(2,1fr)}.toolbar{align-items:flex-start;flex-direction:column}.table-wrap{overflow:auto}}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}.main{padding:1rem}.top{margin:-1rem -1rem 1rem;padding:0 1rem}.input{min-width:100%;width:100%}.filters{width:100%}.select,.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <section id="login-view" class="login">
+    <div class="login-panel">
+      <h1>TECH<span style="color:var(--red)">HQ</span> Admin</h1>
+      <p>Sign in with an admin account and your authenticator code.</p>
+      <form id="admin-login" class="form">
+        <input class="input" id="admin-email" type="email" placeholder="admin@email.com" autocomplete="email" required>
+        <input class="input" id="admin-password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <input class="input" id="admin-mfa-code" type="text" placeholder="6-digit MFA code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+        <div class="msg" id="login-msg"></div>
+        <button class="btn primary" id="login-btn" type="submit">Sign In</button>
+        <a class="link-btn" href="TechHQ.html">Back to site</a>
+      </form>
+    </div>
+  </section>
+
+  <section id="dashboard-view" class="shell hidden">
+    <aside class="side">
+      <div class="brand">TECH<span>HQ</span></div>
+      <div class="nav">
+        <button class="active" type="button" data-panel="posts-panel">Posts</button>
+        <button type="button" data-panel="users-panel">Users</button>
+      </div>
+      <div class="side-bottom">
+        <a class="link-btn" href="TechHQ.html">View Site</a>
+        <button class="btn danger" id="logout-btn" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <h1>Admin Dashboard</h1>
+        <div class="admin-meta" id="admin-meta"></div>
+      </header>
+
+      <div class="grid">
+        <div class="metric"><div class="metric-label">Posts</div><div class="metric-value" id="metric-posts">0</div></div>
+        <div class="metric"><div class="metric-label">Featured</div><div class="metric-value" id="metric-featured">0</div></div>
+        <div class="metric"><div class="metric-label">Users</div><div class="metric-value" id="metric-users">0</div></div>
+        <div class="metric"><div class="metric-label">Views</div><div class="metric-value" id="metric-views">0</div></div>
+      </div>
+
+      <section id="posts-panel">
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="post-search" type="search" placeholder="Search posts">
+            <select class="select" id="post-category">
+              <option value="">All categories</option>
+              <option value="news">News</option>
+              <option value="scholarship">Scholarship</option>
+              <option value="hackathon">Hackathon</option>
+              <option value="learning">Learning</option>
+              <option value="community">Community</option>
+            </select>
+          </div>
+          <button class="btn" id="refresh-posts" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Post</th><th>Category</th><th>Activity</th><th style="text-align:right">Actions</th></tr></thead>
+            <tbody id="posts-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="users-panel" class="hidden">
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="user-search" type="search" placeholder="Search users">
+          </div>
+          <button class="btn" id="refresh-users" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Joined</th><th>Stats</th></tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script>
+    const adminTokenKey = 'techHQ_admin_token';
+    const adminUserKey = 'techHQ_admin_user';
+    const state = { posts: [], users: [], activePanel: 'posts-panel' };
+
+    const $ = selector => document.querySelector(selector);
+    const fmt = number => Number(number || 0).toLocaleString();
+    const date = value => value ? new Date(value).toLocaleDateString() : 'Unknown';
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[char]));
+
+    function toast(message) {
+      const el = $('#toast');
+      el.textContent = message;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function setBusy(button, busy, label) {
+      button.disabled = busy;
+      button.textContent = busy ? 'Working...' : label;
+    }
+
+    function showDashboard() {
+      const admin = JSON.parse(localStorage.getItem(adminUserKey) || '{}');
+      $('#login-view').classList.add('hidden');
+      $('#dashboard-view').classList.remove('hidden');
+      $('#admin-meta').textContent = admin.email ? `${admin.name || 'Admin'} / ${admin.email}` : 'Admin session';
+      api.setToken(localStorage.getItem(adminTokenKey));
+      loadAll();
+    }
+
+    function showLogin() {
+      $('#login-view').classList.remove('hidden');
+      $('#dashboard-view').classList.add('hidden');
+    }
+
+    async function loadAll() {
+      await Promise.all([loadPosts(), loadUsers()]);
+      updateMetrics();
+    }
+
+    async function loadPosts() {
+      const body = $('#posts-body');
+      body.innerHTML = '<tr><td colspan="4">Loading posts...</td></tr>';
+      try {
+        const category = $('#post-category').value;
+        const search = $('#post-search').value.trim();
+        const params = new URLSearchParams({ page: 1, limit: 50, sortBy: 'latest' });
+        if (category) params.set('category', category);
+        if (search) params.set('search', search);
+        const response = await api.request(`/posts?${params}`, { method: 'GET' });
+        state.posts = response.data?.posts || [];
+        renderPosts();
+      } catch (error) {
+        body.innerHTML = `<tr><td colspan="4">${escapeHtml(error.message)}</td></tr>`;
+      }
+    }
+
+    async function loadUsers() {
+      const body = $('#users-body');
+      body.innerHTML = '<tr><td colspan="3">Loading users...</td></tr>';
+      try {
+        const response = await api.getUsers(1, 50, $('#user-search').value.trim());
+        state.users = response.data?.users || [];
+        state.userTotal = response.data?.pagination?.total || state.users.length;
+        renderUsers();
+      } catch (error) {
+        body.innerHTML = `<tr><td colspan="3">${escapeHtml(error.message)}</td></tr>`;
+      }
+    }
+
+    function renderPosts() {
+      const body = $('#posts-body');
+      if (!state.posts.length) {
+        body.innerHTML = '<tr><td colspan="4">No posts found.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = state.posts.map(post => {
+        const author = typeof post.author === 'object' ? post.author?.name : 'Unknown author';
+        const featured = post.featured ? '<span class="badge featured">Featured</span>' : '<span class="badge">Standard</span>';
+        return `
+          <tr>
+            <td>
+              <div class="title">${escapeHtml(post.title)}</div>
+              <div class="sub">${escapeHtml(author)} / ${date(post.createdAt)}</div>
+            </td>
+            <td><span class="badge">${escapeHtml(post.category)}</span> ${featured}</td>
+            <td>
+              <div>${fmt(post.views)} views</div>
+              <div class="sub">${fmt(post.likesCount)} likes / ${fmt(post.commentsCount)} comments</div>
+            </td>
+            <td>
+              <div class="actions">
+                <button class="btn good" type="button" onclick="toggleFeatured('${post._id}', ${!post.featured})">${post.featured ? 'Unfeature' : 'Feature'}</button>
+                <button class="btn danger" type="button" onclick="deletePost('${post._id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderUsers() {
+      const body = $('#users-body');
+      if (!state.users.length) {
+        body.innerHTML = '<tr><td colspan="3">No users found.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = state.users.map(user => `
+        <tr>
+          <td>
+            <div class="title">${escapeHtml(user.name)}</div>
+            <div class="sub">${escapeHtml(user.email)}</div>
+          </td>
+          <td>${date(user.createdAt)}</td>
+          <td>${fmt(user.postsCount)} posts / ${fmt(user.followersCount)} followers</td>
+        </tr>
+      `).join('');
+    }
+
+    function updateMetrics() {
+      $('#metric-posts').textContent = fmt(state.posts.length);
+      $('#metric-featured').textContent = fmt(state.posts.filter(post => post.featured).length);
+      $('#metric-users').textContent = fmt(state.userTotal || state.users.length);
+      $('#metric-views').textContent = fmt(state.posts.reduce((sum, post) => sum + Number(post.views || 0), 0));
+    }
+
+    async function toggleFeatured(id, featured) {
+      const post = state.posts.find(item => item._id === id);
+      if (!post) return;
+      try {
+        await api.updatePost(id, {
+          title: post.title,
+          content: post.content,
+          category: post.category,
+          tags: post.tags || [],
+          featured
+        });
+        toast(featured ? 'Post featured' : 'Post unfeatured');
+        await loadPosts();
+        updateMetrics();
+      } catch (error) {
+        toast(error.message);
+      }
+    }
+
+    async function deletePost(id) {
+      if (!confirm('Delete this post?')) return;
+      try {
+        await api.deletePost(id);
+        toast('Post deleted');
+        await loadPosts();
+        updateMetrics();
+      } catch (error) {
+        toast(error.message);
+      }
+    }
+
+    $('#admin-login').addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('#login-btn');
+      $('#login-msg').textContent = '';
+      setBusy(button, true, 'Sign In');
+      try {
+        const response = await api.adminLogin(
+          $('#admin-email').value.trim(),
+          $('#admin-password').value,
+          $('#admin-mfa-code').value.trim()
+        );
+        localStorage.setItem(adminTokenKey, response.data.token);
+        localStorage.setItem(adminUserKey, JSON.stringify(response.data.admin));
+        showDashboard();
+      } catch (error) {
+        $('#login-msg').textContent = error.message || 'Admin login failed';
+      } finally {
+        setBusy(button, false, 'Sign In');
+      }
+    });
+
+    $('#logout-btn').addEventListener('click', () => {
+      localStorage.removeItem(adminTokenKey);
+      localStorage.removeItem(adminUserKey);
+      api.clearToken();
+      showLogin();
+    });
+
+    document.querySelectorAll('[data-panel]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-panel]').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        document.querySelectorAll('#posts-panel,#users-panel').forEach(panel => panel.classList.add('hidden'));
+        $(`#${button.dataset.panel}`).classList.remove('hidden');
+      });
+    });
+
+    $('#refresh-posts').addEventListener('click', loadPosts);
+    $('#refresh-users').addEventListener('click', loadUsers);
+    $('#post-category').addEventListener('change', loadPosts);
+    $('#post-search').addEventListener('input', () => clearTimeout(window.postSearchTimer) || (window.postSearchTimer = setTimeout(loadPosts, 350)));
+    $('#user-search').addEventListener('input', () => clearTimeout(window.userSearchTimer) || (window.userSearchTimer = setTimeout(loadUsers, 350)));
+
+    if (localStorage.getItem(adminTokenKey)) showDashboard();
+  </script>
+</body>
+</html>

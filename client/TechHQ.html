@@ -232,10 +232,11 @@ footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 2rem;te
   <div class="nav-links">
       <a class="nav-link active" onclick="filterCat('all',this)">Home</a>
       <a class="nav-link" onclick="filterCat('news',this)">Tech News</a>
-      <a class="nav-link" href="schorlarships.html">Scholarships</a>
+      <a class="nav-link" href="scholarships.html">Scholarships</a>
       <a class="nav-link" href="hackathons.html">Hackathons</a>
       <a class="nav-link" href="learning.html">Learning</a>
       <a class="nav-link" href="community.html">Community</a>
+      <a class="nav-link" href="admin.html">Admin</a>
   </div>
 </nav>
 
@@ -275,7 +276,7 @@ footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 2rem;te
     <p class="hero-sub">Scholarships, hackathons, breaking tech news, and learning resources — everything a tech mind needs, in one place.</p>
     <div class="hero-cta">
       <button class="cta-primary" onclick="openModal()">Post an Update →</button>
-      <button class="cta-secondary" onclick="window.location.href='schorlarships.html'">Browse Scholarships</button>
+      <button class="cta-secondary" onclick="window.location.href='scholarships.html'">Browse Scholarships</button>
       <button class="cta-secondary" onclick="window.location.href='hackathons.html'">Browse Hackathons</button>
       <button class="cta-secondary" onclick="window.location.href='learning.html'">Browse Learning Resources</button>
     </div>
@@ -321,7 +322,7 @@ footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 2rem;te
     <div class="filter-bar">
       <button class="filt-btn active" onclick="setSort('latest',this)">Latest</button>
       <button class="filt-btn" onclick="setSort('popular',this)">Most Popular</button>
-      <button class="filt-btn" onclick="window.location.href='schorlarships.html'">🎓 Scholarships</button>
+      <button class="filt-btn" onclick="window.location.href='scholarships.html'">🎓 Scholarships</button>
       <button class="filt-btn" onclick="window.location.href='hackathons.html'">⚡ Hackathons</button>
       <button class="filt-btn" onclick="window.location.href='learning.html'">📚 Learning</button>
     </div>
@@ -515,7 +516,7 @@ function renderFeed(){
   feed.innerHTML = data.map((p,i)=>`
     <div class="post-card ${p.featured?'featured':''}" style="animation-delay:${i*0.045}s">
       <div class="card-meta">
-        <span class="cat-badge ${catClass[p.cat]||'badge-news'}">${catLabel[p.cat]||'📝 Update'}</span>
+        <span class="cat-badge ${catClass[p.category]||'badge-news'}">${catLabel[p.category]||'📝 Update'}</span>
         <span class="card-date">${p.date}</span>
         ${p.featured?'<span class="feat-badge">★ Featured</span>':''}
       </div>
@@ -673,7 +674,7 @@ function submitPost(){
     const authorInitials = authorName.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
     const post = {
       id:newPost._id,
-      cat:newPost.category||'news',
+      category:newPost.category||'news',
       featured:newPost.featured||false,
       title:newPost.title,
       excerpt:newPost.content,
@@ -685,7 +686,7 @@ function submitPost(){
       ts:new Date(newPost.createdAt).getTime(),
       likes:0,
       comments:0,
-      views:0,
+      views:newPost.views||0,
       tags:newPost.tags||[],
       icon:{news:'📡',scholarship:'🎓',hackathon:'⚡',learning:'📚',community:'💬'}[newPost.category]||'📝'
     };
@@ -788,26 +789,55 @@ async function initApp(){
   try {
     // Fetch posts from backend
     const postsResponse = await api.getPosts(null, 'latest', 1, 50);
-    if(postsResponse.data && Array.isArray(postsResponse.data)){
-      allPosts = postsResponse.data.map(p=>({
+    const fetchedPosts = postsResponse.data?.posts || [];
+    if(Array.isArray(fetchedPosts)){
+      allPosts = fetchedPosts.map(p=>{
+        const authorName = typeof p.author === 'object' ? (p.author?.name || 'Tech HQ') : (p.author || 'Tech HQ');
+        const authorInitials = typeof p.author === 'object' && p.author?.initials
+          ? p.author.initials
+          : authorName.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+
+        return {
         id:p._id,
-        cat:p.category||'news',
+        category:p.category||'news',
         featured:p.featured||false,
         title:p.title,
-        excerpt:p.content,
-        author:p.author||'Tech HQ',
-        ai:(p.author||'TH').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2),
-        ac:['#00e5ff','#00ff88','#a78bfa','#f59e0b','#ff2d78'][Math.floor(Math.random()*5)],
+        excerpt:p.excerpt||p.content,
+        author:authorName,
+        authorId:typeof p.author === 'object' ? p.author?._id : null,
+        ai:authorInitials,
+        ac:(typeof p.author === 'object' && p.author?.avatarColor) || ['#00e5ff','#00ff88','#a78bfa','#f59e0b','#ff2d78'][Math.floor(Math.random()*5)],
         date:p.createdAt?new Date(p.createdAt).toLocaleDateString():'now',
         ts:p.createdAt?new Date(p.createdAt).getTime():Date.now(),
-        likes:p.likes?.length||0,
-        comments:p.comments?.length||0,
-        views:Math.floor(Math.random()*10000),
+        likes:p.likesCount||p.likes?.length||0,
+        comments:p.commentsCount||0,
+        views:p.views||0,
         tags:p.tags||[],
         icon:{news:'📡',scholarship:'🎓',hackathon:'⚡',learning:'📚',community:'💬'}[p.category]||'📝'
-      }));
+        };
+      });
       posts=[...allPosts];
+
+      TRENDING.splice(0, TRENDING.length, ...[...allPosts]
+        .sort((a,b)=>(b.views + b.likes)-(a.views + a.likes))
+        .slice(0,5)
+        .map(p=>({title:p.title,meta:`${p.views.toLocaleString()} views • ${p.likes} likes`})));
+
+      TAGS.splice(0, TAGS.length, ...Array.from(new Set(allPosts.flatMap(p=>p.tags||[])))
+        .slice(0,12)
+        .map(t=>t.startsWith('#')?t:'#'+t));
+
+      TICKER_ITEMS.splice(0, TICKER_ITEMS.length, ...allPosts.slice(0,8).map(p=>p.title));
     }
+
+    const contributorsResponse = await api.getTopContributors();
+    const contributors = contributorsResponse.data?.contributors || [];
+    CONTRIBS.splice(0, CONTRIBS.length, ...contributors.map(user=>({
+      name:user.name,
+      posts:user.postsCount||0,
+      ai:user.initials || user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2),
+      ac:user.avatarColor || '#00e5ff'
+    })));
   } catch(error){
     console.error('Failed to load posts:',error);
     showToast('⚠ Could not load posts from server');

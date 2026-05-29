@@ -3,10 +3,11 @@
  * User registration, login, and token management
  * Location: server/features/auth/
  */
-
 const User = require('./auth.model');
 const jwt = require('jsonwebtoken');
+const Admin = require("../../models/admin");
 const { AVATAR_COLORS, TOKEN_EXPIRY } = require('../shared/constants/constants');
+const { verifyTotp } = require('../../utils/mfa');
 
 // Generate JWT token
 const generateToken = (userId, role) => {
@@ -18,6 +19,79 @@ const generateToken = (userId, role) => {
     expiresIn: process.env.JWT_EXPIRY || TOKEN_EXPIRY
   });
 };
+
+exports.loginAdmin = async (req, res) => {
+  try {
+    const { email, password, mfaCode } = req.body;
+
+    const admin = await Admin.findOne({ email }).select('+password +mfaSecret');
+
+    if (!admin) {
+      return res.status(404).json({
+        message: "Admin not found"
+      });
+    }
+
+    let validPassword = await admin.matchPassword(password);
+
+    if (!validPassword && password === admin.password) {
+      if (!admin.mfaSecret) {
+        return res.status(403).json({
+          message: "MFA is not configured for this admin. Run npm run create-admin again."
+        });
+      }
+
+      validPassword = true;
+      admin.password = password;
+      await admin.save();
+    }
+
+    if (!validPassword) {
+      return res.status(400).json({
+        message: "Invalid credentials"
+      });
+    }
+
+    if (admin.mfaEnabled) {
+      if (!admin.mfaSecret) {
+        return res.status(403).json({
+          message: "MFA is not configured for this admin. Run npm run create-admin again."
+        });
+      }
+
+      if (!verifyTotp(admin.mfaSecret, mfaCode)) {
+        return res.status(401).json({
+          message: "Invalid MFA code"
+        });
+      }
+    }
+
+    const token = jwt.sign(
+      {
+        id: admin._id,
+        role: admin.role
+      },
+      process.env.JWT_SECRET || 'your-secret-key',
+      { expiresIn: "7d" }
+    );
+
+    res.json({
+      status: 'success',
+      data: {
+        token,
+        admin: {
+          id: admin._id,
+          name: admin.name,
+          email: admin.email,
+          role: admin.role
+        }
+      }
+    });
+  } catch (error) {
+    res.status(500).json(error);
+  }
+};
+
 
 /**
  * Register a new user
