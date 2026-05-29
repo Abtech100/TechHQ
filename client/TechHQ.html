@@ -10,11 +10,11 @@
 
 :root{
   --bg:#07070f;--bg2:#0c0c1c;--bg-card:rgba(255,255,255,0.03);
-  --accent:#00e5ff;--accent-dim:rgba(0,229,255,0.08);
+  --accent:#0f7348;--accent-dim:rgba(0,229,255,0.08);
   --pink:#ff2d78;--green:#00ff88;--purple:#7c3aed;--amber:#f59e0b;
   --text:#dde6ff;--text2:#7a8ba0;--text3:#3d4f66;
   --border:rgba(0,229,255,0.12);--border2:rgba(0,229,255,0.32);
-  --nav:68px;
+  --nav:68px;--sidebar-width:240px;
 }
 
 /* LIGHT MODE */
@@ -49,27 +49,30 @@
 [data-theme="light"] .post-card:hover{background:rgba(0,122,204,0.03);box-shadow:0 8px 28px rgba(0,0,0,0.1)}
 .theme-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all .22s;flex-shrink:0;line-height:1}
 .theme-btn:hover{border-color:var(--border2);color:var(--accent);background:var(--accent-dim)}
-body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;padding-left:var(--sidebar-width);padding-top:var(--nav);transition:background .3s,color .3s,padding-left .3s,padding-top .3s}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;height:var(--nav);background:rgba(7,7,15,0.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:1000;display:flex;align-items:center;padding:0 2rem;gap:1.5rem}
-.logo{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:0 0 24px rgba(0,229,255,.45);flex-shrink:0;cursor:pointer}
+nav{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-right:1px solid var(--border);z-index:1000;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:1.5rem 1rem;gap:1.5rem;overflow:hidden}
+.logo{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:0 0 24px rgba(0,229,255,.45);flex-shrink:0;cursor:pointer;margin-bottom:1rem}
 .logo span{color:var(--pink)}
-.nav-links{display:flex;gap:.2rem;flex:1}
-.nav-link{padding:.38rem .95rem;border-radius:6px;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all .2s;border:1px solid transparent}
+.nav-links{display:flex;flex-direction:column;gap:.35rem;width:100%}
+.nav-link{display:block;padding:.85rem 1rem;border-radius:10px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all .2s;border:1px solid transparent;width:100%}
 .nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-dim);border-color:var(--border2)}
-.nav-right{display:flex;align-items:center;gap:.85rem;margin-left:auto}
-.search-wrap{position:relative}
-.search-wrap svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
-.search-input{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:210px;outline:none;transition:all .2s}
+.topbar{position:fixed;top:0;left:var(--sidebar-width);right:0;height:var(--nav);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:999;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1.5rem;}
+.menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);color:var(--text2);font-size:1.3rem;cursor:pointer;transition:all .22s;flex-shrink:0}
+.menu-btn:hover{border-color:var(--border2);color:var(--accent);background:var(--accent-dim)}
+.topbar-actions{display:flex;align-items:center;gap:.85rem;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.search-wrap{position:relative;width:220px;min-width:180px}
+.search-wrap svg{left:.8rem;top:50%}
+.search-input{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:100%;outline:none;transition:all .2s}
 .search-input:focus{border-color:var(--accent);box-shadow:0 0 12px rgba(0,229,255,.12)}
 .search-input::placeholder{color:var(--text3)}
-.btn-post{background:var(--accent);color:#050510;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.1em;padding:.45rem 1.25rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
+.btn-post{background:var(--accent);color:#050510;font-family:'Oxanium',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.1em;padding:.65rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
 .btn-post:hover{box-shadow:0 0 24px rgba(0,229,255,.45);transform:translateY(-1px)}
 
 /* HERO */
-.hero{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:calc(var(--nav) + 3.5rem) 2rem 3.5rem;overflow:hidden}
+.hero{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:3.5rem 2rem;overflow:hidden}
 #hero-canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);background-size:56px 56px}
 .hero-glow{position:absolute;width:600px;height:300px;background:radial-gradient(ellipse,rgba(0,229,255,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
@@ -99,7 +102,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav);background:rgba(7,7,15
 .tick-dot{color:var(--accent);font-size:.65rem}
 
 /* LAYOUT */
-.main-wrap{max-width:1400px;margin:0 auto;padding:2rem 1.5rem;display:grid;grid-template-columns:220px 1fr 280px;gap:1.5rem}
+.main-wrap{max-width:calc(min(1400px,100% - var(--sidebar-width)));margin:0 auto;padding:2rem 1.5rem;display:grid;grid-template-columns:220px 1fr 280px;gap:1.5rem}
 
 /* SIDEBAR LEFT */
 .sidebar-l{position:sticky;top:calc(var(--nav) + 1rem);height:fit-content}
@@ -218,41 +221,45 @@ footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 2rem;te
 .footer-link:hover{color:var(--accent)}
 
 @media(max-width:1100px){.main-wrap{grid-template-columns:200px 1fr}.sidebar-r{display:none}}
-@media(max-width:768px){.main-wrap{grid-template-columns:1fr}.sidebar-l{display:none}.nav-links{display:none}}
+@media(max-width:768px){body{padding-left:0;padding-top:var(--nav)}nav{position:fixed;top:var(--nav);left:0;right:0;width:100%;height:auto;max-height:0;overflow:hidden;transition:max-height .25s ease;border-right:none;border-bottom:1px solid var(--border);padding:0 1rem;background:rgba(7,7,15,.97)}nav.open{max-height:360px}nav .logo{margin-bottom:.8rem}nav .nav-links{display:flex;flex-direction:column;gap:.45rem;margin:0.5rem 0;width:100%}.topbar{left:0;right:0;padding:0 .75rem;justify-content:space-between}.menu-btn{display:flex}.topbar-actions{justify-content:flex-end;gap:.6rem;width:auto}.search-wrap{order:-1;width:auto}.search-input{width:110px;height:36px}.btn-post{width:auto}.main-wrap{grid-template-columns:1fr}.sidebar-l{display:none}}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav id="navmenu">
   <div class="logo" onclick="filterCat('all')">TECH<span> HQ</span></div>
   <div class="nav-links">
-    <div class="nav-link active" onclick="filterCat('all',this)">Home</div>
-    <div class="nav-link" onclick="filterCat('news',this)">Tech News</div>
-    <div class="nav-link" onclick="filterCat('scholarship',this)">Scholarships</div>
-    <div class="nav-link" onclick="filterCat('hackathon',this)">Hackathons</div>
-    <div class="nav-link" onclick="filterCat('learning',this)">Learning</div>
-    <div class="nav-link" onclick="filterCat('community',this)">Community</div>
+      <a class="nav-link active" onclick="filterCat('all',this)">Home</a>
+      <a class="nav-link" onclick="filterCat('news',this)">Tech News</a>
+      <a class="nav-link" href="schorlarships.html">Scholarships</a>
+      <a class="nav-link" href="hackathons.html">Hackathons</a>
+      <a class="nav-link" href="learning.html">Learning</a>
+      <a class="nav-link" href="community.html">Community</a>
   </div>
-  <div class="nav-right">
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
+</nav>
+
+<header class="topbar">
+  <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <div class="topbar-actions">
+    <button class="theme-btn" id="theme-btn" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
     <div class="search-wrap">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input class="search-input" type="text" placeholder="Search posts…" oninput="doSearch(this.value)">
+      <input class="search-input" type="text" placeholder="Search posts…">
     </div>
-    <button class="btn-post" id="post-btn" onclick="handlePostClick()">+ Post Update</button>
+    <button class="btn-post" id="post-btn">+ Post Update</button>
     <div id="auth-nav" style="display:none;display:flex;align-items:center;gap:1rem">
       <div style="font-size:.8rem;color:var(--text2)">
         <div id="user-name">User</div>
         <div style="font-size:.65rem;color:var(--text3)">logged in</div>
       </div>
-      <button class="theme-btn" onclick="logout()" title="Logout" style="background:rgba(255,45,120,.1);border-color:rgba(255,45,120,.3);color:#ff2d78">🚪</button>
+      <button class="theme-btn" id="logout-btn" title="Logout" style="background:rgba(255,45,120,.1);border-color:rgba(255,45,120,.3);color:#ff2d78">❌</button>
     </div>
     <div id="auth-login" style="display:flex;gap:.5rem">
       <button class="btn-post" onclick="window.location.href='auth.html'" style="background:transparent;border:1px solid var(--border2);color:var(--text2)">Login</button>
     </div>
   </div>
-</nav>
+</header>
 
 <!-- HERO -->
 <section class="hero">
@@ -268,7 +275,9 @@ footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 2rem;te
     <p class="hero-sub">Scholarships, hackathons, breaking tech news, and learning resources — everything a tech mind needs, in one place.</p>
     <div class="hero-cta">
       <button class="cta-primary" onclick="openModal()">Post an Update →</button>
-      <button class="cta-secondary" onclick="filterCat('scholarship')">Browse Scholarships</button>
+      <button class="cta-secondary" onclick="window.location.href='schorlarships.html'">Browse Scholarships</button>
+      <button class="cta-secondary" onclick="window.location.href='hackathons.html'">Browse Hackathons</button>
+      <button class="cta-secondary" onclick="window.location.href='learning.html'">Browse Learning Resources</button>
     </div>
     <div class="hero-stats">
       <div class="hstat"><div class="hstat-num" id="c-members">12K+</div><div class="hstat-label">Members</div></div>
@@ -312,8 +321,9 @@ footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 2rem;te
     <div class="filter-bar">
       <button class="filt-btn active" onclick="setSort('latest',this)">Latest</button>
       <button class="filt-btn" onclick="setSort('popular',this)">Most Popular</button>
-      <button class="filt-btn" onclick="filterCat('scholarship');setSort('latest',this)">🎓 Scholarships</button>
-      <button class="filt-btn" onclick="filterCat('hackathon');setSort('latest',this)">⚡ Hackathons</button>
+      <button class="filt-btn" onclick="window.location.href='schorlarships.html'">🎓 Scholarships</button>
+      <button class="filt-btn" onclick="window.location.href='hackathons.html'">⚡ Hackathons</button>
+      <button class="filt-btn" onclick="window.location.href='learning.html'">📚 Learning</button>
     </div>
     <div id="feed" class="feed"></div>
   </main>
@@ -409,9 +419,6 @@ footer{border-top:1px solid var(--border);margin-top:4rem;padding:2.5rem 2rem;te
 
 <script src="js/api.js"></script>
 <script>
-// ===== API SERVICE =====
-const api = new ApiService('http://localhost:5000/api');
-
 // ===== AUTH STATE =====
 let currentUser = null;
 let isAuthenticated = false;
@@ -464,6 +471,7 @@ function logout() {
     window.location.href = 'auth.html';
   }, 1000);
 }
+window.logout = logout;
 
 function handlePostClick() {
   if (!isAuthenticated) {
@@ -589,10 +597,16 @@ function filterCat(cat, navEl, sideEl){
   if(sideEl) sideEl.classList.add('active');
   document.getElementById('feed-title').textContent = feedTitles[cat]||'Latest Updates';
   renderFeed();
+
+  const navMenu = document.getElementById('navmenu');
+  if(window.innerWidth <= 768 && navMenu) navMenu.classList.remove('open');
+
   window.scrollTo({top:document.querySelector('.main-wrap').offsetTop-80,behavior:'smooth'});
 }
+window.filterCat = filterCat;
 
 function doSearch(val){activeSearch=val;renderFeed();}
+window.doSearch = doSearch;
 
 function setSort(mode,el){
   sortMode=mode;
@@ -654,15 +668,35 @@ function submitPost(){
     sourceUrl
   }).then(response=>{
     closeModal();
-    // Add to local posts array
-    posts.unshift(response.data);
+    const newPost = response.data.post;
+    const authorName = typeof newPost.author === 'object' ? (newPost.author.name || 'Tech HQ') : (newPost.author || 'Tech HQ');
+    const authorInitials = authorName.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const post = {
+      id:newPost._id,
+      cat:newPost.category||'news',
+      featured:newPost.featured||false,
+      title:newPost.title,
+      excerpt:newPost.content,
+      author:authorName,
+      authorId:typeof newPost.author === 'object' ? newPost.author._id : null,
+      ai:authorInitials,
+      ac:['#00e5ff','#00ff88','#a78bfa','#f59e0b','#ff2d78'][Math.floor(Math.random()*5)],
+      date:new Date(newPost.createdAt).toLocaleDateString(),
+      ts:new Date(newPost.createdAt).getTime(),
+      likes:0,
+      comments:0,
+      views:0,
+      tags:newPost.tags||[],
+      icon:{news:'📡',scholarship:'🎓',hackathon:'⚡',learning:'📚',community:'💬'}[newPost.category]||'📝'
+    };
+    posts.unshift(post);
     renderFeed();renderCounts();
     showToast('✓ Your update has been published!');
-    // Clear form
     ['p-title','p-content','p-author','p-tags','p-url'].forEach(id=>document.getElementById(id).value='');
   }).catch(error=>{
     console.error('Error creating post:',error);
-    showToast('✗ Failed to publish. Please try again.');
+    const validationMessage = error.errors ? error.errors.map(e=>`${e.field}: ${e.message}`).join(' | ') : error.message;
+    showToast(`✗ ${validationMessage}`);
   });
 }
 
@@ -715,6 +749,28 @@ function toggleTheme(){
   document.getElementById('theme-btn').textContent=isLight?'🌙':'☀️';
   localStorage.setItem('techHQ-theme',isLight?'dark':'light');
 }
+window.toggleTheme = toggleTheme;
+
+function initTopbarActions(){
+  const themeBtn = document.getElementById('theme-btn');
+  const postBtn = document.getElementById('post-btn');
+  const searchInput = document.querySelector('.search-input');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  if(postBtn) postBtn.addEventListener('click', handlePostClick);
+  if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
+  if(logoutBtn) logoutBtn.addEventListener('click', logout);
+}
+
+function initMenuToggle(){
+  const toggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('navmenu');
+  if(!toggle||!navMenu) return;
+  toggle.addEventListener('click', ()=>navMenu.classList.toggle('open'));
+  window.addEventListener('resize', ()=>{ if(window.innerWidth > 768) navMenu.classList.remove('open'); });
+}
+
 // Restore saved preference
 (function(){
   const saved=localStorage.getItem('techHQ-theme');
@@ -723,6 +779,8 @@ function toggleTheme(){
 
 // ===== INIT =====
 async function initApp(){
+  initMenuToggle();
+  initTopbarActions();
   // Check authentication
   await checkAuth();
   updateAuthUI();

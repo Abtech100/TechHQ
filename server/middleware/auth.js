@@ -2,11 +2,12 @@
  * Authentication Middleware
  * JWT verification and user authorization
  */
-
 const jwt = require('jsonwebtoken');
 
+const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+
 // Verify JWT token
-exports.verifyToken = (req, res, next) => {
+const verifyToken = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
   
   if (!token) {
@@ -17,7 +18,7 @@ exports.verifyToken = (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+    const decoded = jwt.verify(token, JWT_SECRET);
     req.userId = decoded.id;
     req.user = decoded;
     next();
@@ -36,12 +37,12 @@ exports.verifyToken = (req, res, next) => {
 };
 
 // Optional authentication - doesn't fail if no token
-exports.optionalAuth = (req, res, next) => {
+const optionalAuth = (req, res, next) => {
   const token = req.headers.authorization?.split(' ')[1];
   
   if (token) {
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+      const decoded = jwt.verify(token, JWT_SECRET);
       req.userId = decoded.id;
       req.user = decoded;
     } catch (error) {
@@ -52,7 +53,7 @@ exports.optionalAuth = (req, res, next) => {
 };
 
 // Admin-only access
-exports.requireAdmin = (req, res, next) => {
+const requireAdmin = (req, res, next) => {
   if (req.user?.role !== 'admin') {
     return res.status(403).json({
       status: 'error',
@@ -63,7 +64,7 @@ exports.requireAdmin = (req, res, next) => {
 };
 
 // Moderator or Admin
-exports.requireModerator = (req, res, next) => {
+const requireModerator = (req, res, next) => {
   if (!['moderator', 'admin'].includes(req.user?.role)) {
     return res.status(403).json({
       status: 'error',
@@ -71,4 +72,16 @@ exports.requireModerator = (req, res, next) => {
     });
   }
   next();
+};
+
+const verifyAdmin = (req, res, next) => {
+  verifyToken(req, res, () => requireAdmin(req, res, next));
+};
+
+module.exports = {
+  verifyToken,
+  optionalAuth,
+  requireAdmin,
+  requireModerator,
+  verifyAdmin
 };
