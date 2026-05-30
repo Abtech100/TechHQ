@@ -178,6 +178,17 @@ exports.login = async (req, res) => {
       });
     }
 
+    // Record login history
+    const loginEntry = {
+      timestamp: new Date(),
+      ip: req.ip || req.connection.remoteAddress,
+      userAgent: req.get('User-Agent')
+    };
+
+    // Keep only last 10 entries
+    user.loginHistory = [loginEntry, ...(user.loginHistory || [])].slice(0, 10);
+    await user.save();
+
     // Generate token
     const token = generateToken(user._id, user.role);
 

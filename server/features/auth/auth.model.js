@@ -31,6 +31,15 @@ const userSchema = new mongoose.Schema(
       enum: ['user', 'moderator', 'admin'],
       default: 'user'
     },
+    status: {
+      type: String,
+      enum: ['active', 'suspended', 'banned'],
+      default: 'active'
+    },
+    suspensionReason: {
+      type: String,
+      maxlength: 500
+    },
     bio: {
       type: String,
       maxlength: 250
@@ -99,11 +108,11 @@ userSchema.methods.matchPassword = async function(enteredPassword) {
 
 // Method to get public profile
 userSchema.methods.getPublicProfile = function() {
-  return {
-    _id: this._id,
-    name: this.name,
-    email: this.email,
-    bio: this.bio,
+    return {
+      _id: this._id,
+      name: this.name,
+      email: this.email,
+      bio: this.bio,
     avatar: this.avatar,
     initials: this.initials,
     avatarColor: this.avatarColor,

@@ -125,7 +125,99 @@ class ApiService {
     return this.request('/posts/trending/all', { method: 'GET' });
   }
 
-  // ===== USERS ENDPOINTS =====
+  // ===== SCHOLARSHIPS ENDPOINTS =====
+  async getScholarships(params = {}) {
+    const query = new URLSearchParams(params).toString();
+    return this.request(`/scholarships?${query}`, { method: 'GET' });
+  }
+
+  async createScholarship(data) {
+    return this.request('/scholarships', { method: 'POST', body: JSON.stringify(data) });
+  }
+
+  async updateScholarship(id, data) {
+    return this.request(`/scholarships/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+  }
+
+  async deleteScholarship(id) {
+    return this.request(`/scholarships/${id}`, { method: 'DELETE' });
+  }
+
+  async trackScholarshipClick(id) {
+    return this.request(`/scholarships/${id}/click`, { method: 'POST' });
+  }
+
+  // ===== HACKATHONS ENDPOINTS =====
+  async getHackathons(params = {}) {
+    const query = new URLSearchParams(params).toString();
+    return this.request(`/hackathons?${query}`, { method: 'GET' });
+  }
+
+  async createHackathon(data) {
+    return this.request('/hackathons', { method: 'POST', body: JSON.stringify(data) });
+  }
+
+  async updateHackathon(id, data) {
+    return this.request(`/hackathons/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+  }
+
+  async deleteHackathon(id) {
+    return this.request(`/hackathons/${id}`, { method: 'DELETE' });
+  }
+
+  async trackHackathonClick(id) {
+    return this.request(`/hackathons/${id}/click`, { method: 'POST' });
+  }
+
+  // ===== REPORTS ENDPOINTS =====
+  async getReports() {
+    return this.request('/reports', { method: 'GET' });
+  }
+
+  async createReport(data) {
+    return this.request('/reports', { method: 'POST', body: JSON.stringify(data) });
+  }
+
+  async updateReport(id, data) {
+    return this.request(`/reports/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+  }
+
+  async deleteReport(id) {
+    return this.request(`/reports/${id}`, { method: 'DELETE' });
+  }
+
+  // ===== ANNOUNCEMENTS ENDPOINTS =====
+  async getAnnouncements(admin = false) {
+    const endpoint = admin ? '/announcements' : '/announcements/active';
+    return this.request(endpoint, { method: 'GET' });
+  }
+
+  async createAnnouncement(data) {
+    return this.request('/announcements', { method: 'POST', body: JSON.stringify(data) });
+  }
+
+  async updateAnnouncement(id, data) {
+    return this.request(`/announcements/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+  }
+
+  async deleteAnnouncement(id) {
+    return this.request(`/announcements/${id}`, { method: 'DELETE' });
+  }
+
+  // ===== SETTINGS ENDPOINTS =====
+  async getSettings() {
+    return this.request('/settings', { method: 'GET' });
+  }
+
+  async updateSettings(data) {
+    return this.request('/settings', { method: 'POST', body: JSON.stringify(data) });
+  }
+
+  async getSetting(key) {
+    return this.request(`/settings/${key}`, { method: 'GET' });
+  }
+
+  // ===== HEALTH CHECK =====
   async getUserProfile(id) {
     return this.request(`/users/${id}`, { method: 'GET' });
   }

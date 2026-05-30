@@ -18,5 +18,8 @@ router.post('/:id/follow', verifyToken, userController.followUser);
 
 // Admin only routes
 router.get('/', verifyToken, requireAdmin, userController.getAllUsers);
+router.patch('/:id/admin', verifyToken, requireAdmin, userController.updateUserAdmin);
+router.post('/:id/reset-password', verifyToken, requireAdmin, userController.resetUserPassword);
+router.delete('/:id', verifyToken, requireAdmin, userController.deleteUserAdmin);
 
 module.exports = router;

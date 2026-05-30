@@ -6,10 +6,11 @@
 const express = require('express');
 const router = express.Router();
 const commentController = require('./comments.controller');
-const { verifyToken, optionalAuth } = require('../../middleware/auth');
+const { verifyToken, optionalAuth, requireAdmin } = require('../../middleware/auth');
 const { validateComment, handleValidationErrors } = require('../../middleware/validation');
 
 // Get comments for a post (public)
+router.get('/', verifyToken, requireAdmin, commentController.getAllComments);
 router.get('/post/:postId', optionalAuth, commentController.getPostComments);
 
 // Protected routes

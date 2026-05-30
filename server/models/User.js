@@ -58,6 +58,19 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
+    status: {
+      type: String,
+      enum: ['active', 'suspended', 'banned'],
+      default: 'active'
+    },
+    suspensionReason: String,
+    loginHistory: [
+      {
+        timestamp: { type: Date, default: Date.now },
+        ip: String,
+        userAgent: String
+      }
+    ],
     followers: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User'

@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const controller = require('./settings.controller');
+const { verifyToken, requireAdmin } = require('../../middleware/auth');
+
+router.get('/:key', controller.getSetting);
+
+// Admin only routes
+router.get('/', verifyToken, requireAdmin, controller.getAllSettings);
+router.post('/', verifyToken, requireAdmin, controller.updateSettings);
+
+module.exports = router;

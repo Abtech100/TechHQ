@@ -6,6 +6,7 @@
 
 const User = require('../auth/auth.model');
 const Post = require('../posts/posts.model');
+const Comment = require('../comments/comments.model');
 
 /**
  * Get user profile
@@ -97,10 +98,14 @@ exports.updateUserProfile = async (req, res) => {
  */
 exports.getAllUsers = async (req, res) => {
   try {
-    const { page = 1, limit = 20, search } = req.query;
+    const { page = 1, limit = 20, search, role, verified, status } = req.query;
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
     let filter = {};
+    if (role) filter.role = role;
+    if (status) filter.status = status;
+    if (verified === 'true') filter.isVerified = true;
+    if (verified === 'false') filter.isVerified = false;
     if (search) {
       filter.$or = [
         { name: { $regex: search, $options: 'i' } },
@@ -119,7 +124,12 @@ exports.getAllUsers = async (req, res) => {
     res.status(200).json({
       status: 'success',
       data: {
-        users: users.map(u => u.getPublicProfile()),
+        users: users.map(u => ({
+          ...u.getPublicProfile(),
+          role: u.role,
+          status: u.status,
+          suspensionReason: u.suspensionReason
+        })),
         pagination: {
           total,
           page: parseInt(page),
@@ -132,6 +142,143 @@ exports.getAllUsers = async (req, res) => {
     res.status(500).json({
       status: 'error',
       message: error.message || 'Failed to fetch users'
+    });
+  }
+};
+
+/**
+ * Admin update user controls
+ * PATCH /api/users/:id/admin
+ */
+exports.updateUserAdmin = async (req, res) => {
+  try {
+    const allowed = ['role', 'isVerified', 'status', 'suspensionReason'];
+    const updateData = {};
+
+    allowed.forEach(field => {
+      if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+        updateData[field] = req.body[field];
+      }
+    });
+
+    if (req.params.id === req.userId && updateData.role && updateData.role !== 'admin') {
+      return res.status(400).json({
+        status: 'error',
+        message: 'You cannot remove your own admin role'
+      });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true, runValidators: true }
+    ).select('-password');
+
+    if (!user) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'User not found'
+      });
+    }
+
+    res.status(200).json({
+      status: 'success',
+      message: 'User updated successfully',
+      data: {
+        user: {
+          ...user.getPublicProfile(),
+          role: user.role,
+          status: user.status,
+          suspensionReason: user.suspensionReason
+        }
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: error.message || 'Failed to update user'
+    });
+  }
+};
+
+/**
+ * Admin reset user password
+ * POST /api/users/:id/reset-password
+ */
+exports.resetUserPassword = async (req, res) => {
+  try {
+    const { password } = req.body;
+    if (!password || password.length < 8) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Password must be at least 8 characters'
+      });
+    }
+
+    const user = await User.findById(req.params.id).select('+password');
+    if (!user) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'User not found'
+      });
+    }
+
+    user.password = password;
+    await user.save();
+
+    res.status(200).json({
+      status: 'success',
+      message: 'Password reset successfully'
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: error.message || 'Failed to reset password'
+    });
+  }
+};
+
+/**
+ * Admin delete user and their content
+ * DELETE /api/users/:id
+ */
+exports.deleteUserAdmin = async (req, res) => {
+  try {
+    if (req.params.id === req.userId) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'You cannot delete your own account from this console'
+      });
+    }
+
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'User not found'
+      });
+    }
+
+    const posts = await Post.find({ author: req.params.id }).select('_id');
+    const postIds = posts.map(post => post._id);
+
+    await Comment.deleteMany({
+      $or: [
+        { author: req.params.id },
+        { post: { $in: postIds } }
+      ]
+    });
+    await Post.deleteMany({ author: req.params.id });
+    await User.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+      status: 'success',
+      message: 'User and related content deleted successfully'
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: error.message || 'Failed to delete user'
     });
   }
 };

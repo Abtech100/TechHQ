@@ -6,6 +6,7 @@
 
 const Post = require('./posts.model');
 const User = require('../auth/auth.model');
+const Comment = require('../comments/comments.model');
 
 /**
  * Create a new post
@@ -59,7 +60,13 @@ exports.getPosts = async (req, res) => {
     const { category, sortBy, page = 1, limit = 10, search } = req.query;
 
     let filter = { published: true };
+    if (req.user?.role === 'admin' && req.query.includeUnpublished === 'true') {
+      filter = {};
+    }
     if (category) filter.category = category;
+    if (req.user?.role === 'admin' && req.query.status) {
+      filter.published = req.query.status === 'published';
+    }
 
     // Search functionality
     if (search) {
@@ -167,7 +174,7 @@ exports.updatePost = async (req, res) => {
     }
 
     // Update only allowed fields
-    const { title, content, category, tags, featured } = req.body;
+    const { title, content, category, tags, featured, published } = req.body;
     if (title) post.title = title;
     if (content) {
       post.content = content;
@@ -177,6 +184,9 @@ exports.updatePost = async (req, res) => {
     if (tags) post.tags = tags;
     if (req.user.role === 'admin' && typeof featured === 'boolean') {
       post.featured = featured;
+    }
+    if (req.user.role === 'admin' && typeof published === 'boolean') {
+      post.published = published;
     }
 
     await post.save();
@@ -217,6 +227,7 @@ exports.deletePost = async (req, res) => {
       });
     }
 
+    await Comment.deleteMany({ post: req.params.id });
     await Post.findByIdAndDelete(req.params.id);
 
     // Update user posts count

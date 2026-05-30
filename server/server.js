@@ -23,6 +23,11 @@ const authRoutes = require('./features/auth/auth.routes');
 const postRoutes = require('./features/posts/posts.routes');
 const userRoutes = require('./features/users/users.routes');
 const commentRoutes = require('./features/comments/comments.routes');
+const scholarshipRoutes = require('./features/scholarships/scholarships.routes');
+const hackathonRoutes = require('./features/hackathons/hackathons.routes');
+const reportRoutes = require('./features/reports/reports.routes');
+const announcementRoutes = require('./features/announcements/announcements.routes');
+const settingRoutes = require('./features/settings/settings.routes');
 
 // Initialize app
 const app = express();
@@ -96,6 +101,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/comments', commentRoutes);
+app.use('/api/scholarships', scholarshipRoutes);
+app.use('/api/hackathons', hackathonRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/announcements', announcementRoutes);
+app.use('/api/settings', settingRoutes);
 
 // ===== HEALTH CHECK =====
 app.get('/api/health', (req, res) => {

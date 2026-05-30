@@ -8,6 +8,49 @@ const Comment = require('./comments.model');
 const Post = require('../posts/posts.model');
 
 /**
+ * Get all comments for admin moderation
+ * GET /api/comments
+ */
+exports.getAllComments = async (req, res) => {
+  try {
+    const { page = 1, limit = 50, search, approved } = req.query;
+    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const filter = {};
+
+    if (search) filter.content = { $regex: search, $options: 'i' };
+    if (approved === 'true') filter.approved = true;
+    if (approved === 'false') filter.approved = false;
+
+    const comments = await Comment.find(filter)
+      .populate({ path: 'author', select: 'name email avatar initials avatarColor isVerified role status' })
+      .populate({ path: 'post', select: 'title category' })
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(parseInt(limit));
+
+    const total = await Comment.countDocuments(filter);
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        comments,
+        pagination: {
+          total,
+          page: parseInt(page),
+          limit: parseInt(limit),
+          pages: Math.ceil(total / parseInt(limit))
+        }
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: error.message || 'Failed to fetch comments'
+    });
+  }
+};
+
+/**
  * Create a new comment
  * POST /api/comments
  */
@@ -142,7 +185,7 @@ exports.getPostComments = async (req, res) => {
  */
 exports.updateComment = async (req, res) => {
   try {
-    const { content } = req.body;
+    const { content, approved } = req.body;
 
     let comment = await Comment.findById(req.params.id);
 
@@ -162,6 +205,9 @@ exports.updateComment = async (req, res) => {
     }
 
     if (content) comment.content = content;
+    if (req.user.role === 'admin' && typeof approved === 'boolean') {
+      comment.approved = approved;
+    }
     await comment.save();
 
     res.status(200).json({
