@@ -590,28 +590,3 @@ Your TechHQ platform is now **production-ready** with:
 *TechHQ - Your Tech Headquarters, All in One Place*
 
 *Built with modern technology and best practices for Africa's tech community*
-
-<!--
-<section id="dashboard-view" class="shell hidden">
-  <aside class="side">
-    <div class="brand">TECH<span>HQ</span></div>
-      <div class="nav">
-        <button class="active" type="button" data-panel="overview-panel">Overview</button>
-        <button type="button" data-panel="users-panel">Users</button>
-        <button type="button" data-panel="posts-panel">Posts</button>
-        <button type="button" data-panel="comments-panel">Comments</button>
-        <button type="button" data-panel="scholarships-panel">Scholarships</button>
-        <button type="button" data-panel="hackathons-panel">Hackathons</button>
-        <button type="button" data-panel="learning-panel">Learning</button>
-        <button type="button" data-panel="tags-panel">Tags</button>
-        <button type="button" data-panel="reports-panel">Reports</button>
-        <button type="button" data-panel="announcements-panel">Announcements</button>
-        <button type="button" data-panel="settings-panel">Settings</button>
-      </div>
-      <div class="side-bottom">
-        <a class="link-btn" href="TechHQ.html">View Site</a>
-        <button class="btn danger" id="logout-btn" type="button">Logout</button>
-    </div>
-  </aside>
-</section>  
--->
