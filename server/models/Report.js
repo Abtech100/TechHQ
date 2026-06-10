@@ -8,7 +8,8 @@ const reportSchema = new mongoose.Schema({
   reporter: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   offender: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   status: { type: String, enum: ['open', 'dismissed', 'actioned'], default: 'open' },
-  adminNote: { type: String }
+  adminNote: { type: String },
+  responseToReporter: { type: String }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Report', reportSchema);

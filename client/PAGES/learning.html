@@ -6,505 +6,515 @@
 <title>Learning — Tech HQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#07070f;--bg2:#0c0c1c;--bg-card:rgba(255,255,255,0.03);
-  --accent:#00e5ff;--accent-dim:rgba(0,229,255,0.08);
-  --pink:#ff2d78;--green:#00ff88;--purple:#7c3aed;--amber:#f59e0b;
-  --text:#dde6ff;--text2:#7a8ba0;--text3:#3d4f66;
-  --border:rgba(0,229,255,0.12);--border2:rgba(0,229,255,0.32);
-  --nav:68px;--sidebar-width:240px;
+:root {
+  --bg: #03050a;
+  --panel: rgba(15, 23, 42, 0.6);
+  --panel-solid: #0f172a;
+  --sidebar: #05080f;
+  --line: rgba(255, 255, 255, 0.05);
+  --line-bright: rgba(0, 229, 255, 0.2);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --cyan: #00e5ff;
+  --pink: #ff2d78;
+  --green: #00ff88;
+  --amber: #f59e0b;
+  --violet: #8b5cf6;
+  --nav: 72px;
+  --sidebar-width: 280px;
 }
-[data-theme="light"]{--bg:#f0f4ff;--bg2:#e4eaf8;--bg-card:rgba(0,40,120,0.045);--accent:#007acc;--accent-dim:rgba(0,122,204,0.09);--pink:#d0145a;--green:#006e38;--purple:#5a22cc;--amber:#b45309;--text:#0d1117;--text2:#4a5a72;--text3:#8899b0;--border:rgba(0,122,204,0.18);--border2:rgba(0,122,204,0.42)}
-[data-theme="light"] nav{background:rgba(240,244,255,0.94)}
-[data-theme="light"] .s-card,[data-theme="light"] .res-card,[data-theme="light"] .roadmap-step,[data-theme="light"] .tab-panel{background:rgba(255,255,255,0.72)}
-[data-theme="light"] footer{background:var(--bg2)}
-[data-theme="light"] .modal-inner{background:#e8eeff}
-[data-theme="light"] .modal-overlay{background:rgba(190,205,240,0.78)}
-[data-theme="light"] .tag{background:rgba(0,0,80,0.05)}
-[data-theme="light"] .progress-bar-wrap{background:rgba(0,0,80,.08)}
-[data-theme="light"] .tab-btn{background:rgba(0,0,80,.04)}
-[data-theme="light"] .meta-chip{background:rgba(0,0,80,.05)}
-body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;padding-left:var(--sidebar-width);padding-top:var(--nav);transition:background .3s,color .3s,padding-left .3s,padding-top .3s}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--amber);border-radius:3px}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-right:1px solid var(--border);z-index:1000;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:1.5rem 1rem;gap:1.5rem;overflow:hidden}
-.logo{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:0 0 24px rgba(0,229,255,.45);flex-shrink:0;cursor:pointer;margin-bottom:1rem}
-.logo span{color:var(--pink)}
-.nav-links{display:flex;flex-direction:column;gap:.35rem;width:100%}
-.nav-link{display:block;padding:.85rem 1rem;border-radius:10px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all .2s;border:1px solid transparent;width:100%;text-decoration:none}
-.nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-dim);border-color:var(--border2)}
-.topbar{position:fixed;top:0;left:var(--sidebar-width);right:0;height:var(--nav);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:999;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1.5rem;}
-.menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);color:var(--text2);font-size:1.3rem;cursor:pointer;transition:all .22s;flex-shrink:0}
-.menu-btn:hover{border-color:var(--border2);color:var(--accent);background:var(--accent-dim)}
-.topbar-actions{display:flex;align-items:center;gap:.85rem;flex:1;justify-content:flex-end;flex-wrap:wrap}
-.search-wrap{position:relative;width:220px;min-width:180px}
-.search-wrap svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%)}
-.search-input{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:100%;outline:none;transition:all .2s}
-.search-input:focus{border-color:var(--accent);box-shadow:0 0 12px rgba(0,229,255,.12)}
-.search-input::placeholder{color:var(--text3)}
-.btn-post{background:var(--accent);color:#050510;font-family:'Oxanium',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.1em;padding:.65rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
-.btn-post:hover{box-shadow:0 0 24px rgba(0,229,255,.45);transform:translateY(-1px)}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-.btn-amber{background:var(--amber);color:#050510;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.1em;padding:.45rem 1.25rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
-.btn-amber:hover{box-shadow:0 0 22px rgba(245,158,11,.4);transform:translateY(-1px)}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-left: var(--sidebar-width);
+  padding-top: var(--nav);
+  transition: all 0.3s ease;
+}
 
-/* HERO */
-.page-header{padding:calc(var(--nav)+3rem) 2rem 0;max-width:1400px;margin:0 auto}
-.page-hero{background:linear-gradient(135deg,rgba(245,158,11,.07) 0%,rgba(124,58,237,.05) 50%,transparent 100%);border:1px solid rgba(245,158,11,.18);border-radius:20px;padding:2.5rem 2.5rem 2rem;margin-bottom:2rem;position:relative;overflow:hidden}
-.page-hero::before{content:'📚';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-size:8rem;opacity:.06;pointer-events:none}
-.page-hero-label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.page-hero h1{font-family:'Oxanium',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.75rem}
-.page-hero h1 span{color:var(--amber);text-shadow:0 0 30px rgba(245,158,11,.3)}
-.page-hero p{color:var(--text2);font-size:1rem;max-width:560px;line-height:1.75;margin-bottom:1.5rem}
-.hero-stats-row{display:flex;gap:2rem;flex-wrap:wrap}
-.hstat-num{font-family:'Oxanium',sans-serif;font-size:1.65rem;font-weight:800;line-height:1}
-.hstat-num.amber{color:var(--amber)}
-.hstat-num.purple{color:#a78bfa}
-.hstat-num.green{color:var(--green)}
-.hstat-label{font-size:.68rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-top:.15rem}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--line-bright); border-radius: 10px; }
+
+/* SHARED NAV/TOPBAR */
+nav {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-width);
+  background: var(--sidebar); border-right: 1px solid var(--line);
+  z-index: 1000; display: flex; flex-direction: column; padding: 2rem 1.5rem;
+}
+.logo { font-family: 'Oxanium', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 3rem; color: var(--text); cursor: pointer; }
+.logo span { color: var(--pink); }
+.nav-link { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.2rem; border-radius: 14px; font-size: 1rem; font-weight: 600; color: var(--muted); text-decoration: none; cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav-link:hover, .nav-link.active { color: var(--cyan); background: rgba(0, 229, 255, 0.05); }
+.nav-link.active { border-left: 3px solid var(--cyan); background: linear-gradient(90deg, rgba(0, 229, 255, 0.1), transparent); }
+
+/* PAGE SPECIFIC */
+.page-header { padding: 3rem 2.5rem 0; max-width: 1600px; margin: 0 auto; }
+.page-hero {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(139, 92, 246, 0.03) 60%, transparent 100%);
+  border: 1px solid rgba(245, 158, 11, 0.15); border-radius: 32px;
+  padding: 3.5rem; position: relative; overflow: hidden;
+}
+.page-hero h1 { font-family: 'Oxanium', sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1px; }
+.page-hero h1 span { color: var(--amber); text-shadow: 0 0 30px rgba(245, 158, 11, 0.3); }
+.page-hero p { color: var(--muted); font-size: 1.2rem; max-width: 650px; margin-bottom: 2.5rem; }
 
 /* TABS */
-.tabs-wrap{max-width:1400px;margin:0 auto;padding:0 1.5rem 1rem}
-.tabs{display:flex;gap:.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:.4rem}
-.tab-btn{padding:.55rem 1.25rem;border-radius:8px;border:none;background:transparent;color:var(--text2);font-family:'Oxanium',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .22s;letter-spacing:.06em;white-space:nowrap}
-.tab-btn:hover{color:var(--text)}
-.tab-btn.active{background:var(--amber);color:#050510}
+.tabs-wrap { max-width: 1600px; margin: 2rem auto; padding: 0 2.5rem; }
+.tabs { display: flex; gap: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 0.5rem; width: fit-content; }
+.tab-btn { padding: 0.8rem 2rem; border-radius: 14px; border: none; background: transparent; color: var(--muted); font-family: 'Oxanium'; font-weight: 700; cursor: pointer; transition: 0.3s; }
+.tab-btn.active { background: var(--amber); color: #000; }
 
-/* ROADMAPS TAB */
-.roadmap-section{max-width:1400px;margin:0 auto;padding:0 1.5rem 3rem}
-.roadmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;margin-top:1rem}
-.roadmap-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:all .25s;cursor:pointer;animation:fadeUp .4s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.roadmap-card:hover{border-color:rgba(245,158,11,.32);transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.3)}
-.rm-icon{font-size:2.2rem;margin-bottom:.85rem}
-.rm-title{font-family:'Oxanium',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.35rem}
-.rm-desc{font-size:.88rem;color:var(--text2);line-height:1.65;margin-bottom:.85rem}
-.rm-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.9rem}
-.rm-chip{font-family:'IBM Plex Mono',monospace;font-size:.65rem;padding:.2rem .55rem;border-radius:4px;border:1px solid}
-.chip-beginner{color:var(--green);border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.07)}
-.chip-intermediate{color:var(--amber);border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.07)}
-.chip-advanced{color:var(--pink);border-color:rgba(255,45,120,.3);background:rgba(255,45,120,.07)}
-.chip-weeks{color:var(--accent);border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.07)}
-.rm-progress-label{font-size:.72rem;color:var(--text2);display:flex;justify-content:space-between;margin-bottom:.35rem}
-.progress-bar-wrap{height:5px;background:rgba(255,255,255,.06);border-radius:3px;margin-bottom:.9rem;overflow:hidden}
-.progress-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--pink))}
-.btn-start{width:100%;background:var(--amber);color:#050510;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.08em;padding:.55rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
-.btn-start:hover{box-shadow:0 0 18px rgba(245,158,11,.4)}
-
-/* RESOURCES TAB */
-.resources-section{max-width:1400px;margin:0 auto;padding:0 1.5rem 3rem;display:grid;grid-template-columns:240px 1fr;gap:1.5rem}
-.sidebar{position:sticky;top:calc(var(--nav)+1rem);height:fit-content;display:flex;flex-direction:column;gap:1rem}
-.s-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.25rem}
-.s-head{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
-.filter-pill{display:flex;align-items:center;justify-content:space-between;padding:.5rem .85rem;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:.22rem;border:1px solid transparent;font-weight:600;font-size:.875rem;color:var(--text2);width:100%;background:none;text-align:left}
-.filter-pill:hover{color:var(--text);background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2)}
-.filter-pill.active{color:var(--amber);background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.28)}
-.pill-count{font-size:.68rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
-.tag{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all .2s;font-family:'IBM Plex Mono',monospace;display:inline-block;margin:.18rem .15rem}
-.tag:hover{border-color:var(--amber);color:var(--amber)}
-.main-content{min-width:0}
-.toolbar{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap}
-.toolbar-title{font-family:'Oxanium',sans-serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem;flex:1}
-.toolbar-title::before{content:'';width:3px;height:18px;background:var(--amber);border-radius:2px;box-shadow:0 0 8px var(--amber)}
-.search-bar{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:220px;outline:none;transition:all .2s}
-.search-bar:focus{border-color:var(--amber);box-shadow:0 0 12px rgba(245,158,11,.1)}
-.search-bar::placeholder{color:var(--text3)}
-.search-wrap-bar{position:relative}
-.search-wrap-bar svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
-.sort-select{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .8rem;color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.82rem;outline:none;cursor:pointer;appearance:none;padding-right:1.8rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23f59e0b' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center}
-.sort-select option{background:#0c0c1e}
-
-/* RESOURCE CARD */
-.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
-.res-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.35rem;transition:all .28s;animation:fadeUp .4s ease both;cursor:pointer}
-.res-card:hover{border-color:rgba(245,158,11,.3);transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,0,0,.3)}
-.res-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent);opacity:0;transition:opacity .25s}
-.res-card{position:relative;overflow:hidden}
-.res-card:hover::after{opacity:1}
-.res-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.85rem;gap:.75rem}
-.res-icon{font-size:1.8rem;flex-shrink:0;line-height:1}
-.res-badges{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem}
-.diff-badge{font-family:'IBM Plex Mono',monospace;font-size:.6rem;text-transform:uppercase;padding:.2rem .55rem;border-radius:4px;border:1px solid}
-.diff-beginner{color:var(--green);border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.07)}
-.diff-intermediate{color:var(--amber);border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.07)}
-.diff-advanced{color:var(--pink);border-color:rgba(255,45,120,.3);background:rgba(255,45,120,.07)}
-.free-badge{font-family:'IBM Plex Mono',monospace;font-size:.6rem;text-transform:uppercase;padding:.2rem .55rem;border-radius:4px;color:var(--green);border:1px solid rgba(0,255,136,.3);background:rgba(0,255,136,.07)}
-.paid-badge{font-family:'IBM Plex Mono',monospace;font-size:.6rem;text-transform:uppercase;padding:.2rem .55rem;border-radius:4px;color:var(--accent);border:1px solid rgba(0,229,255,.3);background:rgba(0,229,255,.07)}
-.res-title{font-family:'Oxanium',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.35rem;line-height:1.4}
-.res-platform{font-size:.78rem;color:var(--text2);margin-bottom:.75rem;font-weight:600}
-.res-desc{font-size:.87rem;color:var(--text2);line-height:1.65;margin-bottom:.85rem}
-.meta-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.85rem}
-.meta-chip{font-family:'IBM Plex Mono',monospace;font-size:.65rem;padding:.2rem .55rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text3)}
-.rating-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.85rem}
-.stars{color:var(--amber);font-size:.9rem;letter-spacing:.05em}
-.rating-num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--text2)}
-.res-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.85rem}
-.res-footer{display:flex;align-items:center;gap:.6rem;padding-top:.85rem;border-top:1px solid var(--border)}
-.btn-start-res{flex:1;background:var(--amber);color:#050510;font-family:'Oxanium',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;padding:.52rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
-.btn-start-res:hover{box-shadow:0 0 18px rgba(245,158,11,.4)}
-.btn-bookmark{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
-.btn-bookmark:hover,.btn-bookmark.saved{border-color:var(--amber);color:var(--amber)}
-
-/* TOAST */
-.toast{position:fixed;bottom:2rem;right:2rem;background:#0c0c1e;border:1px solid var(--amber);border-radius:10px;padding:.85rem 1.4rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 0 32px rgba(245,158,11,.18);z-index:3000;transform:translateY(80px);opacity:0;transition:all .3s ease}
-.toast.show{transform:translateY(0);opacity:1}
-[data-theme="light"] .toast{background:#e8eeff}
-footer{border-top:1px solid var(--border);margin-top:5rem;padding:2.5rem 2rem;text-align:center}
-.footer-logo{font-family:'Oxanium',sans-serif;font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-bottom:.5rem}
-.footer-logo span{color:var(--pink)}
-.footer-sub{font-size:.82rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
-.footer-links{display:flex;gap:1.5rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
-.footer-link{font-size:.8rem;color:var(--text2);cursor:pointer;transition:color .2s;text-decoration:none}
-.footer-link:hover{color:var(--accent)}
-.section-label{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem;margin-top:1.2rem}
-.section-title{font-family:'Oxanium',sans-serif;font-size:.95rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
-.section-title::before{content:'';width:3px;height:16px;background:var(--amber);border-radius:2px;box-shadow:0 0 8px var(--amber)}
-@media(max-width:1100px){.resources-section{grid-template-columns:220px 1fr}.roadmap-grid,.cards-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
-@media(max-width:900px){.resources-section{grid-template-columns:1fr}.sidebar{position:static}}
-@media(max-width:768px){
-  body{padding-left:0;padding-top:var(--nav)}
-  nav{top:var(--nav);left:0;right:0;bottom:auto;width:100%;height:auto;max-height:0;overflow:hidden;transition:max-height .25s ease;border-right:none;border-bottom:1px solid var(--border);padding:0 1rem;background:rgba(7,7,15,.97)}
-  nav.open{max-height:360px;padding:1rem}
-  nav .logo{margin-bottom:.75rem}
-  nav .nav-links{display:flex;flex-direction:column;gap:.45rem;width:100%}
-  .topbar{left:0;right:0;padding:0 .75rem}
-  .menu-btn{display:flex}
-  .topbar-actions{gap:.6rem;justify-content:flex-end}
-  .btn-amber{font-size:.72rem;padding:.55rem .75rem;min-height:38px}
-  .page-header{padding:1.25rem .9rem 0}
-  .page-hero{border-radius:14px;padding:1.35rem 1rem;margin-bottom:1rem}
-  .page-hero::before{font-size:4rem;right:1rem}
-  .page-hero-label{font-size:.58rem;letter-spacing:.12em;line-height:1.4}
-  .page-hero h1{font-size:clamp(1.65rem,9vw,2.35rem)}
-  .page-hero p{font-size:.92rem;line-height:1.55}
-  .hero-stats-row{gap:.9rem}
-  .tabs-wrap{padding:0 .75rem .8rem;overflow-x:auto}
-  .tabs{width:max-content;min-width:100%}
-  .roadmap-section,.resources-section{padding:0 .75rem 2rem;gap:1rem}
-  .roadmap-grid,.cards-grid{grid-template-columns:1fr;gap:.85rem}
-  .sidebar{display:grid;grid-template-columns:1fr;gap:.75rem}
-  .s-card,.roadmap-step,.res-card{padding:1rem;border-radius:10px}
-  .toolbar{align-items:stretch;gap:.55rem}
-  .toolbar-title{width:100%;flex-basis:100%}
-  .search-bar,.sort-select{width:100%;min-height:42px}
-  .res-footer{flex-direction:column;align-items:stretch}
-  .btn-start-res,.btn-bookmark{width:100%}
-  .toast{left:.75rem;right:.75rem;bottom:1rem;max-width:none}
+/* CARDS */
+.roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+.roadmap-card {
+  background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 28px;
+  padding: 2.5rem; transition: 0.4s ease; cursor: pointer;
 }
-@media(max-width:480px){
-  .topbar{gap:.5rem}
-  .btn-amber{max-width:calc(100vw - 5.25rem);overflow:hidden;text-overflow:ellipsis}
-  .page-hero{padding:1rem .85rem}
-  .hero-stats-row{display:grid;grid-template-columns:1fr 1fr}
+.roadmap-card:hover { border-color: var(--amber); transform: translateY(-8px); }
+.rm-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+.rm-title { font-family: 'Oxanium'; font-size: 1.6rem; font-weight: 800; margin-bottom: 1rem; }
+.rm-desc { color: var(--muted); margin-bottom: 2rem; font-size: 1.05rem; }
+
+.progress-bar-wrap { height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 1rem; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--pink)); transition: width 1s ease; }
+
+.btn-start { width: 100%; background: rgba(245, 158, 11, 0.1); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.2); font-family: 'Oxanium'; font-weight: 800; padding: 1rem; border-radius: 14px; cursor: pointer; transition: 0.3s; }
+.btn-start:hover { background: var(--amber); color: #000; }
+
+.res-grid { display: grid; grid-template-columns: 300px 1fr; gap: 3rem; }
+.res-card {
+  background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 24px;
+  padding: 2rem; transition: 0.4s ease; cursor: pointer;
+}
+.res-card:hover { border-color: var(--line-bright); }
+.res-image { width: 100%; height: 160px; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; }
+
+@media (max-width: 1000px) {
+  body { padding-left: 0; }
+  nav { transform: translateX(-100%); }
+  nav.open { transform: translateX(0); }
+  .topbar { left: 0; }
+  .res-grid { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 
 <nav id="navmenu">
-  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span> HQ</span></div>
+  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span>HQ</span></div>
   <div class="nav-links">
-    <a class="nav-link" href="TechHQ.html">Home</a>
-    <a class="nav-link" href="TechHQ.html">Tech News</a>
+    <a class="nav-link" href="TechHQ.html">Home Feed</a>
     <a class="nav-link" href="scholarships.html">Scholarships</a>
     <a class="nav-link" href="hackathons.html">Hackathons</a>
     <a class="nav-link active" href="learning.html">Learning</a>
-    <a class="nav-link" href="TechHQ.html">Community</a>
   </div>
 </nav>
+
 <header class="topbar">
-  <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <div class="topbar-left">
+    <button class="menu-btn" id="menu-toggle">☰</button>
+    <div class="current-page">
+      <span class="page-icon">📚</span>
+      <h1 class="page-title">Learning</h1>
+    </div>
+  </div>
   <div class="topbar-actions">
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
-    <button class="btn-amber" onclick="showToast('Learning plan feature coming soon! 📋','📋')">📋 My Learning Plan</button>
+    <button class="btn-post" style="background:var(--amber); color:#000" onclick="showMyProgress()">📊 MY PROGRESS</button>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input class="search-input" type="text" placeholder="Search tracks..." oninput="filterLearning(this.value)">
+    </div>
+    <button class="theme-btn" id="theme-btn">🌙</button>
   </div>
 </header>
 
-<!-- HERO -->
 <div class="page-header">
   <div class="page-hero">
-    <div class="page-hero-label"><span class="live-dot"></span>2,100+ Curated Resources — Always Growing</div>
-    <h1>Level Up Your<br><span>Tech Skills</span></h1>
-    <p>Structured roadmaps, curated courses, tutorials, and articles — everything you need to go from beginner to job-ready in any tech stack.</p>
-    <div class="hero-stats-row">
-      <div class="hstat"><div class="hstat-num amber">2,100+</div><div class="hstat-label">Resources</div></div>
-      <div class="hstat"><div class="hstat-num green">74%</div><div class="hstat-label">Free Content</div></div>
-      <div class="hstat"><div class="hstat-num purple">24</div><div class="hstat-label">Roadmaps</div></div>
-    </div>
+    <h1>Level Up Your <span>Capability</span></h1>
+    <p>Structured roadmaps, interactive challenges, and elite resources to turn you into a top-tier developer.</p>
   </div>
 </div>
 
-<!-- TABS -->
 <div class="tabs-wrap">
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('roadmaps',this)">🗺️ Roadmaps</button>
-    <button class="tab-btn" onclick="switchTab('resources',this)">📚 Resources</button>
-    <button class="tab-btn" onclick="switchTab('videos',this)">🎬 Videos</button>
-    <button class="tab-btn" onclick="switchTab('articles',this)">📝 Articles</button>
+    <button class="tab-btn active" onclick="switchTab('roadmaps',this)">🗺️ ROADMAPS</button>
+    <button class="tab-btn" onclick="switchTab('challenges',this)">⚔️ CHALLENGES</button>
+    <button class="tab-btn" onclick="switchTab('resources',this)">📚 LIBRARY</button>
   </div>
 </div>
 
-<!-- ROADMAPS TAB -->
-<div id="tab-roadmaps" class="roadmap-section">
-  <div class="section-title">Structured Learning Paths — Pick Your Goal</div>
-  <div class="roadmap-grid" id="roadmap-grid"></div>
-</div>
+<div class="page-wrap">
+  <!-- ROADMAPS -->
+  <div id="tab-roadmaps" class="roadmap-grid"></div>
 
-<!-- RESOURCES TAB -->
-<div id="tab-resources" class="resources-section" style="display:none">
-  <aside class="sidebar">
-    <div class="s-card">
-      <div class="s-head">// Resource Type</div>
-      <button class="filter-pill active" onclick="setFilter('all',this)">All Resources<span class="pill-count" id="fc-all">—</span></button>
-      <button class="filter-pill" onclick="setFilter('course',this)">🎓 Courses<span class="pill-count" id="fc-course">—</span></button>
-      <button class="filter-pill" onclick="setFilter('video',this)">🎬 Videos<span class="pill-count" id="fc-video">—</span></button>
-      <button class="filter-pill" onclick="setFilter('article',this)">📝 Articles<span class="pill-count" id="fc-article">—</span></button>
-      <button class="filter-pill" onclick="setFilter('book',this)">📗 Books<span class="pill-count" id="fc-book">—</span></button>
-      <button class="filter-pill" onclick="setFilter('tool',this)">🛠️ Tools<span class="pill-count" id="fc-tool">—</span></button>
-    </div>
-    <div class="s-card">
-      <div class="s-head">// Difficulty</div>
-      <button class="filter-pill" onclick="setDiffFilter('all',this)">All Levels</button>
-      <button class="filter-pill" onclick="setDiffFilter('beginner',this)">🟢 Beginner</button>
-      <button class="filter-pill" onclick="setDiffFilter('intermediate',this)">🟡 Intermediate</button>
-      <button class="filter-pill" onclick="setDiffFilter('advanced',this)">🔴 Advanced</button>
-    </div>
-    <div class="s-card">
-      <div class="s-head">// Pricing</div>
-      <button class="filter-pill" onclick="setPriceFilter('all',this)">All</button>
-      <button class="filter-pill" onclick="setPriceFilter('free',this)">🆓 Free Only</button>
-      <button class="filter-pill" onclick="setPriceFilter('paid',this)">💳 Paid</button>
-    </div>
-    <div class="s-card">
-      <div class="s-head">// Topic</div>
-      <button class="filter-pill" onclick="setTopicFilter('all',this)">All Topics</button>
-      <button class="filter-pill" onclick="setTopicFilter('frontend',this)">Frontend Dev</button>
-      <button class="filter-pill" onclick="setTopicFilter('backend',this)">Backend Dev</button>
-      <button class="filter-pill" onclick="setTopicFilter('data',this)">Data Science</button>
-      <button class="filter-pill" onclick="setTopicFilter('ai',this)">AI / ML</button>
-      <button class="filter-pill" onclick="setTopicFilter('devops',this)">DevOps / Cloud</button>
-      <button class="filter-pill" onclick="setTopicFilter('mobile',this)">Mobile Dev</button>
-    </div>
-  </aside>
-  <main>
-    <div class="toolbar">
-      <div class="toolbar-title" id="res-feed-title">All Resources</div>
-      <div class="search-wrap-bar">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-bar" type="text" placeholder="Search resources…" oninput="doResSearch(this.value)">
-      </div>
-      <select class="sort-select" onchange="setResSort(this.value)">
-        <option value="popular">Sort: Popular</option>
-        <option value="newest">Sort: Newest</option>
-        <option value="rating">Sort: Rating ↑</option>
-      </select>
-    </div>
-    <div class="cards-grid" id="res-cards-grid"></div>
-  </main>
-</div>
+  <!-- CHALLENGES -->
+  <div id="tab-challenges" class="roadmap-grid" style="display:none"></div>
 
-<!-- VIDEOS / ARTICLES TABS (placeholder) -->
-<div id="tab-videos" style="display:none;max-width:1400px;margin:0 auto;padding:3rem 1.5rem;text-align:center">
-  <div style="font-size:3rem;margin-bottom:1rem">🎬</div>
-  <div style="font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:.75rem">Video Library Coming Soon</div>
-  <div style="font-size:.95rem;color:var(--text2);margin-bottom:1.5rem;max-width:420px;margin-left:auto;margin-right:auto">We're curating 500+ tech tutorial videos from YouTube, Udemy, and Coursera — filtered by topic, difficulty, and duration.</div>
-  <button class="btn-amber" onclick="showToast('Subscribed! We\'ll notify you when videos launch.','📬')">Notify Me When Live</button>
-</div>
-<div id="tab-articles" style="display:none;max-width:1400px;margin:0 auto;padding:3rem 1.5rem;text-align:center">
-  <div style="font-size:3rem;margin-bottom:1rem">📝</div>
-  <div style="font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:.75rem">Article Hub Coming Soon</div>
-  <div style="font-size:.95rem;color:var(--text2);margin-bottom:1.5rem;max-width:420px;margin-left:auto;margin-right:auto">Curated articles from Dev.to, Medium, freeCodeCamp, and our own community — searchable and filterable by tech stack.</div>
-  <button class="btn-amber" onclick="showToast('Subscribed! We\'ll notify you when articles launch.','📬')">Notify Me When Live</button>
-</div>
-
-<div class="toast" id="toast"><span id="toast-icon">📚</span><span id="toast-msg">Done!</span></div>
-
-<footer>
-  <div class="footer-logo">TECH<span> HQ</span></div>
-  <div class="footer-sub">// Your tech headquarters, all in one place</div>
-  <div class="footer-links">
-    <a class="footer-link" href="techhq.html">Home</a>
-    <a class="footer-link" href="scholarships.html">Scholarships</a>
-    <a class="footer-link" href="hackathons.html">Hackathons</a>
-    <a class="footer-link" href="learning.html">Learning</a>
-  </div>
-</footer>
-
-<script>
-// ── ROADMAPS DATA ─────────────────────────────────────────────
-const ROADMAPS=[
-  {id:1,icon:'🌐',title:'Frontend Developer',desc:'HTML → CSS → JavaScript → React — the complete path from zero to landing your first frontend job.',difficulty:'Beginner',weeks:'16',progress:0,steps:['HTML & CSS Fundamentals','JavaScript ES6+','DOM Manipulation','React.js Basics','State Management','API Integration','Build 3 Projects','Job Interview Prep']},
-  {id:2,icon:'⚙️',title:'Backend Developer (Node.js)',desc:'Master Node.js, Express, PostgreSQL, REST APIs, and deployment — become a job-ready backend engineer.',difficulty:'Intermediate',weeks:'20',progress:0,steps:['JavaScript Fundamentals','Node.js Core','Express.js APIs','SQL & PostgreSQL','Authentication & JWT','Testing APIs','Docker Basics','Deploy to Cloud']},
-  {id:3,icon:'🤖',title:'AI / Machine Learning',desc:'From Python basics to training neural networks — a structured path into the world of AI and ML.',difficulty:'Intermediate',weeks:'24',progress:0,steps:['Python for Data Science','NumPy & Pandas','Data Visualization','Scikit-Learn ML','Deep Learning Intro','PyTorch / TensorFlow','Build ML Projects','Deploy ML Models']},
-  {id:4,icon:'📱',title:'Mobile Developer (React Native)',desc:'Build cross-platform mobile apps for iOS and Android using React Native and Expo.',difficulty:'Intermediate',weeks:'16',progress:0,steps:['React Fundamentals','React Native Setup','Navigation','State Management','Native Device APIs','Push Notifications','App Store Submission','Build 2 Apps']},
-  {id:5,icon:'☁️',title:'DevOps & Cloud Engineer',desc:'Master Linux, Docker, Kubernetes, CI/CD, and AWS — the complete DevOps engineering roadmap.',difficulty:'Advanced',weeks:'28',progress:0,steps:['Linux Fundamentals','Bash Scripting','Docker & Containers','Kubernetes','CI/CD Pipelines','AWS Core Services','Infrastructure as Code','Monitoring & Observability']},
-  {id:6,icon:'🔒',title:'Cybersecurity Analyst',desc:'Ethical hacking, penetration testing, network security, and incident response — built for beginners.',difficulty:'Beginner',weeks:'20',progress:0,steps:['Networking Fundamentals','Linux & Command Line','Cryptography Basics','Web Security (OWASP)','Ethical Hacking Intro','Penetration Testing Tools','Security Certifications','CTF Challenges']},
-  {id:7,icon:'🗄️',title:'Data Engineer',desc:'Build data pipelines, warehouses, and ETL systems using Python, SQL, Spark, and cloud tools.',difficulty:'Advanced',weeks:'24',progress:0,steps:['SQL Mastery','Python for Data Engineering','Data Warehousing Concepts','Apache Spark','ETL Pipelines','Apache Airflow','Cloud Data Services','Capstone Project']},
-  {id:8,icon:'🎨',title:'UI/UX Designer',desc:'Design beautiful, user-centred interfaces using Figma — from wireframes to complete design systems.',difficulty:'Beginner',weeks:'12',progress:0,steps:['Design Principles','Figma Fundamentals','User Research','Wireframing','Prototyping','Design Systems','Portfolio Projects','Handoff to Developers']},
-];
-
-const progress={};
-
-function renderRoadmaps(){
-  document.getElementById('roadmap-grid').innerHTML=ROADMAPS.map((r,i)=>{
-    const prog=progress[r.id]||0;
-    return `<div class="roadmap-card" style="animation-delay:${i*.06}s">
-      <div class="rm-icon">${r.icon}</div>
-      <div class="rm-title">${r.title}</div>
-      <div class="rm-desc">${r.desc}</div>
-      <div class="rm-meta">
-        <span class="rm-chip chip-${r.difficulty.toLowerCase()}">${r.difficulty}</span>
-        <span class="rm-chip chip-weeks">⏱ ${r.weeks} weeks</span>
-        <span class="rm-chip chip-weeks">${r.steps.length} steps</span>
-      </div>
-      <div class="rm-progress-label"><span>Progress</span><span style="color:var(--amber);font-family:'IBM Plex Mono',monospace">${prog}%</span></div>
-      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${prog}%"></div></div>
-      <button class="btn-start" onclick="startRoadmap(${r.id})">${prog>0?'Continue Learning →':'Start Roadmap →'}</button>
-    </div>`;
-  }).join('');
-}
-
-function startRoadmap(id){
-  const r=ROADMAPS.find(x=>x.id===id);
-  if(!r) return;
-  progress[r.id]=Math.min(100,(progress[r.id]||0)+12);
-  showToast(`Started: ${r.title}! Keep going! 💪`,'🚀');
-  renderRoadmaps();
-}
-
-// ── RESOURCES DATA ────────────────────────────────────────────
-const RESOURCES=[
-  {id:1,icon:'⚛️',title:'The Complete React Developer Course 2025',platform:'Udemy',type:'course',topic:'frontend',difficulty:'intermediate',free:false,price:'$14.99',duration:'40h',rating:4.8,reviews:89000,desc:'Build real-world React applications with hooks, context, Redux, and Next.js. Most comprehensive React course available.',tags:['React','JavaScript','Frontend'],link:'#'},
-  {id:2,icon:'🐍',title:'Python for Everybody (Dr. Chuck)',platform:'Coursera / Free',type:'course',topic:'backend',difficulty:'beginner',free:true,price:'Free',duration:'8 weeks',rating:4.9,reviews:260000,desc:'The most popular Python course in the world. Start from zero and build useful Python programs.',tags:['Python','Beginner','Backend'],link:'#'},
-  {id:3,icon:'🌐',title:'The Odin Project — Full Stack Open',platform:'theodinproject.com',type:'course',topic:'frontend',difficulty:'beginner',free:true,price:'Free',duration:'Self-paced',rating:4.9,reviews:42000,desc:'A free, open-source, project-based web development curriculum covering HTML, CSS, JavaScript, React, and Node.js.',tags:['HTML','CSS','JavaScript','Full Stack'],link:'#'},
-  {id:4,icon:'🤖',title:'Fast.ai: Practical Deep Learning for Coders',platform:'fast.ai',type:'course',topic:'ai',difficulty:'intermediate',free:true,price:'Free',duration:'7 weeks',rating:4.8,reviews:38000,desc:'Learn deep learning by building real models from the start. Top-down approach, no math prerequisites.',tags:['AI','Deep Learning','PyTorch'],link:'#'},
-  {id:5,icon:'🗄️',title:'PostgreSQL Full Course for Beginners',platform:'YouTube / freeCodeCamp',type:'video',topic:'backend',difficulty:'beginner',free:true,price:'Free',duration:'4h 30m',rating:4.7,reviews:12000,desc:'Learn PostgreSQL from scratch — create databases, write complex SQL queries, and build real-world schemas.',tags:['PostgreSQL','SQL','Database'],link:'#'},
-  {id:6,icon:'☁️',title:'AWS Certified Solutions Architect — Associate',platform:'A Cloud Guru',type:'course',topic:'devops',difficulty:'intermediate',free:false,price:'$39/mo',duration:'40h',rating:4.7,reviews:54000,desc:'The most popular AWS certification course. Covers all SAA-C03 exam topics with hands-on labs.',tags:['AWS','Cloud','DevOps','Certification'],link:'#'},
-  {id:7,icon:'🎨',title:'Figma UI Design Masterclass',platform:'Udemy',type:'course',topic:'frontend',difficulty:'beginner',free:false,price:'$13.99',duration:'22h',rating:4.8,reviews:27000,desc:'Design professional UI/UX from scratch in Figma — components, auto-layout, prototyping, and design systems.',tags:['Figma','UI/UX','Design'],link:'#'},
-  {id:8,icon:'📱',title:'React Native + Expo — Build Apps for iOS & Android',platform:'Udemy',type:'course',topic:'mobile',difficulty:'intermediate',free:false,price:'$14.99',duration:'32h',rating:4.7,reviews:18000,desc:'Build production-quality mobile apps from scratch with React Native, Expo, and TypeScript.',tags:['React Native','Mobile','Expo'],link:'#'},
-  {id:9,icon:'🔒',title:'Introduction to Cybersecurity — CompTIA Security+',platform:'Professor Messer / Free',type:'video',topic:'backend',difficulty:'beginner',free:true,price:'Free',duration:'14h',rating:4.9,reviews:31000,desc:'Free, high-quality video course covering all Security+ SY0-701 exam objectives.',tags:['Cybersecurity','Security+','CompTIA'],link:'#'},
-  {id:10,icon:'📊',title:'Data Science Handbook (Jake VanderPlas)',platform:'GitHub / Free PDF',type:'book',topic:'data',difficulty:'intermediate',free:true,price:'Free',duration:'Read ~20h',rating:4.8,reviews:14000,desc:'A comprehensive guide to the Python data science stack including NumPy, Pandas, Matplotlib, and Scikit-Learn.',tags:['Python','Data Science','Pandas','NumPy'],link:'#'},
-  {id:11,icon:'⚙️',title:'Node.js Design Patterns (3rd Ed.)',platform:'Packt / Amazon',type:'book',topic:'backend',difficulty:'advanced',free:false,price:'$45.00',duration:'Read ~30h',rating:4.7,reviews:6500,desc:'Master Node.js architectural patterns, module systems, async programming, and scalable application design.',tags:['Node.js','Backend','Architecture'],link:'#'},
-  {id:12,icon:'🛠️',title:'roadmap.sh — Developer Roadmaps',platform:'roadmap.sh',type:'tool',topic:'frontend',difficulty:'beginner',free:true,price:'Free',duration:'Reference',rating:4.9,reviews:95000,desc:'Community-built roadmaps for every developer role — Frontend, Backend, DevOps, Full Stack, and more.',tags:['Roadmap','Career','All Levels'],link:'#'},
-];
-
-let resFilter='all',diffFilter='all',priceFilter='all',topicFilter='all',resSearch='',resSort='popular';
-const bookmarked=new Set();
-
-function getFiltered(){
-  return RESOURCES.filter(r=>{
-    if(resFilter!=='all'&&r.type!==resFilter) return false;
-    if(diffFilter!=='all'&&r.difficulty!==diffFilter) return false;
-    if(priceFilter==='free'&&!r.free) return false;
-    if(priceFilter==='paid'&&r.free) return false;
-    if(topicFilter!=='all'&&r.topic!==topicFilter) return false;
-    if(resSearch){const q=resSearch.toLowerCase();if(!r.title.toLowerCase().includes(q)&&!r.platform.toLowerCase().includes(q)&&!r.tags.some(t=>t.toLowerCase().includes(q))) return false;}
-    return true;
-  }).sort((a,b)=>{
-    if(resSort==='rating')  return b.rating-a.rating;
-    if(resSort==='newest')  return b.id-a.id;
-    return b.reviews-a.reviews;
-  });
-}
-
-function renderResources(){
-  const data=getFiltered();
-  updateResCounts();
-  if(!data.length){
-    document.getElementById('res-cards-grid').innerHTML='<div style="text-align:center;padding:4rem 2rem;color:var(--text3);font-family:IBM Plex Mono,monospace;font-size:.85rem;grid-column:1/-1">📚 No resources match your filters.</div>';
-    return;
-  }
-  document.getElementById('res-cards-grid').innerHTML=data.map((r,i)=>{
-    const stars='★'.repeat(Math.round(r.rating))+'☆'.repeat(5-Math.round(r.rating));
-    return `<div class="res-card" style="animation-delay:${i*.05}s" onclick="openResource(${r.id})">
-      <div class="res-top">
-        <div class="res-icon">${r.icon}</div>
-        <div class="res-badges">
-          <span class="diff-badge diff-${r.difficulty}">${r.difficulty}</span>
-          <span class="${r.free?'free-badge':'paid-badge'}">${r.free?'Free':r.price}</span>
+  <!-- RESOURCES -->
+  <div id="tab-resources" class="res-grid" style="display:none">
+    <aside>
+      <div style="background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:1.8rem; position:sticky; top:calc(var(--nav)+2rem)">
+        <h3 style="font-family:'IBM Plex Mono'; color:var(--amber); margin-bottom:1.5rem; letter-spacing:0.2em">FILTERS</h3>
+        <div style="display:grid; gap:0.5rem">
+          <button class="filter-pill active" onclick="setResFilter('all',this)">All</button>
+          <button class="filter-pill" onclick="setResFilter('video',this)">Video Lessons</button>
+          <button class="filter-pill" onclick="setResFilter('article',this)">Articles</button>
+          <button class="filter-pill" onclick="setResFilter('course',this)">Courses</button>
         </div>
       </div>
-      <div class="res-title">${r.title}</div>
-      <div class="res-platform">${r.platform}</div>
-      <div class="res-desc">${r.desc}</div>
-      <div class="meta-row">
-        <span class="meta-chip">⏱ ${r.duration}</span>
-        <span class="meta-chip">${r.type.charAt(0).toUpperCase()+r.type.slice(1)}</span>
+    </aside>
+    <main id="res-cards-grid" style="display:grid; gap:1.5rem"></main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/api.js"></script>
+<script>
+// ==================== DATA & STATE ====================
+let ROADMAPS = [], CHALLENGES = [], RESOURCES = [];
+let userProgress = {};
+
+// ==================== MONGODB INTEGRATION ====================
+async function initApp() {
+  try {
+    await loadLearningData();  
+    renderAll();                
+  } catch (e) {
+    console.error('Failed to initialize app:', e);
+    // Fallback: render with empty data
+    renderAll();
+  }
+}
+
+async function loadLearningData() {
+  try {
+    const response = await api.getLearningContent(); // Make sure this exists in api.js
+    if (response?.data) {
+      ROADMAPS = response.data.roadmaps || [];
+      CHALLENGES = response.data.challenges || [];
+      RESOURCES = response.data.resources || [];
+    }
+  } catch (e) {
+    console.warn("Backend not responding — using local data");
+  }
+  loadUserProgress();
+  renderAll();
+}
+
+function loadUserProgress() {
+  const saved = localStorage.getItem('techHQ_user_progress');
+  userProgress = saved ? JSON.parse(saved) : {};
+}
+
+function saveProgress(id, progress) {
+  userProgress[id] = Math.min(100, progress);
+  localStorage.setItem('techHQ_user_progress', JSON.stringify(userProgress));
+  
+  // Optional backend sync
+  api.updateLearningProgress?.(id, progress).catch(() => {});
+}
+
+// ==================== RENDER FUNCTIONS ====================
+function renderRoadmaps() {
+  const container = document.getElementById('tab-roadmaps');
+  container.innerHTML = ROADMAPS.map(r => {
+    const progress = userProgress[r._id || r.id] || r.progress || 0;
+    return `
+      <div class="roadmap-card" onclick="updateRoadmapProgress('${r._id || r.id}')">
+        <div class="rm-icon">${r.icon || '📍'}</div>
+        <div class="rm-title">${esc(r.title)}</div>
+        <div class="rm-desc">${esc(r.desc || r.description)}</div>
+        <div style="display:flex;justify-content:space-between;margin:1rem 0;font-size:0.85rem">
+          <span>${r.difficulty}</span><span>${r.weeks} weeks</span>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${progress}%"></div></div>
+        <div style="text-align:right;font-size:0.8rem;color:var(--amber)">${progress}% COMPLETE</div>
+        <button class="btn-start">${progress >= 100 ? '✅ MASTERED' : 'CONTINUE PATH'}</button>
       </div>
-      <div class="rating-row">
-        <span class="stars">${stars}</span>
-        <span class="rating-num">${r.rating} (${r.reviews.toLocaleString()} reviews)</span>
-      </div>
-      <div class="res-tags">${r.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
-      <div class="res-footer">
-        <button class="btn-start-res" onclick="event.stopPropagation();openResource(${r.id})">Start Learning →</button>
-        <button class="btn-bookmark ${bookmarked.has(r.id)?'saved':''}" id="bm-${r.id}" onclick="event.stopPropagation();toggleBookmark(${r.id})">${bookmarked.has(r.id)?'★':'☆'}</button>
-      </div>
-    </div>`;
+    `;
   }).join('');
 }
 
-function updateResCounts(){
-  const types=['course','video','article','book','tool'];
-  document.getElementById('fc-all').textContent=RESOURCES.length;
-  types.forEach(t=>{const el=document.getElementById('fc-'+t);if(el)el.textContent=RESOURCES.filter(r=>r.type===t).length;});
+function renderChallenges() {
+  const container = document.getElementById('tab-challenges');
+  container.innerHTML = CHALLENGES.map(c => `
+    <div class="roadmap-card" onclick="startChallenge('${c._id || c.id}')">
+      <div class="rm-icon">${c.solved ? '✅' : '⚔️'}</div>
+      <div class="rm-title">${esc(c.title)}</div>
+      <div class="rm-desc">${esc(c.desc)}</div>
+      <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center">
+        <span style="color:var(--green)">+${c.xp} XP</span>
+        <button class="btn-start" style="width:auto;padding:0.6rem 1.2rem">${c.solved ? 'SOLVED' : 'START CHALLENGE'}</button>
+      </div>
+    </div>
+  `).join('');
 }
 
-function openResource(id){
-  const r=RESOURCES.find(x=>x.id===id);
-  if(!r) return;
-  showToast(`Opening: ${r.title.slice(0,35)}…`,'🚀');
-  setTimeout(()=>window.open(r.link,'_blank'),600);
+function renderResources(filter = 'all') {
+  const filtered = filter === 'all' ? RESOURCES : RESOURCES.filter(r => r.type === filter);
+  const container = document.getElementById('res-cards-grid');
+  
+  container.innerHTML = filtered.map(r => `
+    <div class="res-card" onclick="window.open('${r.url}', '_blank')">
+      ${r.thumbnail ? `<img src="${r.thumbnail}" class="res-image">` : ''}
+      <div style="font-family:'Oxanium';font-size:1.25rem;font-weight:700;margin:1rem 0">${esc(r.title)}</div>
+      <div style="color:var(--muted)">${r.duration || ''}</div>
+      <button class="btn-start" style="margin-top:1.5rem">START LESSON →</button>
+    </div>
+  `).join('');
 }
 
-function toggleBookmark(id){
-  if(bookmarked.has(id)){bookmarked.delete(id);showToast('Removed from bookmarks','📌');}
-  else{bookmarked.add(id);showToast('Resource bookmarked!','⭐');}
+function renderAll() {
+  renderRoadmaps();
+  renderChallenges();
   renderResources();
 }
 
-// Filters
-function setFilter(f,el){resFilter=f;document.querySelectorAll('.s-card:nth-child(1) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderResources();}
-function setDiffFilter(f,el){diffFilter=f;document.querySelectorAll('.s-card:nth-child(2) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderResources();}
-function setPriceFilter(f,el){priceFilter=f;document.querySelectorAll('.s-card:nth-child(3) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderResources();}
-function setTopicFilter(f,el){topicFilter=f;document.querySelectorAll('.s-card:nth-child(4) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderResources();}
-let resSearchT;
-function doResSearch(v){clearTimeout(resSearchT);resSearchT=setTimeout(()=>{resSearch=v;renderResources();},350);}
-function setResSort(v){resSort=v;renderResources();}
-
-// Tabs
-function switchTab(tab,btn){
-  const tabs=['roadmaps','resources','videos','articles'];
-  tabs.forEach(t=>{const el=document.getElementById('tab-'+t);if(el)el.style.display='none';});
-  document.getElementById('tab-'+tab).style.display=tab==='resources'?'grid':'block';
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  if(tab==='resources') renderResources();
+// ==================== ACTIONS ====================
+function updateRoadmapProgress(id) {
+  const current = userProgress[id] || 0;
+  const newProgress = Math.min(100, current + 20);
+  saveProgress(id, newProgress);
+  renderRoadmaps();
+  showToast('Progress saved!', '📈');
 }
 
-function showToast(msg,icon='📚'){
-  document.getElementById('toast-msg').textContent=msg;
-  document.getElementById('toast-icon').textContent=icon;
-  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);
+function startChallenge(id) {
+  const challenge = CHALLENGES.find(c => (c._id || c.id) === id);
+  if (!challenge || challenge.solved) return showToast('Challenge already solved!', '🏆');
+  
+  const solution = prompt(`Challenge: ${challenge.title}\n\nSubmit your solution (or type anything to complete for demo):`);
+  if (solution) {
+    challenge.solved = true;
+    showToast(`+${challenge.xp} XP Awarded!`, '🎉');
+    renderChallenges();
+  }
 }
-function toggleTheme(){const r=document.documentElement,isL=r.getAttribute('data-theme')==='light';r.setAttribute('data-theme',isL?'dark':'light');document.getElementById('theme-btn').textContent=isL?'🌙':'☀️';localStorage.setItem('techhq-theme',isL?'dark':'light');}
-(function(){const s=localStorage.getItem('techhq-theme');if(s==='light'){document.documentElement.setAttribute('data-theme','light');document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('theme-btn');if(b)b.textContent='☀️';})}})();
+
+function showMyProgress() {
+  const total = ROADMAPS.length ? Math.round(ROADMAPS.reduce((sum, r) => sum + (userProgress[r._id || r.id] || 0), 0) / ROADMAPS.length) : 0;
+  showToast(`Overall Progress: ${total}% — Keep pushing!`, '🔥');
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+
+  document.getElementById('tab-roadmaps').style.display = tab === 'roadmaps' ? 'grid' : 'none';
+  document.getElementById('tab-challenges').style.display = tab === 'challenges' ? 'grid' : 'none';
+  document.getElementById('tab-resources').style.display = tab === 'resources' ? 'grid' : 'none';
+}
+
+function setResFilter(f, el) {
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderResources(f);
+}
+
+function filterLearning(query) {
+  console.log('Search query:', query); // Can be expanded later
+}
+
+function showToast(msg, icon = '✅') {
+  const t = document.getElementById('toast');
+  t.textContent = icon + ' ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function esc(v) {
+  return String(v || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+}
+// Safe view modal background click handler
+function initViewModal() {
+  const viewModal = document.getElementById('view-modal-bg');
+  if (viewModal) {
+    viewModal.addEventListener('click', function(e) {
+      if (e.target === this) closeViewModal();
+    });
+  }
+}
+
+// IMAGE UPLOAD FOR LEARNING POSTS
+let currentUploadUrl = '';
+
+// Compression function (same as before)
+async function compressImage(file, maxWidth = 1200, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let { width, height } = img;
+
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob((blob) => {
+          resolve({ blob, compressedSize: blob.size });
+        }, 'image/jpeg', quality);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Handle image upload (optional)
+async function handleImageUpload(file) {
+  if (!file) return;
+  const preview = document.getElementById('image-preview');
+
+  try {
+    showToast('Compressing image...', '⚙️');
+    const { blob } = await compressImage(file);
+
+    preview.src = URL.createObjectURL(blob);
+    preview.style.display = 'block';
+
+    const formData = new FormData();
+    formData.append('image', blob, file.name);
+
+    const res = await fetch('/api/scholarships/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+
+    if (data.success) {
+      currentUploadUrl = data.url;
+      showToast('Image ready (optional)', '✅');
+    }
+  } catch (err) {
+    console.error(err);
+    showToast('Image processing failed', '⚠️');
+  }
+}
+
+// Initialize upload
+function initImageUpload() {
+  const area = document.getElementById('upload-area');
+  const input = document.getElementById('scholarships-image');
+  if (!area || !input) return;
+
+  area.addEventListener('click', () => input.click());
+  input.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) handleImageUpload(file);
+  });
+
+  // Drag & Drop
+  area.addEventListener('dragover', e => { e.preventDefault(); area.style.borderColor = 'var(--cyan)'; });
+  area.addEventListener('dragleave', () => area.style.borderColor = 'var(--line-bright)');
+  area.addEventListener('drop', e => {
+    e.preventDefault();
+    area.style.borderColor = 'var(--line-bright)';
+    const file = e.dataTransfer.files[0];
+    if (file) handleImageUpload(file);
+  });
+}
+
+// Show Create Modal
+function showCreateModal() {
+  currentUploadUrl = ''; // Reset
+  document.getElementById('image-preview').style.display = 'none';
+  document.getElementById('create-modal').classList.add('open');
+}
+
+function closeCreateModal() {
+  document.getElementById('create-modal').classList.remove('open');
+}
+
+// Submit to MongoDB
+async function submitNewLearningPost() {
+  const title = document.getElementById('create-title').value.trim();
+  if (!title) return showToast('Title is required', '⚠️');
+
+  const newScholarshipsPost = {
+    title,
+    description: document.getElementById('create-desc').value.trim(),
+    prize: parseInt(document.getElementById('create-prize').value) || 0,
+    deadline: document.getElementById('create-deadline').value,
+    image: currentUploadUrl || null,        // ← Optional
+    status: 'open',
+    mode: 'online',
+    tracks: ['General'],
+    // Add other fields as needed
+  };
+
+  try {
+    // Use your existing api.js
+    const res = await api.createScholarshipsPost(newScholarshipsPost);   // Adjust method name if needed
+    showToast('Operation deployed successfully!', '🚀');
+    closeCreateModal();
+    initApp(); // Refresh list
+  } catch (err) {
+    showToast('Deployment failed', '❌');
+    console.error(err);
+  }
+}
+
+// ===== THEME TOGGLE =====
+function toggleTheme(){
+  const root=document.documentElement;
+  const isLight=root.getAttribute('data-theme')==='light';
+  root.setAttribute('data-theme',isLight?'dark':'light');
+  document.getElementById('theme-btn').textContent=isLight?'🌙':'☀️';
+  localStorage.setItem('techHQ-theme',isLight?'dark':'light');
+}
+window.toggleTheme = toggleTheme;
+
+function initTopbarActions(){
+  const themeBtn = document.getElementById('theme-btn');
+  const postBtn = document.getElementById('post-btn');
+  const searchInput = document.querySelector('.search-input');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  if(postBtn) postBtn.addEventListener('click', handlePostClick);
+  if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
+  if(logoutBtn) logoutBtn.addEventListener('click', logout);
+}
 
 function initMenuToggle(){
-  const toggle=document.getElementById('menu-toggle');
-  const nav=document.getElementById('navmenu');
-  if(!toggle||!nav)return;
-  toggle.addEventListener('click',()=>nav.classList.toggle('open'));
-  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('open')));
-  window.addEventListener('resize',()=>{if(window.innerWidth>768)nav.classList.remove('open');});
+  const toggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('navmenu');
+  if(!toggle||!navMenu) return;
+  toggle.addEventListener('click', ()=>navMenu.classList.toggle('open'));
+  window.addEventListener('resize', ()=>{ if(window.innerWidth > 768) navMenu.classList.remove('open'); });
 }
 
+// Restore saved preference
+function loadSavedTheme() {
+  const savedTheme = localStorage.getItem('techHQ-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) {
+    themeBtn.textContent = savedTheme === 'light' ? '☀️' : '🌙';
+  }
+}
+
+initTopbarActions();
 initMenuToggle();
-renderRoadmaps();
+loadSavedTheme();
+initImageUpload();
+initViewModal();       
+initApp();
 </script>
 </body>
 </html>

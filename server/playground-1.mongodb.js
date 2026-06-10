@@ -7,7 +7,7 @@ use('test');
 // Create a new document in the collection.
 db.getCollection('users').insertOne({'Email': 'abiodune752@gmail.com',
     'Name': 'abiodun',
-    'Password': 'Neo212.com',
+    'Password': '',
     'Role': 'admin',
     'CreatedAt': new Date()
 });

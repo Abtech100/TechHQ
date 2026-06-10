@@ -35,6 +35,11 @@ const commentSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
+    status: {
+      type: String,
+      enum: ['approved', 'pending', 'hidden', 'flagged'],
+      default: 'approved'
+    },
     approved: {
       type: Boolean,
       default: true

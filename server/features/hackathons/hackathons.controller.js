@@ -2,13 +2,22 @@ const Hackathon = require('../../models/Hackathon');
 
 exports.getAllHackathons = async (req, res) => {
   try {
-    const { featured, status, archived, search } = req.query;
+    const { featured, status, mode, region, track, search } = req.query;
     const filter = {};
+    
     if (featured === 'true') filter.featured = true;
-    if (status) filter.status = status;
-    if (archived === 'true') filter.archived = true;
-    if (archived === 'false') filter.archived = false;
-    if (search) filter.title = { $regex: search, $options: 'i' };
+    if (status && status !== 'all') filter.status = status;
+    if (mode && mode !== 'all') filter.mode = mode;
+    if (region && region !== 'all') filter.region = region;
+    if (track && track !== 'all') filter.tracks = { $in: [new RegExp(track, 'i')] };
+    
+    if (search) {
+      filter.$or = [
+        { title: { $regex: search, $options: 'i' } },
+        { org: { $regex: search, $options: 'i' } },
+        { tracks: { $in: [new RegExp(search, 'i')] } }
+      ];
+    }
 
     const hackathons = await Hackathon.find(filter).sort({ deadline: 1 });
     res.status(200).json({ status: 'success', data: { hackathons } });

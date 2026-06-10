@@ -1,8 +1,3 @@
-/**
- * TechHQ Server - Main Entry Point
- * Production-ready Express.js API server with security, performance, and scalability in mind.
- * */
-
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -10,13 +5,8 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
-const dns = require('node:dns/promises');
-dns.setServers([
-  '1.1.1.1',
-  '8.8.8.8',
-]) 
 require('dotenv').config();
-
+const config = require('./services/config.js');
 
 // Import routes
 const authRoutes = require('./features/auth/auth.routes');
@@ -28,6 +18,8 @@ const hackathonRoutes = require('./features/hackathons/hackathons.routes');
 const reportRoutes = require('./features/reports/reports.routes');
 const announcementRoutes = require('./features/announcements/announcements.routes');
 const settingRoutes = require('./features/settings/settings.routes');
+const adminRoutes = require('./features/admin/admin.routes');
+const learningRoutes = require('./features/Learning/learning.routes');  
 
 // Initialize app
 const app = express();
@@ -58,25 +50,28 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ limit: '10kb', extended: true }));
 
 // ===== CORS CONFIGURATION =====
-app.use((req, res, next) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-  next();
-});
-
 const corsOptions = {
   origin: [
     'http://localhost:3000',
     'http://localhost:5000',
     'http://127.0.0.1:3000',
+    'http://127.0.0.1:5500',
     process.env.CLIENT_URL || 'http://localhost:3000'
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 };
+
+// Remove any manual header-setting middleware / duplicate cors() calls and use a single configured CORS middleware:
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
+
+app.use(cors({ origin: config.allowedOrigins }));
+app.use(rateLimit({
+  windowMs: config.rateLimitWindowMs,
+  max: config.rateLimitMax,
+}));
 
 // ===== DATABASE CONNECTION =====
 
@@ -106,6 +101,8 @@ app.use('/api/hackathons', hackathonRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/settings', settingRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/learning', learningRoutes);  
 
 // ===== HEALTH CHECK =====
 app.get('/api/health', (req, res) => {

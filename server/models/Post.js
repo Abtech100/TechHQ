@@ -1,8 +1,44 @@
 /**
  * Post Model - Tech news, articles, and updates
  */
-
+// routes/posts.js
+const express = require('express');
+const multer = require('multer');
+const { GridFsStorage } = require('multer-gridfs-storage');
 const mongoose = require('mongoose');
+const router = express.Router();
+
+// GridFS Setup (best for MongoDB)
+const storage = new GridFsStorage({
+  url: process.env.MONGODB_URI || 'mongodb://localhost:27017/techhq',
+  options: {
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+  },
+  file: (req, file) => ({
+    bucketName: 'posts',
+    filename: `${Date.now()}-${file.originalname}`
+  })
+});
+
+const upload = multer({ storage });
+
+// Upload endpoint
+router.post('/upload', upload.single('image'), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ message: 'No file uploaded' });
+
+    res.json({
+      success: true,
+      url: `/uploads/${req.file.filename}`,   // or store full GridFS id
+      filename: req.file.filename,
+      id: req.file.id
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 
 const postSchema = new mongoose.Schema(
   {
@@ -61,9 +97,10 @@ const postSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
-    published: {
-      type: Boolean,
-      default: true
+    status: {
+      type: String,
+      enum: ['draft', 'published', 'archived', 'pending'],
+      default: 'published'
     },
     createdAt: {
       type: Date,
@@ -104,4 +141,5 @@ postSchema.statics.getWithAuthor = async function(id) {
     });
 };
 
-module.exports = mongoose.model('Post', postSchema);
+const Post = mongoose.models.Post || mongoose.model('Post', postSchema);
+module.exports = Post;

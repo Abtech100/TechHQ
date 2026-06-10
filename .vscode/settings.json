@@ -1,7 +1,4 @@
 {
     "mdb.mcp.server": "autoStartEnabled",
-    "mongodbLanguageServer.trace.server": {
-        
-    },
-    "kimi.enableNewConversationShortcut": true
+    "mongodbLanguageServer.trace.server": "verbose"
 }

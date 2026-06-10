@@ -21,312 +21,1192 @@
     .card,.metric{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:1rem}.metric-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.metric-value{font-family:Oxanium,sans-serif;font-size:1.65rem;font-weight:800;margin-top:.25rem}.metric-change{font-size:.78rem;margin-top:.25rem;color:var(--green)}.metric-change.flat{color:var(--muted)}.metric-change.bad{color:var(--red)}
     .toolbar{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.filters{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.form{display:grid;gap:.75rem}.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.input,.select,.textarea{background:#0c121b;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:.62rem .75rem;outline:none;min-width:0}.textarea{min-height:96px;resize:vertical}.input:focus,.select:focus,.textarea:focus{border-color:var(--cyan)}.input{min-width:220px}
     .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:.58rem .8rem;font-weight:700;white-space:nowrap}.btn:hover{border-color:var(--cyan)}.btn.primary{background:var(--cyan);color:#041015;border-color:var(--cyan)}.btn.danger{color:var(--red);border-color:rgba(255,71,111,.4);background:rgba(255,71,111,.08)}.btn.good{color:var(--green);border-color:rgba(0,208,132,.35);background:rgba(0,208,132,.08)}.btn.warn{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
-    .table-wrap{border:1px solid var(--line);border-radius:8px;overflow:auto;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:.72rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;background:#0c121b}td{font-size:.92rem}tr:last-child td{border-bottom:none}.title{font-weight:700;color:var(--text)}.sub{font-size:.78rem;color:var(--muted);margin-top:.15rem}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.14rem .45rem;font-size:.72rem;color:var(--muted);white-space:nowrap}.badge.good{color:var(--green);border-color:rgba(0,208,132,.4);background:rgba(0,208,132,.08)}.badge.warn{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}.badge.bad{color:var(--red);border-color:rgba(255,71,111,.4);background:rgba(255,71,111,.08)}.badge.featured{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
+    .table-wrap{border:1px solid var(--line);border-radius:8px;overflow:auto;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:.72rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;background:#0c121b}td{font-size:.92rem}tr:last-child td{border-bottom:none}.title{font-weight:700;color:var(--text)}.sub{font-size:.78rem;color:var(--muted);margin-top:.15rem}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.14rem .45rem;font-size:.72rem;color:var(--muted);white-space:nowrap}
+    .badge.good{color:var(--green);border-color:rgba(0,208,132,.4);background:rgba(0,208,132,.08)}.badge.warn{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}.badge.bad{color:var(--red);border-color:rgba(255,71,111,.4);background:rgba(255,71,111,.08)}.badge.featured{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
+    .badge.course{color:var(--cyan);border-color:rgba(0,215,255,.4);background:rgba(0,215,255,.08)}.badge.tutorial{color:var(--violet);border-color:rgba(154,124,255,.4);background:rgba(154,124,255,.08)}.badge.documentation{color:var(--green);border-color:rgba(0,208,132,.4);background:rgba(0,208,132,.08)}.badge.video{color:var(--red);border-color:rgba(255,71,111,.4);background:rgba(255,71,111,.08)}.badge.article{color:var(--muted);border-color:rgba(145,161,182,.4);background:rgba(145,161,182,.08)}.badge.book{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
+    .badge.beginner{color:var(--green);border-color:rgba(0,208,132,.4);background:rgba(0,208,132,.08)}.badge.intermediate{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}.badge.advanced{color:var(--red);border-color:rgba(255,71,111,.4);background:rgba(255,71,111,.08)}
+    .badge.roadmap{color:var(--cyan);border-color:rgba(0,215,255,.4);background:rgba(0,215,255,.08)}.badge.challenge{color:var(--violet);border-color:rgba(154,124,255,.4);background:rgba(154,124,255,.08)}.badge.coding{color:var(--green);border-color:rgba(0,208,132,.4);background:rgba(0,208,132,.08)}.badge.design{color:var(--violet);border-color:rgba(154,124,255,.4);background:rgba(154,124,255,.08)}.badge.data{color:var(--cyan);border-color:rgba(0,215,255,.4);background:rgba(0,215,255,.08)}.badge.quiz{color:var(--amber);border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
     .actions{display:flex;gap:.42rem;justify-content:flex-end;flex-wrap:wrap}.list{display:grid;gap:.55rem}.list-item{display:flex;justify-content:space-between;gap:1rem;padding:.65rem;border:1px solid var(--line);border-radius:8px;background:#0c121b}.bar{height:8px;background:#0c121b;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:.4rem}.bar span{display:block;height:100%;background:var(--cyan)}
     .drawer{position:fixed;inset:0;background:rgba(3,5,9,.72);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}.drawer.open{display:flex}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;border:1px solid var(--line);background:var(--panel);border-radius:10px}.modal-head,.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem;border-bottom:1px solid var(--line)}.modal-foot{border-top:1px solid var(--line);border-bottom:none}.modal-body{padding:1rem}
     .msg{min-height:1.2rem;color:var(--red);font-size:.86rem}.toast{position:fixed;right:1rem;bottom:1rem;background:#0c121b;border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem;color:var(--text);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:80}.toast.show{opacity:1;transform:translateY(0)}
+    /* ── Sub-navigation (Learning panel tabs) ── */
+    .sub-nav{display:flex;gap:.4rem;padding:.6rem 0;border-bottom:1px solid var(--line);margin-bottom:1rem;flex-wrap:wrap}
+    .sub-nav button{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:8px;padding:.45rem .9rem;font-size:.88rem;font-weight:600;transition:all .15s}
+    .sub-nav button:hover{border-color:var(--line);background:var(--panel2);color:var(--text)}
+    .sub-nav button.active{border-color:var(--cyan);background:rgba(0,215,255,.07);color:var(--cyan)}
+    /* ── Image upload ── */
+    .img-upload-section{display:grid;gap:.4rem}
+    .img-upload-section label.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .img-drop{border:2px dashed var(--line);border-radius:8px;padding:.75rem;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;overflow:hidden}
+    .img-drop:hover{border-color:var(--cyan)}
+    .img-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .img-drop-text{font-size:.82rem;color:var(--muted);padding:.5rem 0;pointer-events:none}
+    .img-thumb{width:100%;max-height:160px;object-fit:cover;border-radius:6px;display:block;margin-top:.4rem}
+    .img-thumb.hidden{display:none}
+    .img-upload-hint{font-size:.7rem;color:var(--low)}
+    /* ── Progress bar inline ── */
+    .progress-inline{display:flex;align-items:center;gap:.55rem}
+    .progress-inline .bar{flex:1;min-width:80px;margin-top:0}
+    .progress-inline span.pct{font-size:.75rem;color:var(--muted);white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+    /* ── Steps list in roadmap editor ── */
+    .steps-list{display:grid;gap:.35rem}
+    .step-row{display:flex;gap:.4rem;align-items:center}
+    .step-row input{flex:1}
+    .step-row button{flex-shrink:0;padding:.42rem .6rem}
     @media(max-width:1080px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto}.grid,.grid.three{grid-template-columns:repeat(2,1fr)}.toolbar{align-items:flex-start}.top{position:static}.input{min-width:180px}}
     @media(max-width:640px){.main{padding:1rem}.top{margin:-1rem -1rem 1rem;padding:0 1rem;align-items:flex-start;flex-direction:column;justify-content:center}.grid,.grid.two,.grid.three{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.input,.select,.btn{width:100%;min-width:100%}.filters{width:100%}.actions{justify-content:flex-start}.list-item{flex-direction:column}.toast{left:.75rem;right:.75rem}}
   </style>
+  <link rel="stylesheet" href="../css/styles.css">
+  <base target="_blank">
 </head>
 <body>
-  <section id="login-view" class="login">
-    <div class="login-panel">
-      <h1>TECH<span style="color:var(--red)">HQ</span> Admin</h1>
-      <p>Sign in with an admin account and your authenticator code.</p>
-      <form id="admin-login" class="form">
-        <input class="input" id="admin-email" type="email" placeholder="admin@email.com" autocomplete="email" required>
-        <input class="input" id="admin-password" type="password" placeholder="Password" autocomplete="current-password" required>
-        <input class="input" id="admin-mfa-code" type="text" placeholder="6-digit MFA code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
-        <div class="msg" id="login-msg"></div>
-        <button class="btn primary" id="login-btn" type="submit">Sign In</button>
-        <a class="link-btn" href="TechHQ.html">Back to site</a>
-      </form>
-    </div>
-  </section>
 
-  <section id="dashboard-view" class="shell hidden">
-    <aside class="side">
-      <div class="brand">TECH<span>HQ</span></div>
-      <div class="nav">
-        <button class="active" type="button" data-panel="overview-panel">Overview</button>
-        <button type="button" data-panel="users-panel">Users</button>
-        <button type="button" data-panel="posts-panel">Posts</button>
-        <button type="button" data-panel="comments-panel">Comments</button>
-        <button type="button" data-panel="scholarships-panel">Scholarships</button>
-        <button type="button" data-panel="hackathons-panel">Hackathons</button>
-        <button type="button" data-panel="tags-panel">Tags</button>
-        <button type="button" data-panel="reports-panel">Reports</button>
-        <button type="button" data-panel="announcements-panel">Announcements</button>
-        <button type="button" data-panel="settings-panel">Settings</button>
-      </div>
-      <div class="side-bottom">
-        <a class="link-btn" href="TechHQ.html">View Site</a>
-        <button class="btn danger" id="logout-btn" type="button">Logout</button>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="top">
-        <div>
-          <h1 id="page-title">Overview</h1>
-          <div class="admin-meta" id="admin-meta"></div>
-        </div>
-        <button class="btn" id="refresh-all" type="button">Refresh Data</button>
-      </header>
-
-      <section id="overview-panel" class="panel">
-        <div class="section-head"><div><h2>Overview & Analytics</h2><p>Live platform snapshot from available API data.</p></div></div>
-        <div class="grid">
-          <div class="metric"><div class="metric-label">Total Users</div><div class="metric-value" id="metric-users">0</div><div class="metric-change" id="change-users">0% vs last week</div></div>
-          <div class="metric"><div class="metric-label">Total Posts</div><div class="metric-value" id="metric-posts">0</div><div class="metric-change" id="change-posts">0% vs last week</div></div>
-          <div class="metric"><div class="metric-label">Comments</div><div class="metric-value" id="metric-comments">0</div><div class="metric-change" id="change-comments">0% vs last week</div></div>
-          <div class="metric"><div class="metric-label">Views</div><div class="metric-value" id="metric-views">0</div><div class="metric-change flat">Live total</div></div>
-        </div>
-        <div class="grid three">
-          <div class="card"><div class="metric-label">New Signups</div><div class="list" id="signup-summary"></div></div>
-          <div class="card"><div class="metric-label">Most Active Categories</div><div class="list" id="category-summary"></div></div>
-          <div class="card"><div class="metric-label">Real-Time Health</div><div class="list" id="health-summary"></div></div>
-        </div>
-        <div class="grid two">
-          <div class="card"><div class="section-head"><h2>Most Viewed Right Now</h2></div><div class="list" id="top-posts-list"></div></div>
-          <div class="card"><div class="section-head"><h2>Revenue</h2></div><div class="metric-value">$0</div><div class="sub">Paid plans and sponsorship tracking are ready for future payment/provider integration.</div></div>
-        </div>
-      </section>
-
-      <section id="users-panel" class="panel hidden">
-        <div class="section-head"><div><h2>User Management</h2><p>Search, verify, promote, suspend, reset passwords, and delete accounts.</p></div></div>
-        <div class="toolbar">
-          <div class="filters">
-            <input class="input" id="user-search" type="search" placeholder="Search users">
-            <select class="select" id="user-role"><option value="">All roles</option><option value="user">User</option><option value="moderator">Moderator</option><option value="admin">Admin</option></select>
-            <select class="select" id="user-verified"><option value="">Any verification</option><option value="true">Verified</option><option value="false">Unverified</option></select>
-            <select class="select" id="user-status"><option value="">Any status</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="banned">Banned</option></select>
-          </div>
-          <button class="btn" id="refresh-users" type="button">Refresh Users</button>
-        </div>
-        <div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Joined</th><th>Activity</th><th class="right">Actions</th></tr></thead><tbody id="users-body"></tbody></table></div>
-      </section>
-
-      <section id="posts-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Content Management</h2><p>Editorial control over posts, featuring, archiving, editing, deletion, and flags.</p></div><button class="btn primary" type="button" onclick="openPostEditor()">New Editorial Post</button></div>
-        <div class="toolbar">
-          <div class="filters">
-            <input class="input" id="post-search" type="search" placeholder="Search posts">
-            <select class="select" id="post-category"><option value="">All categories</option><option value="news">News</option><option value="scholarship">Scholarship</option><option value="hackathon">Hackathon</option><option value="learning">Learning</option><option value="community">Community</option></select>
-            <select class="select" id="post-status"><option value="">Any status</option><option value="published">Published</option><option value="archived">Archived</option></select>
-          </div>
-          <div class="actions"><button class="btn warn" type="button" onclick="bulkArchivePosts()">Archive Selected</button><button class="btn danger" type="button" onclick="bulkDeletePosts()">Delete Selected</button></div>
-        </div>
-        <div class="table-wrap"><table><thead><tr><th><input id="select-all-posts" type="checkbox"></th><th>Post</th><th>Category</th><th>Status</th><th>Activity</th><th class="right">Actions</th></tr></thead><tbody id="posts-body"></tbody></table></div>
-      </section>
-
-      <section id="comments-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Comment Moderation</h2><p>Review comments, search abusive language, hide, restore, delete, and manage keyword filters.</p></div></div>
-        <div class="toolbar"><div class="filters"><input class="input" id="comment-search" type="search" placeholder="Search comments"><select class="select" id="comment-status"><option value="">Any status</option><option value="true">Approved</option><option value="false">Hidden</option></select></div><button class="btn" id="refresh-comments" type="button">Refresh Comments</button></div>
-        <div class="grid two">
-          <div class="table-wrap"><table><thead><tr><th>Comment</th><th>Post</th><th>Status</th><th class="right">Actions</th></tr></thead><tbody id="comments-body"></tbody></table></div>
-          <div class="card"><h2>Automatic Keyword Filters</h2><p class="sub">Comments containing these words can be auto-hidden after the backend filter worker is added.</p><div class="form" style="margin-top:.8rem"><textarea class="textarea" id="keyword-filters" placeholder="spamword, abusive phrase"></textarea><button class="btn primary" type="button" onclick="saveKeywordFilters()">Save Filters</button></div></div>
-        </div>
-      </section>
-
-      <section id="scholarships-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Scholarship Management</h2><p>Add editorial scholarships, edit deadlines, feature listings, expire old items, and track apply clicks.</p></div><button class="btn primary" type="button" onclick="openListingEditor('scholarship')">Add Scholarship</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Scholarship</th><th>Deadline</th><th>Amount</th><th>Clicks</th><th class="right">Actions</th></tr></thead><tbody id="scholarships-body"></tbody></table></div>
-      </section>
-
-      <section id="hackathons-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Hackathon Management</h2><p>Add listings, update registration status, feature countdown items, archive past events, and track click-throughs.</p></div><button class="btn primary" type="button" onclick="openListingEditor('hackathon')">Add Hackathon</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Hackathon</th><th>Status</th><th>Deadline</th><th>Clicks</th><th class="right">Actions</th></tr></thead><tbody id="hackathons-body"></tbody></table></div>
-      </section>
-
-      <section id="tags-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Category & Tag Management</h2><p>View usage, rename, merge, delete, and pin tags to the sidebar cloud.</p></div></div>
-        <div class="grid two">
-          <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Uses</th><th class="right">Actions</th></tr></thead><tbody id="tags-body"></tbody></table></div>
-          <div class="card"><h2>Merge or Rename Tags</h2><div class="form" style="margin-top:.8rem"><input class="input" id="tag-from" placeholder="Old tag"><input class="input" id="tag-to" placeholder="New tag"><button class="btn primary" type="button" onclick="renameTagAcrossPosts()">Rename / Merge Across Posts</button><div class="sub">This updates all loaded posts through the post API.</div></div></div>
-        </div>
-      </section>
-
-      <section id="reports-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Reports & Flags Queue</h2><p>Action reported posts and comments, track repeat offenders, warn authors, or delete content.</p></div><button class="btn" type="button" onclick="createDemoReport()">Add Demo Report</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Reported Content</th><th>Reason</th><th>Reporter</th><th>Offender</th><th class="right">Actions</th></tr></thead><tbody id="reports-body"></tbody></table></div>
-      </section>
-
-      <section id="announcements-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Notifications & Announcements</h2><p>Create banners, segment newsletters, push notifications, and scheduled campaigns.</p></div></div>
-        <div class="grid two">
-          <div class="card"><h2>Site-Wide Banner</h2><div class="form" style="margin-top:.8rem"><input class="input" id="banner-title" placeholder="Announcement title"><textarea class="textarea" id="banner-body" placeholder="Message users will see"></textarea><input class="input" id="banner-schedule" type="datetime-local"><button class="btn primary" type="button" onclick="saveAnnouncement()">Schedule / Publish</button></div></div>
-          <div class="card"><h2>Newsletter Segment</h2><div class="form" style="margin-top:.8rem"><select class="select" id="newsletter-segment"><option>All users</option><option>Scholarship subscribers</option><option>Hackathon followers</option><option>Moderators only</option></select><textarea class="textarea" id="newsletter-copy" placeholder="Newsletter copy"></textarea><button class="btn warn" type="button" onclick="backendTodo('Email provider integration is required before sending newsletters.')">Prepare Newsletter</button></div></div>
-        </div>
-        <div class="table-wrap"><table><thead><tr><th>Announcement</th><th>Schedule</th><th>Status</th><th class="right">Actions</th></tr></thead><tbody id="announcements-body"></tbody></table></div>
-      </section>
-
-      <section id="settings-panel" class="panel hidden">
-        <div class="section-head"><div><h2>Settings & Configuration</h2><p>Site identity, feature toggles, nav categories, email templates, API key notes, logs, and exports.</p></div></div>
-        <div class="grid two">
-          <div class="card"><h2>Site Identity</h2><div class="form" style="margin-top:.8rem"><input class="input" id="setting-name" placeholder="Site name"><input class="input" id="setting-tagline" placeholder="Tagline"><input class="input" id="setting-logo" placeholder="Logo URL"><button class="btn primary" type="button" onclick="saveSettings()">Save Settings</button></div></div>
-          <div class="card"><h2>Feature Toggles</h2><div class="form" style="margin-top:.8rem"><label><input type="checkbox" id="toggle-registrations"> Allow new registrations</label><label><input type="checkbox" id="toggle-posting"> Allow community posting</label><label><input type="checkbox" id="toggle-alerts"> Enable scholarship alerts</label><button class="btn primary" type="button" onclick="saveSettings()">Save Toggles</button></div></div>
-        </div>
-        <div class="grid two">
-          <div class="card"><h2>Server Logs & API Keys</h2><p class="sub">For safety, secrets stay in server/.env. This console can show masked provider status after a backend settings endpoint is added.</p><div class="list" id="server-log-list"></div></div>
-          <div class="card"><h2>Exports</h2><p class="sub">Download currently loaded admin data as CSV.</p><div class="actions" style="margin-top:.8rem;justify-content:flex-start"><button class="btn" type="button" onclick="exportCsv('users')">Export Users CSV</button><button class="btn" type="button" onclick="exportCsv('posts')">Export Posts CSV</button></div></div>
-        </div>
-      </section>
-    </main>
-  </section>
-
-  <div class="drawer" id="modal-drawer">
-    <div class="modal">
-      <div class="modal-head"><h2 id="modal-title">Editor</h2><button class="btn" type="button" onclick="closeModal()">Close</button></div>
-      <div class="modal-body" id="modal-body"></div>
-      <div class="modal-foot"><span class="sub" id="modal-note"></span><button class="btn primary" id="modal-save" type="button">Save</button></div>
-    </div>
+<!-- ══════════════════════════════════════════════════════════
+     LOGIN
+══════════════════════════════════════════════════════════ -->
+<section id="login-view" class="login">
+  <div class="login-panel">
+    <h1>TECH<span style="color:var(--red)">HQ</span> Admin</h1>
+    <p>Sign in with an admin account and your authenticator code.</p>
+    <form id="admin-login" class="form">
+      <input class="input" id="admin-email" type="email" placeholder="admin@email.com" autocomplete="email" required>
+      <input class="input" id="admin-password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <input class="input" id="admin-mfa-code" type="text" placeholder="6-digit MFA code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      <div class="msg" id="login-msg"></div>
+      <button class="btn primary" id="login-btn" type="submit">Sign In</button>
+      <a class="link-btn" href="TechHQ.html">Back to site</a>
+    </form>
   </div>
-  <div class="toast" id="toast"></div>
+</section>
 
-  <script src="../js/api.js"></script>
-  <script>
-    const adminTokenKey='techHQ_admin_token';
-    const adminUserKey='techHQ_admin_user';
-    const state={posts:[],users:[],comments:[],reports:[],scholarships:[],hackathons:[],announcements:[],settings:{},keywordFilters:[],pinnedTags:[]};
-    const cats=['news','scholarship','hackathon','learning','community'];
-    const $=s=>document.querySelector(s);
-    const $$=s=>Array.from(document.querySelectorAll(s));
-    const fmt=n=>Number(n||0).toLocaleString();
-    const money=n=>'$'+Number(n||0).toLocaleString();
-    const toDate=v=>v?new Date(v).toLocaleDateString():'Unknown';
-    const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-    const uid=()=>`${Date.now()}-${Math.random().toString(16).slice(2)}`;
+<!-- ══════════════════════════════════════════════════════════
+     DASHBOARD SHELL
+══════════════════════════════════════════════════════════ -->
+<section id="dashboard-view" class="shell hidden">
 
-    function saveLocal(key,value){localStorage.setItem(key,JSON.stringify(value));}
-    function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
-    function backendTodo(msg='This control is ready in the admin UI. Add the matching backend endpoint before enabling it in production.'){toast(msg)}
-    function setBusy(button,busy,label){button.disabled=busy;button.textContent=busy?'Working...':label}
+  <aside class="side">
+    <div class="brand">TECH<span>HQ</span></div>
+    <div class="nav">
+      <button class="active" type="button" data-panel="overview-panel">Overview</button>
+      <button type="button" data-panel="users-panel">Users</button>
+      <button type="button" data-panel="posts-panel">Posts</button>
+      <button type="button" data-panel="comments-panel">Comments</button>
+      <button type="button" data-panel="scholarships-panel">Scholarships</button>
+      <button type="button" data-panel="hackathons-panel">Hackathons</button>
+      <button type="button" data-panel="learning-panel">Learning</button>
+      <button type="button" data-panel="tags-panel">Tags</button>
+      <button type="button" data-panel="reports-panel">Reports</button>
+      <button type="button" data-panel="announcements-panel">Announcements</button>
+      <button type="button" data-panel="settings-panel">Settings</button>
+    </div>
+    <div class="side-bottom">
+      <a class="link-btn" href="TechHQ.html">View Site</a>
+      <button class="btn danger" id="logout-btn" type="button">Logout</button>
+    </div>
+  </aside>
 
-    function showDashboard(){
-      const admin=JSON.parse(localStorage.getItem(adminUserKey)||'{}');
-      $('#login-view').classList.add('hidden');$('#dashboard-view').classList.remove('hidden');
-      $('#admin-meta').textContent=admin.email?`${admin.name||'Admin'} / ${admin.email}`:'Admin session';
-      api.setToken(localStorage.getItem(adminTokenKey));
-      loadAll();
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1 id="page-title">Overview</h1>
+        <div class="admin-meta" id="admin-meta"></div>
+      </div>
+      <button class="btn" id="refresh-all" type="button">Refresh Data</button>
+    </header>
+
+    <!-- ── OVERVIEW ── -->
+    <section id="overview-panel" class="panel">
+      <div class="section-head"><div><h2>Overview & Analytics</h2><p>Live platform snapshot from available API data.</p></div></div>
+      <div class="grid">
+        <div class="metric"><div class="metric-label">Total Users</div><div class="metric-value" id="metric-users">0</div><div class="metric-change" id="change-users">0% vs last week</div></div>
+        <div class="metric"><div class="metric-label">Total Posts</div><div class="metric-value" id="metric-posts">0</div><div class="metric-change" id="change-posts">0% vs last week</div></div>
+        <div class="metric"><div class="metric-label">Comments</div><div class="metric-value" id="metric-comments">0</div><div class="metric-change" id="change-comments">0% vs last week</div></div>
+        <div class="metric"><div class="metric-label">Views</div><div class="metric-value" id="metric-views">0</div><div class="metric-change flat">Live total</div></div>
+      </div>
+      <div class="grid three">
+        <div class="card"><div class="metric-label">New Signups</div><div class="list" id="signup-summary"></div></div>
+        <div class="card"><div class="metric-label">Most Active Categories</div><div class="list" id="category-summary"></div></div>
+        <div class="card"><div class="metric-label">Real-Time Health</div><div class="list" id="health-summary"></div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="section-head"><h2>Most Viewed Right Now</h2></div><div class="list" id="top-posts-list"></div></div>
+        <div class="card"><div class="section-head"><h2>Revenue</h2></div><div class="metric-value">$0</div><div class="sub">Paid plans and sponsorship tracking ready for future payment provider integration.</div></div>
+      </div>
+    </section>
+
+    <!-- ── USERS ── -->
+    <section id="users-panel" class="panel hidden">
+      <div class="section-head"><div><h2>User Management</h2><p>Search, verify, promote, suspend, reset passwords, and delete accounts.</p></div></div>
+      <div class="toolbar">
+        <div class="filters">
+          <input class="input" id="user-search" type="search" placeholder="Search users">
+          <select class="select" id="user-role"><option value="">All roles</option><option value="user">User</option><option value="moderator">Moderator</option><option value="admin">Admin</option></select>
+          <select class="select" id="user-verified"><option value="">Any verification</option><option value="true">Verified</option><option value="false">Unverified</option></select>
+          <select class="select" id="user-status"><option value="">Any status</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="banned">Banned</option></select>
+        </div>
+        <button class="btn" id="refresh-users" type="button">Refresh Users</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Joined</th><th>Activity</th><th class="right">Actions</th></tr></thead><tbody id="users-body"></tbody></table></div>
+    </section>
+
+    <!-- ── POSTS ── -->
+    <section id="posts-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Content Management</h2><p>Editorial control over posts, featuring, archiving, editing, deletion, and flags.</p></div><button class="btn primary" type="button" onclick="openPostEditor()">New Editorial Post</button></div>
+      <div class="toolbar">
+        <div class="filters">
+          <input class="input" id="post-search" type="search" placeholder="Search posts">
+          <select class="select" id="post-category"><option value="">All categories</option><option value="news">News</option><option value="scholarship">Scholarship</option><option value="hackathon">Hackathon</option><option value="learning">Learning</option><option value="community">Community</option></select>
+          <select class="select" id="post-status"><option value="">Any status</option><option value="published">Published</option><option value="archived">Archived</option></select>
+        </div>
+        <div class="actions"><button class="btn warn" type="button" onclick="bulkArchivePosts()">Archive Selected</button><button class="btn danger" type="button" onclick="bulkDeletePosts()">Delete Selected</button></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th><input id="select-all-posts" type="checkbox"></th><th>Post</th><th>Category</th><th>Status</th><th>Activity</th><th class="right">Actions</th></tr></thead><tbody id="posts-body"></tbody></table></div>
+    </section>
+
+    <!-- ── COMMENTS ── -->
+    <section id="comments-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Comment Moderation</h2><p>Review comments, search abusive language, hide, restore, delete, and manage keyword filters.</p></div></div>
+      <div class="toolbar"><div class="filters"><input class="input" id="comment-search" type="search" placeholder="Search comments"><select class="select" id="comment-status"><option value="">Any status</option><option value="true">Approved</option><option value="false">Hidden</option></select></div><button class="btn" id="refresh-comments" type="button">Refresh Comments</button></div>
+      <div class="grid two">
+        <div class="table-wrap"><table><thead><tr><th>Comment</th><th>Post</th><th>Status</th><th class="right">Actions</th></tr></thead><tbody id="comments-body"></tbody></table></div>
+        <div class="card"><h2>Automatic Keyword Filters</h2><p class="sub">Comments containing these words can be auto-hidden after the backend filter worker is added.</p><div class="form" style="margin-top:.8rem"><textarea class="textarea" id="keyword-filters" placeholder="spamword, abusive phrase"></textarea><button class="btn primary" type="button" onclick="saveKeywordFilters()">Save Filters</button></div></div>
+      </div>
+    </section>
+
+    <!-- ── SCHOLARSHIPS ── -->
+    <section id="scholarships-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Scholarship Management</h2><p>Add editorial scholarships, edit deadlines, feature listings, expire old items, and track apply clicks.</p></div><button class="btn primary" type="button" onclick="openListingEditor('scholarship')">Add Scholarship</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Scholarship</th><th>Cover</th><th>Deadline</th><th>Amount</th><th>Clicks</th><th class="right">Actions</th></tr></thead><tbody id="scholarships-body"></tbody></table></div>
+    </section>
+
+    <!-- ── HACKATHONS ── -->
+    <section id="hackathons-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Hackathon Management</h2><p>Add listings, update registration status, feature countdown items, archive past events, and track click-throughs.</p></div><button class="btn primary" type="button" onclick="openListingEditor('hackathon')">Add Hackathon</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Hackathon</th><th>Cover</th><th>Status</th><th>Deadline</th><th>Clicks</th><th class="right">Actions</th></tr></thead><tbody id="hackathons-body"></tbody></table></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         LEARNING — with 4 sub-tabs
+    ══════════════════════════════════════════════════════ -->
+    <section id="learning-panel" class="panel hidden">
+      <div class="section-head">
+        <div><h2>Learning Management</h2><p>Manage Roadmaps, Challenges, Resources, and track per-user progress.</p></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn primary" id="btn-add-roadmap"   onclick="openRoadmapEditor()">+ New Roadmap</button>
+          <button class="btn primary" id="btn-add-challenge" onclick="openChallengeEditor()" style="display:none">+ New Challenge</button>
+          <button class="btn primary" id="btn-add-resource"  onclick="openLearningEditor()" style="display:none">+ New Resource</button>
+        </div>
+      </div>
+
+      <!-- Sub-tabs -->
+      <div class="sub-nav" id="learning-sub-nav">
+        <button class="active" onclick="switchLearningSub('roadmaps',this)">🗺️ Roadmaps</button>
+        <button onclick="switchLearningSub('challenges',this)">⚡ Challenges</button>
+        <button onclick="switchLearningSub('resources',this)">📚 Resources</button>
+        <button onclick="switchLearningSub('progress',this)">📊 User Progress</button>
+      </div>
+
+      <!-- ── Roadmaps sub-panel ── -->
+      <div id="sub-roadmaps">
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="roadmap-search" type="search" placeholder="Search roadmaps…">
+            <select class="select" id="roadmap-difficulty"><option value="">All Levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+            <select class="select" id="roadmap-status"><option value="">Any Status</option><option value="published">Published</option><option value="draft">Draft</option></select>
+          </div>
+          <button class="btn" onclick="loadRoadmaps().then(renderRoadmaps)">Refresh</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Roadmap</th><th>Difficulty</th><th>Steps</th><th>Duration</th><th>Status</th><th>Enrollments</th><th class="right">Actions</th></tr></thead><tbody id="roadmaps-body"></tbody></table></div>
+      </div>
+
+      <!-- ── Challenges sub-panel ── -->
+      <div id="sub-challenges" class="hidden">
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="challenge-search" type="search" placeholder="Search challenges…">
+            <select class="select" id="challenge-difficulty"><option value="">All Levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+            <select class="select" id="challenge-category"><option value="">All Categories</option><option value="coding">Coding</option><option value="design">Design</option><option value="data">Data</option><option value="devops">DevOps</option><option value="quiz">Quiz</option></select>
+          </div>
+          <button class="btn" onclick="loadChallenges().then(renderChallenges)">Refresh</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Challenge</th><th>Category</th><th>Difficulty</th><th>XP Reward</th><th>Status</th><th>Completions</th><th class="right">Actions</th></tr></thead><tbody id="challenges-body"></tbody></table></div>
+      </div>
+
+      <!-- ── Resources sub-panel ── -->
+      <div id="sub-resources" class="hidden">
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="learning-search" type="search" placeholder="Search resources…">
+            <select class="select" id="learning-type"><option value="">All Types</option><option value="course">Course</option><option value="tutorial">Tutorial</option><option value="documentation">Documentation</option><option value="video">Video</option><option value="article">Article</option><option value="book">Book</option></select>
+          </div>
+          <button class="btn" onclick="refreshLearning()">Refresh</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Title</th><th>Type</th><th>Level</th><th>Status</th><th>Clicks</th><th class="right">Actions</th></tr></thead><tbody id="learning-body"></tbody></table></div>
+      </div>
+
+      <!-- ── User Progress sub-panel ── -->
+      <div id="sub-progress" class="hidden">
+        <div class="toolbar">
+          <div class="filters">
+            <input class="input" id="progress-search" type="search" placeholder="Search by user or content…">
+            <select class="select" id="progress-type"><option value="">All Types</option><option value="roadmap">Roadmaps</option><option value="challenge">Challenges</option></select>
+          </div>
+          <button class="btn" onclick="loadUserProgress().then(renderUserProgress)">Refresh</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>User</th><th>Content</th><th>Type</th><th>Progress</th><th>Steps Done</th><th>Started</th><th>Last Active</th><th class="right">Actions</th></tr></thead><tbody id="progress-body"></tbody></table></div>
+      </div>
+    </section>
+    <!-- ══ end learning panel ══ -->
+
+    <!-- ── TAGS ── -->
+    <section id="tags-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Category & Tag Management</h2><p>View usage, rename, merge, delete, and pin tags to the sidebar cloud.</p></div></div>
+      <div class="grid two">
+        <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Uses</th><th class="right">Actions</th></tr></thead><tbody id="tags-body"></tbody></table></div>
+        <div class="card"><h2>Merge or Rename Tags</h2><div class="form" style="margin-top:.8rem"><input class="input" id="tag-from" placeholder="Old tag"><input class="input" id="tag-to" placeholder="New tag"><button class="btn primary" type="button" onclick="renameTagAcrossPosts()">Rename / Merge Across Posts</button><div class="sub">Updates all loaded posts through the post API.</div></div></div>
+      </div>
+    </section>
+
+    <!-- ── REPORTS ── -->
+    <section id="reports-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Reports & Flags Queue</h2><p>Action reported posts and comments, track repeat offenders, warn authors, or delete content.</p></div><button class="btn" type="button" onclick="createDemoReport()">Add Demo Report</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Reported Content</th><th>Reason</th><th>Reporter</th><th>Offender</th><th class="right">Actions</th></tr></thead><tbody id="reports-body"></tbody></table></div>
+    </section>
+
+    <!-- ── ANNOUNCEMENTS ── -->
+    <section id="announcements-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Notifications & Announcements</h2><p>Create banners, segment newsletters, push notifications, and scheduled campaigns.</p></div></div>
+      <div class="grid two">
+        <div class="card">
+          <h2>Site-Wide Banner</h2>
+          <div class="form" style="margin-top:.8rem">
+            <input class="input" id="banner-title" placeholder="Announcement title">
+            <textarea class="textarea" id="banner-body" placeholder="Message users will see"></textarea>
+            <input class="input" id="banner-schedule" type="datetime-local">
+            <!-- Image upload for announcements -->
+            <div class="img-upload-section">
+              <span class="lbl">Banner Image (optional)</span>
+              <div class="img-drop" id="ann-img-drop">
+                <input type="file" accept="image/*" id="ann-img-file" onchange="handleImageSelect('ann-img')">
+                <div class="img-drop-text" id="ann-img-text">📷 Click or drag image here</div>
+                <img class="img-thumb hidden" id="ann-img-thumb" src="" alt="Preview">
+              </div>
+              <span class="img-upload-hint">Recommended: 1200×400px, max 5MB. JPG, PNG, WebP.</span>
+            </div>
+            <button class="btn primary" type="button" onclick="saveAnnouncement()">Schedule / Publish</button>
+          </div>
+        </div>
+        <div class="card"><h2>Newsletter Segment</h2><div class="form" style="margin-top:.8rem"><select class="select" id="newsletter-segment"><option>All users</option><option>Scholarship subscribers</option><option>Hackathon followers</option><option>Moderators only</option></select><textarea class="textarea" id="newsletter-copy" placeholder="Newsletter copy"></textarea><button class="btn warn" type="button" onclick="backendTodo('Email provider integration is required before sending newsletters.')">Prepare Newsletter</button></div></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Announcement</th><th>Schedule</th><th>Status</th><th class="right">Actions</th></tr></thead><tbody id="announcements-body"></tbody></table></div>
+    </section>
+
+    <!-- ── SETTINGS ── -->
+    <section id="settings-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Settings & Configuration</h2><p>Site identity, feature toggles, nav categories, email templates, API key notes, logs, and exports.</p></div></div>
+      <div class="grid two">
+        <div class="card"><h2>Site Identity</h2><div class="form" style="margin-top:.8rem"><input class="input" id="setting-name" placeholder="Site name"><input class="input" id="setting-tagline" placeholder="Tagline"><input class="input" id="setting-logo" placeholder="Logo URL"><button class="btn primary" type="button" onclick="saveSettings()">Save Settings</button></div></div>
+        <div class="card"><h2>Feature Toggles</h2><div class="form" style="margin-top:.8rem"><label><input type="checkbox" id="toggle-registrations"> Allow new registrations</label><label><input type="checkbox" id="toggle-posting"> Allow community posting</label><label><input type="checkbox" id="toggle-alerts"> Enable scholarship alerts</label><button class="btn primary" type="button" onclick="saveSettings()">Save Toggles</button></div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h2>Server Logs & API Keys</h2><p class="sub">For safety, secrets stay in server/.env. This console can show masked provider status after a backend settings endpoint is added.</p><div class="list" id="server-log-list"></div></div>
+        <div class="card"><h2>Exports</h2><p class="sub">Download currently loaded admin data as CSV.</p><div class="actions" style="margin-top:.8rem;justify-content:flex-start"><button class="btn" type="button" onclick="exportCsv('users')">Export Users CSV</button><button class="btn" type="button" onclick="exportCsv('posts')">Export Posts CSV</button></div></div>
+      </div>
+    </section>
+
+  </main>
+</section>
+
+<!-- ── MODAL ── -->
+<div class="drawer" id="modal-drawer">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modal-title">Editor</h2><button class="btn" type="button" onclick="closeModal()">Close</button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot"><span class="sub" id="modal-note"></span><button class="btn primary" id="modal-save" type="button">Save</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ══════════════════════════════════════════════════════════
+     CONSTANTS & STATE
+  ══════════════════════════════════════════════════════════ */
+  const adminTokenKey = 'techHQ_admin_token';
+  const adminUserKey  = 'techHQ_admin_user';
+  // Set your backend base URL here (or in window.__TECHHQ_API__ before this script runs)
+  const API_BASE = window.__TECHHQ_API__ || 'http://localhost:5000/api';
+
+  const state = {
+    posts:[], users:[], comments:[], reports:[],
+    scholarships:[], hackathons:[],
+    learning:[], roadmaps:[], challenges:[], userProgress:[],
+    announcements:[], settings:{}, keywordFilters:[], pinnedTags:[],
+    userTotal: 0
+  };
+
+  const cats = ['news','scholarship','hackathon','learning','community'];
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const fmt   = n => Number(n||0).toLocaleString();
+  const money = n => '$' + Number(n||0).toLocaleString();
+  const toDate = v => v ? new Date(v).toLocaleDateString() : 'Unknown';
+  const esc = v => String(v??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  const uid = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+
+  const pendingUploads = {}; // fieldId → File object
+
+
+  /* Returns the HTML string for an image picker block */
+  function imagePickerHtml(fieldId, currentUrl = '', label = 'Cover Image (optional)') {
+    const hasImg = !!currentUrl;
+    return `
+      <div class="img-upload-section">
+        <span class="lbl">${esc(label)}</span>
+        <div class="img-drop">
+          <input type="file" accept="image/*" id="${fieldId}-file" onchange="handleImageSelect('${fieldId}')">
+          <div class="img-drop-text" id="${fieldId}-text">${hasImg ? '📷 Click to replace image' : '📷 Click or drag image here'}</div>
+          <img class="img-thumb ${hasImg?'':'hidden'}" id="${fieldId}-thumb" src="${esc(currentUrl)}" alt="Preview">
+        </div>
+        <span class="img-upload-hint">Max 5MB · JPG, PNG, WebP · Recommended 1200×630px</span>
+      </div>`;
+  }
+
+  /* Called by the file input onchange */
+  window.handleImageSelect = function(fieldId) {
+    const input = document.getElementById(`${fieldId}-file`);
+    const file  = input?.files?.[0];
+    if (!file) return;
+    pendingUploads[fieldId] = file;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const thumb = document.getElementById(`${fieldId}-thumb`);
+      const txt   = document.getElementById(`${fieldId}-text`);
+      if (thumb) { thumb.src = e.target.result; thumb.classList.remove('hidden'); }
+      if (txt)   txt.textContent = '✅ ' + file.name;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  /* Also expose handleImageSelect for announcement panel (inline onclick) */
+  window.handleImageSelect = window.handleImageSelect; // already global
+
+  /* Uploads the pending file for fieldId; returns URL string or null */
+  async function uploadImage(fieldId) {
+    const file = pendingUploads[fieldId];
+    if (!file) return null;
+    const formData = new FormData();
+    formData.append('image', file);
+    const token = localStorage.getItem(adminTokenKey);
+    const res   = await fetch(`${API_BASE}/upload`, {
+      method: 'POST',
+      headers: token ? { 'Authorization': `Bearer ${token}` } : {},
+      body: formData,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Image upload failed');
+    delete pendingUploads[fieldId];
+    return data.data?.url || data.data?.secure_url || data.url || null;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     UTILITY
+  ══════════════════════════════════════════════════════════ */
+  function saveLocal(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2600); }
+  function backendTodo(msg = 'This control is ready. Add the matching backend endpoint before enabling in production.') { toast(msg); }
+  function setBusy(button, busy, label) { button.disabled = busy; button.textContent = busy ? 'Working…' : label; }
+
+  /* ══════════════════════════════════════════════════════════
+     AUTH / SESSION
+  ══════════════════════════════════════════════════════════ */
+  function showDashboard() {
+    const admin = JSON.parse(localStorage.getItem(adminUserKey) || '{}');
+    $('#login-view').classList.add('hidden');
+    $('#dashboard-view').classList.remove('hidden');
+    $('#admin-meta').textContent = admin.email ? `${admin.name || 'Admin'} / ${admin.email}` : 'Admin session';
+    api.setToken(localStorage.getItem(adminTokenKey));
+    loadAll();
+  }
+  function showLogin() { $('#login-view').classList.remove('hidden'); $('#dashboard-view').classList.add('hidden'); }
+
+  /* ══════════════════════════════════════════════════════════
+     DATA LOADERS
+  ══════════════════════════════════════════════════════════ */
+  async function loadAll() {
+    await Promise.all([
+      loadPosts(), loadUsers(), loadComments(),
+      loadScholarships(), loadHackathons(),
+      loadLearning(), loadRoadmaps(), loadChallenges(), loadUserProgress(),
+      loadReports(), loadAnnouncements(), loadSettings(),
+    ]);
+    renderEverything();
+  }
+
+  async function loadPosts() {
+    try {
+      const params = new URLSearchParams({ page:1, limit:100, sortBy:'latest', includeUnpublished:'true' });
+      const cat = $('#post-category')?.value; const srch = $('#post-search')?.value.trim(); const st = $('#post-status')?.value;
+      if (cat)  params.set('category', cat);
+      if (srch) params.set('search', srch);
+      if (st)   params.set('status', st);
+      const res = await api.request(`/posts?${params}`, { method:'GET' });
+      state.posts = res.data?.posts || [];
+    } catch(e) { toast(e.message); }
+  }
+
+  async function loadUsers() {
+    try {
+      const params = new URLSearchParams({ page:1, limit:100 });
+      const srch = $('#user-search')?.value.trim(); const role = $('#user-role')?.value;
+      const ver  = $('#user-verified')?.value;       const st   = $('#user-status')?.value;
+      if (srch) params.set('search', srch); if (role) params.set('role', role);
+      if (ver)  params.set('verified', ver); if (st)   params.set('status', st);
+      const res = await api.request(`/users?${params}`, { method:'GET' });
+      state.users     = res.data?.users || [];
+      state.userTotal = res.data?.pagination?.total || state.users.length;
+    } catch(e) { toast(e.message); }
+  }
+
+  async function loadComments() {
+    try {
+      const params = new URLSearchParams({ page:1, limit:100 });
+      const srch = $('#comment-search')?.value.trim(); const apr = $('#comment-status')?.value;
+      if (srch) params.set('search', srch); if (apr) params.set('approved', apr);
+      const res = await api.request(`/comments?${params}`, { method:'GET' });
+      state.comments = res.data?.comments || [];
+    } catch(e) { state.comments = []; }
+  }
+
+  async function loadScholarships() { try { const r = await api.getScholarships(); state.scholarships = r.data.scholarships; } catch(e) { state.scholarships = []; } }
+  async function loadHackathons()   { try { const r = await api.getHackathons();   state.hackathons   = r.data.hackathons;   } catch(e) { state.hackathons   = []; } }
+  async function loadReports()      { try { const r = await api.getReports();      state.reports      = r.data.reports;      } catch(e) { state.reports      = []; } }
+  async function loadAnnouncements(){ try { const r = await api.getAnnouncements(true); state.announcements = r.data.announcements; } catch(e) { state.announcements = []; } }
+  async function loadSettings()     { try { const r = await api.getSettings();     state.settings     = r.data.settings;     } catch(e) { state.settings     = {}; } }
+
+  async function loadLearning() {
+    try {
+      const params = new URLSearchParams({ page:1, limit:100 });
+      const srch = $('#learning-search')?.value.trim(); const type = $('#learning-type')?.value;
+      if (srch) params.set('search', srch); if (type) params.set('type', type);
+      const res = await api.request(`/learning?${params}`, { method:'GET' });
+      state.learning = res.data?.resources || [];
+    } catch(e) { state.learning = []; }
+  }
+
+  async function loadRoadmaps() {
+    try {
+      const params = new URLSearchParams({ page:1, limit:100 });
+      const srch = $('#roadmap-search')?.value.trim(); const diff = $('#roadmap-difficulty')?.value; const st = $('#roadmap-status')?.value;
+      if (srch) params.set('search', srch); if (diff) params.set('difficulty', diff); if (st) params.set('status', st);
+      const res = await api.request(`/learning/roadmaps?${params}`, { method:'GET' });
+      state.roadmaps = res.data?.roadmaps || [];
+    } catch(e) { state.roadmaps = []; }
+    return state.roadmaps;
+  }
+
+  async function loadChallenges() {
+    try {
+      const params = new URLSearchParams({ page:1, limit:100 });
+      const srch = $('#challenge-search')?.value.trim(); const diff = $('#challenge-difficulty')?.value; const cat = $('#challenge-category')?.value;
+      if (srch) params.set('search', srch); if (diff) params.set('difficulty', diff); if (cat) params.set('category', cat);
+      const res = await api.request(`/learning/challenges?${params}`, { method:'GET' });
+      state.challenges = res.data?.challenges || [];
+    } catch(e) { state.challenges = []; }
+    return state.challenges;
+  }
+
+  async function loadUserProgress() {
+    try {
+      const params = new URLSearchParams({ page:1, limit:200 });
+      const srch = $('#progress-search')?.value.trim(); const type = $('#progress-type')?.value;
+      if (srch) params.set('search', srch); if (type) params.set('contentType', type);
+      const res = await api.request(`/learning/progress?${params}`, { method:'GET' });
+      state.userProgress = res.data?.progress || [];
+    } catch(e) { state.userProgress = []; }
+    return state.userProgress;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     RENDER EVERYTHING
+  ══════════════════════════════════════════════════════════ */
+  function renderEverything() {
+    renderOverview(); renderUsers(); renderPosts(); renderComments();
+    renderListings(); renderLearning(); renderRoadmaps(); renderChallenges();
+    renderUserProgress(); renderTags(); renderReports(); renderAnnouncements();
+    populateSettings(); renderSettingsHelpers();
+  }
+
+  /* ── Overview ── */
+  function pct(cur, prev) { if (!prev && cur) return '+100%'; if (!prev) return '0%'; const n = ((cur-prev)/prev)*100; return `${n>=0?'+':''}${Math.round(n)}%`; }
+  function countBetween(items, s, e) { return items.filter(x => { const d = new Date(x.createdAt); return d >= s && d < e; }).length; }
+
+  function renderOverview() {
+    const now = new Date(), w1 = new Date(now-7*864e5), w2 = new Date(now-14*864e5);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const month = new Date(now.getFullYear(), now.getMonth(), 1);
+    $('#metric-users').textContent    = fmt(state.userTotal || state.users.length);
+    $('#metric-posts').textContent    = fmt(state.posts.length);
+    $('#metric-comments').textContent = fmt(state.comments.length);
+    $('#metric-views').textContent    = fmt(state.posts.reduce((s,p) => s + Number(p.views||0), 0));
+    [['users',state.users],['posts',state.posts],['comments',state.comments]].forEach(([k,arr]) => {
+      const c = countBetween(arr,w1,now), p = countBetween(arr,w2,w1), el = $(`#change-${k}`);
+      el.textContent = `${pct(c,p)} vs last week`;
+      el.className   = 'metric-change ' + (c < p ? 'bad' : c === p ? 'flat' : '');
+    });
+    $('#signup-summary').innerHTML = [['Today',countBetween(state.users,today,now)],['This week',countBetween(state.users,w1,now)],['This month',countBetween(state.users,month,now)]].map(([a,b]) => `<div class="list-item"><span>${a}</span><strong>${fmt(b)}</strong></div>`).join('');
+    const catCounts = cats.map(cat => ({ cat, count: state.posts.filter(p => p.category === cat).length }));
+    const max = Math.max(1, ...catCounts.map(c => c.count));
+    $('#category-summary').innerHTML = catCounts.map(c => `<div><div class="list-item"><span>${c.cat}</span><strong>${fmt(c.count)}</strong></div><div class="bar"><span style="width:${(c.count/max)*100}%"></span></div></div>`).join('');
+    $('#health-summary').innerHTML = `<div class="list-item"><span>Active users estimate</span><strong>${fmt(Math.max(1,Math.min(state.users.length,state.comments.length+state.posts.length)))}</strong></div><div class="list-item"><span>Published posts</span><strong>${fmt(state.posts.filter(p=>p.published!==false).length)}</strong></div><div class="list-item"><span>Archived posts</span><strong>${fmt(state.posts.filter(p=>p.published===false).length)}</strong></div>`;
+    $('#top-posts-list').innerHTML = [...state.posts].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6).map(p => `<div class="list-item"><div><div class="title">${esc(p.title)}</div><div class="sub">${esc(p.category)}</div></div><strong>${fmt(p.views)} views</strong></div>`).join('') || '<div class="sub">No posts yet.</div>';
+  }
+
+  /* ── Users ── */
+  function renderUsers() {
+    const body = $('#users-body');
+    if (!state.users.length) { body.innerHTML = '<tr><td colspan="6">No users found.</td></tr>'; return; }
+    body.innerHTML = state.users.map(u => `<tr>
+      <td><div class="title">${esc(u.name||u.displayName||u.username)}</div><div class="sub">${esc(u.email)}</div></td>
+      <td><span class="badge ${u.role==='admin'?'warn':u.role==='moderator'?'good':''}">${esc(u.role||'user')}</span></td>
+      <td><span class="badge ${u.status==='active'?'good':u.status==='banned'?'bad':'warn'}">${esc(u.status||'active')}</span> ${u.isVerified?'<span class="badge good">Verified</span>':'<span class="badge">Unverified</span>'}</td>
+      <td>${toDate(u.createdAt)}</td>
+      <td>${fmt(u.postsCount)} posts / ${fmt(u.followersCount)} followers</td>
+      <td><div class="actions">
+        <button class="btn"      onclick="viewUser('${u._id}')">Profile</button>
+        <button class="btn good" onclick="setUserRole('${u._id}','moderator')">Promote</button>
+        <button class="btn"      onclick="setUserRole('${u._id}','user')">Demote</button>
+        <button class="btn warn" onclick="verifyUser('${u._id}',${!u.isVerified})">${u.isVerified?'Unverify':'Verify'}</button>
+        <button class="btn danger" onclick="suspendUser('${u._id}')">Suspend</button>
+        <button class="btn"      onclick="resetPassword('${u._id}')">Reset PW</button>
+        <button class="btn danger" onclick="deleteUser('${u._id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  }
+  async function updateUser(id, data) { await api.request(`/users/${id}/admin`, {method:'PATCH',body:JSON.stringify(data)}); await loadUsers(); renderUsers(); renderOverview(); }
+  function viewUser(id) {
+    const u = state.users.find(x => x._id === id); if (!u) return;
+    const history = (u.loginHistory||[]).map(h => `<div class="list-item" style="font-size:.75rem"><span>${new Date(h.timestamp).toLocaleString()}</span><strong>${h.ip}</strong></div>`).join('') || '<div class="sub">No history recorded</div>';
+    openModal('User Profile', `<div class="list"><div class="list-item"><span>Name</span><strong>${esc(u.name||u.displayName)}</strong></div><div class="list-item"><span>Email</span><strong>${esc(u.email)}</strong></div><div class="list-item"><span>Role</span><strong>${esc(u.role)}</strong></div><div class="list-item"><span>Joined</span><strong>${toDate(u.createdAt)}</strong></div><h3 style="margin-top:.75rem">Login History</h3>${history}</div>`, 'Close', closeModal);
+  }
+  async function setUserRole(id, role)     { try { await updateUser(id,{role}); toast('Role updated'); } catch(e) { toast(e.message); } }
+  async function verifyUser(id,isVerified) { try { await updateUser(id,{isVerified}); toast('Verification updated'); } catch(e) { toast(e.message); } }
+  async function suspendUser(id)           { const r = prompt('Suspension reason:'); if (r===null) return; try { await updateUser(id,{status:'suspended',suspensionReason:r}); toast('User suspended'); } catch(e) { toast(e.message); } }
+  async function resetPassword(id)         { const pw = prompt('Temporary password (min 8 chars):'); if (!pw) return; try { await api.request(`/users/${id}/reset-password`,{method:'POST',body:JSON.stringify({password:pw})}); toast('Password reset'); } catch(e) { toast(e.message); } }
+  async function deleteUser(id)            { if (!confirm('Delete user and cascade their data?')) return; try { await api.request(`/users/${id}`,{method:'DELETE'}); toast('User deleted'); await loadAll(); } catch(e) { toast(e.message); } }
+
+  /* ── Posts ── */
+  function renderPosts() {
+    const body = $('#posts-body');
+    if (!state.posts.length) { body.innerHTML = '<tr><td colspan="6">No posts found.</td></tr>'; return; }
+    body.innerHTML = state.posts.map(p => {
+      const a = typeof p.author === 'object' ? (p.author?.displayName||p.author?.name||'Unknown') : 'Unknown';
+      const cover = p.coverImage || p.image ? `<img src="${esc(p.coverImage||p.image)}" style="width:48px;height:34px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.75rem">No image</span>';
+      return `<tr>
+        <td><input class="post-select" type="checkbox" value="${p._id}"></td>
+        <td>${cover}<div class="title" style="margin-top:.3rem">${esc(p.title)}</div><div class="sub">${esc(a)} / ${toDate(p.createdAt)}</div></td>
+        <td><span class="badge">${esc(p.category)}</span></td>
+        <td><span class="badge ${p.published===false?'warn':'good'}">${p.published===false?'Archived':'Published'}</span> ${p.featured?'<span class="badge featured">Featured</span>':''}</td>
+        <td>${fmt(p.views)} views<div class="sub">${fmt(p.likesCount)} likes / ${fmt(p.commentsCount)} comments</div></td>
+        <td><div class="actions">
+          <button class="btn"       onclick="openPostEditor('${p._id}')">Edit</button>
+          <button class="btn good"  onclick="toggleFeatured('${p._id}')">${p.featured?'Unfeature':'Feature'}</button>
+          <button class="btn warn"  onclick="archivePost('${p._id}',${p.published!==false})">${p.published===false?'Publish':'Archive'}</button>
+          <button class="btn danger" onclick="flagPost('${p._id}')">Flag</button>
+          <button class="btn danger" onclick="deletePost('${p._id}')">Delete</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  function postPayload(p, extra={}) { return {title:p.title,content:p.content||p.excerpt||p.title,category:p.category,tags:p.tags||[],featured:!!p.featured,published:p.published!==false,...extra}; }
+  async function savePost(id, data) {
+    if (id) { const p = state.posts.find(x=>x._id===id); await api.updatePost(id, postPayload(p, data)); }
+    else    { backendTodo('Editorial post creation needs an admin-author mapping endpoint.'); return; }
+    await loadPosts(); renderPosts(); renderOverview();
+  }
+  async function toggleFeatured(id)       { const p = state.posts.find(x=>x._id===id); try { await savePost(id,{featured:!p.featured}); toast('Featured updated'); } catch(e) { toast(e.message); } }
+  async function archivePost(id, archive) { try { await savePost(id,{published:!archive}); toast(archive?'Post archived':'Post published'); } catch(e) { toast(e.message); } }
+  async function flagPost(id)             { const p = state.posts.find(x=>x._id===id); try { await api.createReport({type:'post',contentId:id,title:p?.title||'Post',reason:'Flagged as misinformation or spam by admin',offender:p?.author?._id||p?.author}); toast('Added to reports'); await loadReports(); renderReports(); } catch(e) { toast(e.message); } }
+  async function deletePost(id)           { if (!confirm('Permanently delete this post?')) return; try { await api.deletePost(id); toast('Post deleted'); await loadAll(); } catch(e) { toast(e.message); } }
+  function selectedPostIds()              { return $$('.post-select:checked').map(i=>i.value); }
+  async function bulkArchivePosts()       { for (const id of selectedPostIds()) await archivePost(id,true); await loadPosts(); renderPosts(); }
+  async function bulkDeletePosts()        { if (!confirm('Delete selected posts permanently?')) return; for (const id of selectedPostIds()) await api.deletePost(id); toast('Bulk delete complete'); await loadAll(); }
+
+  function openPostEditor(id) {
+    const p = id ? state.posts.find(x=>x._id===id) : {title:'',content:'',category:'news',tags:[],coverImage:''};
+    openModal(
+      id ? 'Edit Post' : 'New Editorial Post',
+      `<div class="form">
+        ${imagePickerHtml('post-cover', p.coverImage||p.image||'')}
+        <input  class="input"   id="edit-title"    placeholder="Title"    value="${esc(p.title)}">
+        <textarea class="textarea" id="edit-content" placeholder="Content">${esc(p.content||'')}</textarea>
+        <select class="select"  id="edit-category">${cats.map(c=>`<option value="${c}" ${p.category===c?'selected':''}>${c}</option>`).join('')}</select>
+        <input  class="input"   id="edit-tags"     placeholder="tags, comma separated" value="${esc((p.tags||[]).join(', '))}">
+      </div>`,
+      'Save Post',
+      async () => {
+        const imgUrl = await uploadImage('post-cover').catch(() => null);
+        const data = {
+          title:    $('#edit-title').value.trim(),
+          content:  $('#edit-content').value.trim(),
+          category: $('#edit-category').value,
+          tags:     $('#edit-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+          ...(imgUrl && { coverImage: imgUrl }),
+        };
+        try { await savePost(id, data); closeModal(); toast('Post saved'); } catch(e) { toast(e.message); }
+      }
+    );
+  }
+
+  /* ── Comments ── */
+  function renderComments() {
+    const body = $('#comments-body');
+    if (!state.comments.length) { body.innerHTML = '<tr><td colspan="4">No comments found or comment admin endpoint unavailable.</td></tr>'; return; }
+    body.innerHTML = state.comments.map(c => `<tr>
+      <td><div class="title">${esc(c.content).slice(0,160)}</div><div class="sub">${esc(c.author?.name||c.author?.displayName||'Unknown')} / ${toDate(c.createdAt)}</div></td>
+      <td>${esc(c.post?.title||'Deleted post')}</td>
+      <td><span class="badge ${c.approved?'good':'warn'}">${c.approved?'Approved':'Hidden'}</span></td>
+      <td><div class="actions">
+        <button class="btn warn"  onclick="toggleComment('${c._id}',${!c.approved})">${c.approved?'Hide':'Restore'}</button>
+        <button class="btn danger" onclick="deleteComment('${c._id}')">Delete</button>
+        <button class="btn"       onclick="flagComment('${c._id}')">Flag</button>
+      </div></td>
+    </tr>`).join('');
+  }
+  async function toggleComment(id, approved) { try { await api.request(`/comments/${id}`,{method:'PUT',body:JSON.stringify({approved})}); toast('Comment updated'); await loadComments(); renderComments(); } catch(e) { toast(e.message); } }
+  async function deleteComment(id)           { if (!confirm('Delete this comment?')) return; try { await api.deleteComment(id); toast('Comment deleted'); await loadComments(); renderComments(); } catch(e) { toast(e.message); } }
+  async function flagComment(id)             { const c = state.comments.find(x=>x._id===id); try { await api.createReport({type:'comment',contentId:id,title:(c?.content||'Comment').slice(0,70),reason:'Flagged by admin for review',offender:c?.author?._id||c?.author}); toast('Comment added to reports'); await loadReports(); renderReports(); } catch(e) { toast(e.message); } }
+  async function saveKeywordFilters()        { const f = $('#keyword-filters').value.split(',').map(x=>x.trim()).filter(Boolean); try { await api.updateSettings({keywordFilters:f}); toast('Keyword filters saved'); await loadSettings(); populateSettings(); } catch(e) { toast(e.message); } }
+
+  /* ── Scholarships & Hackathons ── */
+  function renderListings() { renderScholarships(); renderHackathons(); }
+
+  function renderScholarships() {
+    $('#scholarships-body').innerHTML = state.scholarships.map(s => {
+      const cover = s.image ? `<img src="${esc(s.image)}" style="width:52px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.72rem">—</span>';
+      return `<tr>
+        <td><div class="title">${esc(s.title)}</div><div class="sub">${esc(s.org||'')}</div></td>
+        <td>${cover}</td>
+        <td>${toDate(s.deadline)} ${s.expired?'<span class="badge warn">Expired</span>':''}</td>
+        <td>${money(s.amount)}</td>
+        <td>${fmt(s.clicks)}</td>
+        <td><div class="actions">
+          <button class="btn"       onclick="openListingEditor('scholarship','${s._id}')">Edit</button>
+          <button class="btn good"  onclick="toggleListing('scholarship','${s._id}','featured')">${s.featured?'Unfeature':'Feature'}</button>
+          <button class="btn warn"  onclick="toggleListing('scholarship','${s._id}','expired')">Expire</button>
+          <button class="btn danger" onclick="deleteListing('scholarship','${s._id}')">Delete</button>
+        </div></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="6">No scholarships found.</td></tr>';
+  }
+
+  function renderHackathons() {
+    $('#hackathons-body').innerHTML = state.hackathons.map(h => {
+      const cover = h.image ? `<img src="${esc(h.image)}" style="width:52px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.72rem">—</span>';
+      return `<tr>
+        <td><div class="title">${esc(h.title)}</div></td>
+        <td>${cover}</td>
+        <td><span class="badge ${h.status==='open'?'good':h.status==='closed'?'bad':'warn'}">${esc(h.status)}</span> ${h.featured?'<span class="badge featured">Featured</span>':''}</td>
+        <td>${toDate(h.deadline)}</td>
+        <td>${fmt(h.clicks)}</td>
+        <td><div class="actions">
+          <button class="btn"       onclick="openListingEditor('hackathon','${h._id}')">Edit</button>
+          <button class="btn good"  onclick="toggleListing('hackathon','${h._id}','featured')">${h.featured?'Unfeature':'Feature'}</button>
+          <button class="btn warn"  onclick="cycleHackathonStatus('${h._id}')">Next Status</button>
+          <button class="btn"       onclick="toggleListing('hackathon','${h._id}','archived')">Archive</button>
+          <button class="btn danger" onclick="deleteListing('hackathon','${h._id}')">Delete</button>
+        </div></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="6">No hackathons found.</td></tr>';
+  }
+
+  function openListingEditor(type, id) {
+    const arr  = type === 'scholarship' ? state.scholarships : state.hackathons;
+    const item = id ? arr.find(x=>x._id===id) : {title:'',org:'',deadline:'',amount:0,description:'',link:'#',status:'open',clicks:0,image:''};
+    const deadline = item.deadline ? new Date(item.deadline).toISOString().split('T')[0] : '';
+    const scholarshipFields = `
+      <input class="input" id="list-amount" type="number" placeholder="Amount" value="${esc(item.amount||0)}">
+      <textarea class="textarea" id="list-description" placeholder="Description">${esc(item.description||'')}</textarea>`;
+    const hackathonFields = `
+      <select class="select" id="list-status">
+        <option value="open"    ${item.status==='open'?'selected':''}>Open</option>
+        <option value="ongoing" ${item.status==='ongoing'?'selected':''}>Ongoing</option>
+        <option value="closed"  ${item.status==='closed'?'selected':''}>Closed</option>
+      </select>`;
+    openModal(
+      id ? 'Edit Listing' : `Add ${type}`,
+      `<div class="form">
+        ${imagePickerHtml('listing-img', item.image||'', 'Cover / Banner Image')}
+        <input class="input" id="list-title"    placeholder="Title"        value="${esc(item.title||'')}">
+        <input class="input" id="list-org"      placeholder="Organization" value="${esc(item.org||'')}">
+        <input class="input" id="list-deadline" type="date"                value="${esc(deadline)}">
+        ${type === 'scholarship' ? scholarshipFields : hackathonFields}
+        <input class="input" id="list-link"     placeholder="External link" value="${esc(item.link||'#')}">
+      </div>`,
+      'Save Listing',
+      async () => {
+        const imgUrl = await uploadImage('listing-img').catch(() => null);
+        const data = {
+          title:    $('#list-title').value.trim(),
+          org:      $('#list-org').value.trim(),
+          deadline: $('#list-deadline').value,
+          link:     $('#list-link').value.trim() || '#',
+          ...(imgUrl && { image: imgUrl }),
+        };
+        if (type === 'scholarship') { data.amount = Number($('#list-amount').value||0); data.description = $('#list-description').value.trim(); }
+        else                        { data.status = $('#list-status').value; }
+        try {
+          if (id) await (type==='scholarship' ? api.updateScholarship(id,data) : api.updateHackathon(id,data));
+          else    await (type==='scholarship' ? api.createScholarship(data)     : api.createHackathon(data));
+          closeModal();
+          await (type==='scholarship' ? loadScholarships() : loadHackathons());
+          renderListings();
+          toast('Listing saved');
+        } catch(e) { toast(e.message); }
+      }
+    );
+  }
+
+  async function toggleListing(type, id, key) {
+    const arr  = type==='scholarship' ? state.scholarships : state.hackathons;
+    const item = arr.find(x=>x._id===id);
+    try { await (type==='scholarship' ? api.updateScholarship(id,{[key]:!item[key]}) : api.updateHackathon(id,{[key]:!item[key]})); await (type==='scholarship'?loadScholarships():loadHackathons()); renderListings(); }
+    catch(e) { toast(e.message); }
+  }
+  async function cycleHackathonStatus(id) {
+    const h    = state.hackathons.find(x=>x._id===id);
+    const next = {open:'ongoing',ongoing:'closed',closed:'open'}[h.status]||'open';
+    try { await api.updateHackathon(id,{status:next}); await loadHackathons(); renderHackathons(); }
+    catch(e) { toast(e.message); }
+  }
+  async function deleteListing(type, id) {
+    if (!confirm('Delete this listing?')) return;
+    try { await (type==='scholarship' ? api.deleteScholarship(id) : api.deleteHackathon(id)); await (type==='scholarship'?loadScholarships():loadHackathons()); renderListings(); toast('Listing deleted'); }
+    catch(e) { toast(e.message); }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     LEARNING PANEL — Sub-tab switching
+  ══════════════════════════════════════════════════════════ */
+  window.switchLearningSub = function(sub, btn) {
+    $$('#learning-sub-nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['roadmaps','challenges','resources','progress'].forEach(s => {
+      const el = $(`#sub-${s}`); if (el) el.classList.toggle('hidden', s !== sub);
+    });
+    // Show relevant add button only
+    const map = { roadmaps:'btn-add-roadmap', challenges:'btn-add-challenge', resources:'btn-add-resource' };
+    ['btn-add-roadmap','btn-add-challenge','btn-add-resource'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = (map[sub] === id) ? '' : 'none';
+    });
+  };
+
+  /* ── Resources ── */
+  function refreshLearning() {
+    clearTimeout(window.learningTimer);
+    window.learningTimer = setTimeout(async () => { await loadLearning(); renderLearning(); }, 350);
+  }
+
+  function renderLearning() {
+    const body = $('#learning-body');
+    if (!state.learning.length) { body.innerHTML = '<tr><td colspan="5">No learning resources found.</td></tr>'; return; }
+    body.innerHTML = state.learning.map(r => `<tr>
+      <td><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.provider||'')} ${r.description ? `— ${esc(r.description.slice(0,80))}` : ''}</div></td>
+      <td><span class="badge ${esc(r.type||'article')}">${esc(r.type||'article')}</span></td>
+      <td><span class="badge ${esc(r.level||'beginner')}">${esc(r.level||'beginner')}</span></td>
+      <td><span class="badge ${r.status==='archived'?'warn':'good'}">${r.status==='archived'?'Archived':'Published'}</span> ${r.featured?'<span class="badge featured">Featured</span>':''}</td>
+      <td>${fmt(r.clicks)}</td>
+      <td><div class="actions">
+        <button class="btn"       onclick="openLearningEditor('${r._id}')">Edit</button>
+        <button class="btn good"  onclick="toggleLearningFeatured('${r._id}')">${r.featured?'Unfeature':'Feature'}</button>
+        <button class="btn warn"  onclick="archiveLearning('${r._id}',${r.status!=='archived'})">${r.status==='archived'?'Publish':'Archive'}</button>
+        <button class="btn danger" onclick="deleteLearning('${r._id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  }
+
+  function openLearningEditor(id) {
+    const r = id ? state.learning.find(x=>x._id===id) : {title:'',provider:'',description:'',link:'#',type:'course',level:'beginner',status:'published',featured:false,tags:[]};
+    openModal(
+      id ? 'Edit Resource' : 'Add Learning Resource',
+      `<div class="form">
+        <input  class="input"    id="lr-title"       placeholder="Title"             value="${esc(r.title)}">
+        <input  class="input"    id="lr-provider"    placeholder="Provider / Author" value="${esc(r.provider||'')}">
+        <textarea class="textarea" id="lr-description" placeholder="Description">${esc(r.description||'')}</textarea>
+        <div class="form-row">
+          <select class="select" id="lr-type">
+            <option value="course"        ${r.type==='course'?'selected':''}>Course</option>
+            <option value="tutorial"      ${r.type==='tutorial'?'selected':''}>Tutorial</option>
+            <option value="documentation" ${r.type==='documentation'?'selected':''}>Documentation</option>
+            <option value="video"         ${r.type==='video'?'selected':''}>Video</option>
+            <option value="article"       ${r.type==='article'?'selected':''}>Article</option>
+            <option value="book"          ${r.type==='book'?'selected':''}>Book</option>
+          </select>
+          <select class="select" id="lr-level">
+            <option value="beginner"     ${r.level==='beginner'?'selected':''}>Beginner</option>
+            <option value="intermediate" ${r.level==='intermediate'?'selected':''}>Intermediate</option>
+            <option value="advanced"     ${r.level==='advanced'?'selected':''}>Advanced</option>
+          </select>
+        </div>
+        <input class="input" id="lr-link" placeholder="External link" value="${esc(r.link||'#')}">
+        <input class="input" id="lr-tags" placeholder="Tags, comma separated" value="${esc((r.tags||[]).join(', '))}">
+      </div>`,
+      'Save Resource',
+      async () => {
+        const data = {
+          title:       $('#lr-title').value.trim(),
+          provider:    $('#lr-provider').value.trim(),
+          description: $('#lr-description').value.trim(),
+          type:        $('#lr-type').value,
+          level:       $('#lr-level').value,
+          link:        $('#lr-link').value.trim() || '#',
+          tags:        $('#lr-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+        };
+        try {
+          if (id) await api.request(`/learning/${id}`,   {method:'PUT',  body:JSON.stringify(data)});
+          else    await api.request('/learning',          {method:'POST', body:JSON.stringify(data)});
+          closeModal(); await loadLearning(); renderLearning(); toast('Resource saved');
+        } catch(e) { toast(e.message); }
+      }
+    );
+  }
+
+  async function toggleLearningFeatured(id) { const r = state.learning.find(x=>x._id===id); try { await api.request(`/learning/${id}`,{method:'PUT',body:JSON.stringify({featured:!r.featured})}); await loadLearning(); renderLearning(); toast('Featured updated'); } catch(e) { toast(e.message); } }
+  async function archiveLearning(id,archive){ try { await api.request(`/learning/${id}`,{method:'PUT',body:JSON.stringify({status:archive?'archived':'published'})}); await loadLearning(); renderLearning(); toast(archive?'Archived':'Published'); } catch(e) { toast(e.message); } }
+  async function deleteLearning(id)         { if (!confirm('Delete this resource?')) return; try { await api.request(`/learning/${id}`,{method:'DELETE'}); await loadLearning(); renderLearning(); toast('Resource deleted'); } catch(e) { toast(e.message); } }
+
+  /* ── Roadmaps ── */
+  function renderRoadmaps() {
+    const body = $('#roadmaps-body');
+    if (!state.roadmaps.length) { body.innerHTML = '<tr><td colspan="7">No roadmaps found. Add one above.</td></tr>'; return; }
+    body.innerHTML = state.roadmaps.map(r => `<tr>
+      <td><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.description?.slice(0,80)||'')}</div></td>
+      <td><span class="badge ${esc(r.difficulty||'beginner')}">${esc(r.difficulty||'beginner')}</span></td>
+      <td>${fmt(r.steps?.length||r.stepCount||0)} steps</td>
+      <td>${esc(r.estimatedWeeks||r.duration||'—')} wks</td>
+      <td><span class="badge ${r.status==='published'?'good':'warn'}">${r.status==='published'?'Published':'Draft'}</span> ${r.featured?'<span class="badge featured">Featured</span>':''}</td>
+      <td>${fmt(r.enrollments||r.enrollmentCount||0)}</td>
+      <td><div class="actions">
+        <button class="btn"       onclick="openRoadmapEditor('${r._id}')">Edit</button>
+        <button class="btn good"  onclick="toggleRoadmapFeatured('${r._id}')">${r.featured?'Unfeature':'Feature'}</button>
+        <button class="btn warn"  onclick="toggleRoadmapStatus('${r._id}')">${r.status==='published'?'Unpublish':'Publish'}</button>
+        <button class="btn danger" onclick="deleteRoadmap('${r._id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  }
+
+  function openRoadmapEditor(id) {
+    const r = id ? state.roadmaps.find(x=>x._id===id) : {title:'',description:'',difficulty:'beginner',estimatedWeeks:8,steps:[],status:'draft',featured:false};
+    const stepsHtml = (r.steps||[]).length
+      ? (r.steps||[]).map((s,i) => `<div class="step-row"><input class="input" value="${esc(typeof s==='object'?s.title:s)}" placeholder="Step ${i+1}" style="min-width:0"><button class="btn danger" onclick="this.closest('.step-row').remove()" type="button">✕</button></div>`).join('')
+      : '';
+    openModal(
+      id ? 'Edit Roadmap' : 'New Roadmap',
+      `<div class="form">
+        <input  class="input"    id="rm-title"  placeholder="Roadmap title" value="${esc(r.title)}">
+        <textarea class="textarea" id="rm-desc" placeholder="Description">${esc(r.description||'')}</textarea>
+        <div class="form-row">
+          <select class="select" id="rm-difficulty">
+            <option value="beginner"     ${r.difficulty==='beginner'?'selected':''}>Beginner</option>
+            <option value="intermediate" ${r.difficulty==='intermediate'?'selected':''}>Intermediate</option>
+            <option value="advanced"     ${r.difficulty==='advanced'?'selected':''}>Advanced</option>
+          </select>
+          <input class="input" id="rm-weeks" type="number" min="1" placeholder="Est. weeks" value="${esc(r.estimatedWeeks||8)}">
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem">Steps / Milestones</div>
+          <div class="steps-list" id="rm-steps-list">${stepsHtml}</div>
+          <button class="btn" type="button" style="margin-top:.4rem;width:100%" onclick="addRoadmapStep()">+ Add Step</button>
+        </div>
+        <select class="select" id="rm-status">
+          <option value="draft"     ${r.status==='draft'?'selected':''}>Draft</option>
+          <option value="published" ${r.status==='published'?'selected':''}>Published</option>
+        </select>
+      </div>`,
+      'Save Roadmap',
+      async () => {
+        const steps = Array.from(document.querySelectorAll('#rm-steps-list .step-row input')).map(i=>i.value.trim()).filter(Boolean);
+        const data  = { title: $('#rm-title').value.trim(), description: $('#rm-desc').value.trim(), difficulty: $('#rm-difficulty').value, estimatedWeeks: Number($('#rm-weeks').value||8), steps, status: $('#rm-status').value };
+        try {
+          if (id) await api.request(`/learning/roadmaps/${id}`,{method:'PUT', body:JSON.stringify(data)});
+          else    await api.request('/learning/roadmaps',       {method:'POST',body:JSON.stringify(data)});
+          closeModal(); await loadRoadmaps(); renderRoadmaps(); toast('Roadmap saved');
+        } catch(e) { toast(e.message); }
+      }
+    );
+  }
+
+  window.addRoadmapStep = function() {
+    const list = document.getElementById('rm-steps-list');
+    const idx  = list.children.length + 1;
+    const div  = document.createElement('div'); div.className = 'step-row';
+    div.innerHTML = `<input class="input" placeholder="Step ${idx}" style="min-width:0"><button class="btn danger" onclick="this.closest('.step-row').remove()" type="button">✕</button>`;
+    list.appendChild(div);
+  };
+
+  async function toggleRoadmapFeatured(id) { const r = state.roadmaps.find(x=>x._id===id); try { await api.request(`/learning/roadmaps/${id}`,{method:'PUT',body:JSON.stringify({featured:!r.featured})}); await loadRoadmaps(); renderRoadmaps(); toast('Featured updated'); } catch(e) { toast(e.message); } }
+  async function toggleRoadmapStatus(id)   { const r = state.roadmaps.find(x=>x._id===id); const st = r.status==='published'?'draft':'published'; try { await api.request(`/learning/roadmaps/${id}`,{method:'PUT',body:JSON.stringify({status:st})}); await loadRoadmaps(); renderRoadmaps(); toast(`Roadmap ${st}`); } catch(e) { toast(e.message); } }
+  async function deleteRoadmap(id)         { if (!confirm('Delete this roadmap? All user progress on it will also be removed.')) return; try { await api.request(`/learning/roadmaps/${id}`,{method:'DELETE'}); await loadRoadmaps(); renderRoadmaps(); toast('Roadmap deleted'); } catch(e) { toast(e.message); } }
+
+  /* ── Challenges ── */
+  function renderChallenges() {
+    const body = $('#challenges-body');
+    if (!state.challenges.length) { body.innerHTML = '<tr><td colspan="7">No challenges found. Add one above.</td></tr>'; return; }
+    body.innerHTML = state.challenges.map(c => `<tr>
+      <td><div class="title">${esc(c.title)}</div><div class="sub">${esc(c.description?.slice(0,80)||'')}</div></td>
+      <td><span class="badge ${esc(c.category||'coding')}">${esc(c.category||'coding')}</span></td>
+      <td><span class="badge ${esc(c.difficulty||'beginner')}">${esc(c.difficulty||'beginner')}</span></td>
+      <td><strong style="color:var(--amber)">${fmt(c.xpReward||c.xp||0)} XP</strong></td>
+      <td><span class="badge ${c.status==='published'?'good':'warn'}">${c.status==='published'?'Published':'Draft'}</span></td>
+      <td>${fmt(c.completions||c.completionCount||0)}</td>
+      <td><div class="actions">
+        <button class="btn"       onclick="openChallengeEditor('${c._id}')">Edit</button>
+        <button class="btn warn"  onclick="toggleChallengeStatus('${c._id}')">${c.status==='published'?'Unpublish':'Publish'}</button>
+        <button class="btn danger" onclick="deleteChallenge('${c._id}')">Delete</button>
+      </div></td>
+    </tr>`).join('');
+  }
+
+  function openChallengeEditor(id) {
+    const c = id ? state.challenges.find(x=>x._id===id) : {title:'',description:'',category:'coding',difficulty:'beginner',xpReward:50,instructions:'',status:'draft'};
+    openModal(
+      id ? 'Edit Challenge' : 'New Challenge',
+      `<div class="form">
+        <input  class="input"    id="ch-title"  placeholder="Challenge title" value="${esc(c.title)}">
+        <textarea class="textarea" id="ch-desc" placeholder="Short description">${esc(c.description||'')}</textarea>
+        <div class="form-row">
+          <select class="select" id="ch-category">
+            <option value="coding" ${c.category==='coding'?'selected':''}>Coding</option>
+            <option value="design" ${c.category==='design'?'selected':''}>Design</option>
+            <option value="data"   ${c.category==='data'?'selected':''}>Data</option>
+            <option value="devops" ${c.category==='devops'?'selected':''}>DevOps</option>
+            <option value="quiz"   ${c.category==='quiz'?'selected':''}>Quiz</option>
+          </select>
+          <select class="select" id="ch-difficulty">
+            <option value="beginner"     ${c.difficulty==='beginner'?'selected':''}>Beginner</option>
+            <option value="intermediate" ${c.difficulty==='intermediate'?'selected':''}>Intermediate</option>
+            <option value="advanced"     ${c.difficulty==='advanced'?'selected':''}>Advanced</option>
+          </select>
+        </div>
+        <input class="input" id="ch-xp" type="number" min="0" placeholder="XP Reward" value="${esc(c.xpReward||c.xp||50)}">
+        <textarea class="textarea" id="ch-instructions" placeholder="Full challenge instructions / problem statement">${esc(c.instructions||'')}</textarea>
+        <select class="select" id="ch-status">
+          <option value="draft"     ${c.status==='draft'?'selected':''}>Draft</option>
+          <option value="published" ${c.status==='published'?'selected':''}>Published</option>
+        </select>
+      </div>`,
+      'Save Challenge',
+      async () => {
+        const data = { title: $('#ch-title').value.trim(), description: $('#ch-desc').value.trim(), category: $('#ch-category').value, difficulty: $('#ch-difficulty').value, xpReward: Number($('#ch-xp').value||50), instructions: $('#ch-instructions').value.trim(), status: $('#ch-status').value };
+        try {
+          if (id) await api.request(`/learning/challenges/${id}`,{method:'PUT', body:JSON.stringify(data)});
+          else    await api.request('/learning/challenges',       {method:'POST',body:JSON.stringify(data)});
+          closeModal(); await loadChallenges(); renderChallenges(); toast('Challenge saved');
+        } catch(e) { toast(e.message); }
+      }
+    );
+  }
+
+  async function toggleChallengeStatus(id) { const c = state.challenges.find(x=>x._id===id); const st = c.status==='published'?'draft':'published'; try { await api.request(`/learning/challenges/${id}`,{method:'PUT',body:JSON.stringify({status:st})}); await loadChallenges(); renderChallenges(); toast(`Challenge ${st}`); } catch(e) { toast(e.message); } }
+  async function deleteChallenge(id)        { if (!confirm('Delete this challenge?')) return; try { await api.request(`/learning/challenges/${id}`,{method:'DELETE'}); await loadChallenges(); renderChallenges(); toast('Challenge deleted'); } catch(e) { toast(e.message); } }
+
+  /* ── User Progress ── */
+  function renderUserProgress() {
+    const body = $('#progress-body');
+    if (!state.userProgress.length) { body.innerHTML = '<tr><td colspan="8">No progress data found. Users will appear here once they start roadmaps or challenges.</td></tr>'; return; }
+    body.innerHTML = state.userProgress.map(p => {
+      const pct = p.progressPercent || Math.round(((p.completedSteps||0) / Math.max(1, p.totalSteps||1)) * 100);
+      return `<tr>
+        <td><div class="title">${esc(p.user?.displayName||p.user?.username||'Unknown')}</div><div class="sub">${esc(p.user?.email||'')}</div></td>
+        <td><div class="title">${esc(p.content?.title||p.contentTitle||'Unknown')}</div></td>
+        <td><span class="badge ${p.contentType==='roadmap'?'roadmap':'challenge'}">${esc(p.contentType||'—')}</span></td>
+        <td>
+          <div class="progress-inline">
+            <div class="bar"><span style="width:${pct}%;background:${pct>=100?'var(--green)':pct>=50?'var(--amber)':'var(--cyan)'}"></span></div>
+            <span class="pct">${pct}%</span>
+          </div>
+        </td>
+        <td><span style="font-family:IBM Plex Mono,monospace;font-size:.82rem">${fmt(p.completedSteps||0)} / ${fmt(p.totalSteps||0)}</span></td>
+        <td>${toDate(p.startedAt||p.createdAt)}</td>
+        <td>${toDate(p.lastActiveAt||p.updatedAt)}</td>
+        <td><div class="actions">
+          <button class="btn danger" onclick="resetUserProgress('${p._id}')">Reset</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function resetUserProgress(id) {
+    if (!confirm('Reset this user\'s progress? This cannot be undone.')) return;
+    try { await api.request(`/learning/progress/${id}`,{method:'DELETE'}); toast('Progress reset'); await loadUserProgress(); renderUserProgress(); }
+    catch(e) { toast(e.message); }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     TAGS
+  ══════════════════════════════════════════════════════════ */
+  function tagStats() { const map = new Map(); state.posts.forEach(p => (p.tags||[]).forEach(t => { const k=t.replace(/^#/,''); map.set(k,(map.get(k)||0)+1); })); return [...map.entries()].sort((a,b)=>b[1]-a[1]); }
+  function renderTags() { $('#tags-body').innerHTML = tagStats().map(([tag,count]) => `<tr><td><span class="badge ${state.pinnedTags.includes(tag)?'featured':''}">#${esc(tag)}</span></td><td>${fmt(count)}</td><td><div class="actions"><button class="btn good" onclick="pinTag('${esc(tag)}')">${state.pinnedTags.includes(tag)?'Unpin':'Pin'}</button><button class="btn danger" onclick="deleteTag('${esc(tag)}')">Delete</button></div></td></tr>`).join('') || '<tr><td colspan="3">No tags found.</td></tr>'; }
+  async function renameTagAcrossPosts() { const from = $('#tag-from').value.replace(/^#/,'').trim(), to = $('#tag-to').value.replace(/^#/,'').trim(); if (!from||!to) return; for (const p of state.posts.filter(p=>(p.tags||[]).map(t=>t.replace(/^#/,'')).includes(from))) { await api.updatePost(p._id,{tags:[...new Set((p.tags||[]).map(t=>t.replace(/^#/,'')===from?to:t))]}); } toast('Tags renamed'); await loadPosts(); renderTags(); }
+  function pinTag(tag)  { state.pinnedTags = state.pinnedTags.includes(tag) ? state.pinnedTags.filter(t=>t!==tag) : [...state.pinnedTags,tag]; saveLocal('admin_pinned_tags',state.pinnedTags); renderTags(); }
+  async function deleteTag(tag) { if (!confirm(`Delete tag #${tag} from all posts?`)) return; for (const p of state.posts.filter(p=>(p.tags||[]).includes(tag))) { await api.updatePost(p._id,{tags:(p.tags||[]).filter(t=>t!==tag)}); } toast('Tag removed'); await loadPosts(); renderTags(); }
+
+  /* ══════════════════════════════════════════════════════════
+     REPORTS
+  ══════════════════════════════════════════════════════════ */
+  function renderReports() { $('#reports-body').innerHTML = state.reports.map(r => `<tr><td><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.type)} / ${esc(r.contentId)}</div></td><td>${esc(r.reason)}</td><td>${esc(r.reporter?.name||r.reporter?.displayName||'Unknown')}</td><td>${esc(r.offender?.name||r.offender?.displayName||'Author')}</td><td><div class="actions"><button class="btn good" onclick="dismissReport('${r._id}')">Dismiss</button><button class="btn warn" onclick="warnAuthor('${r._id}')">Warn</button><button class="btn danger" onclick="deleteReported('${r._id}')">Delete Content</button></div></td></tr>`).join('') || '<tr><td colspan="5">No reports in queue.</td></tr>'; }
+  async function dismissReport(id)  { try { await api.updateReport(id,{status:'dismissed'}); await loadReports(); renderReports(); toast('Report dismissed'); } catch(e) { toast(e.message); } }
+  async function warnAuthor(id)     { toast('Author warning queued. Email service required to send.'); await dismissReport(id); }
+  async function deleteReported(id) { const r = state.reports.find(x=>x._id===id); try { if (r.type==='post') await api.deletePost(r.contentId); if (r.type==='comment') await api.deleteComment(r.contentId); await api.deleteReport(id); await loadAll(); toast('Content deleted and report closed'); } catch(e) { toast(e.message); } }
+
+  /* ── createDemoReport (previously missing) ── */
+  function createDemoReport() {
+    state.reports.unshift({
+      _id:       uid(),
+      title:     'Demo: Suspicious post flagged for review',
+      type:      'post',
+      contentId: 'demo-id-' + uid(),
+      reason:    'Flagged as potential spam or misinformation',
+      status:    'pending',
+      reporter:  { name: 'Demo Reporter' },
+      offender:  { name: 'Demo Author'   },
+      createdAt: new Date().toISOString(),
+    });
+    renderReports();
+    toast('Demo report added to queue');
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     ANNOUNCEMENTS
+  ══════════════════════════════════════════════════════════ */
+  function renderAnnouncements() {
+    $('#announcements-body').innerHTML = state.announcements.map(a => `<tr>
+      <td><div class="title">${esc(a.title)}</div><div class="sub">${esc(a.body)}</div>${a.image?`<img src="${esc(a.image)}" style="width:80px;height:32px;object-fit:cover;border-radius:4px;margin-top:.35rem;border:1px solid var(--line)">`:''}</td>
+      <td>${a.schedule ? new Date(a.schedule).toLocaleString() : 'Now'}</td>
+      <td><span class="badge ${a.status==='published'?'good':a.status==='scheduled'?'warn':'muted'}">${esc(a.status)}</span></td>
+      <td><div class="actions">
+        <button class="btn"       onclick="openAnnouncementEditor('${a._id}')">Edit</button>
+        <button class="btn danger" onclick="deleteAnnouncement('${a._id}')">Remove</button>
+      </div></td>
+    </tr>`).join('') || '<tr><td colspan="4">No announcements scheduled.</td></tr>';
+  }
+
+  async function saveAnnouncement() {
+    const imgUrl = await uploadImage('ann-img').catch(() => null);
+    const data = {
+      title:    $('#banner-title').value,
+      body:     $('#banner-body').value,
+      schedule: $('#banner-schedule').value,
+      status:   $('#banner-schedule').value ? 'scheduled' : 'published',
+      ...(imgUrl && { image: imgUrl }),
+    };
+    try { await api.createAnnouncement(data); await loadAnnouncements(); renderAnnouncements(); toast('Announcement published'); }
+    catch(e) { toast(e.message); }
+  }
+
+  async function deleteAnnouncement(id) { if (!confirm('Delete this announcement?')) return; try { await api.deleteAnnouncement(id); await loadAnnouncements(); renderAnnouncements(); toast('Announcement deleted'); } catch(e) { toast(e.message); } }
+
+  /* ── openAnnouncementEditor (previously missing) ── */
+  function openAnnouncementEditor(id) {
+    const a = state.announcements.find(x => x._id === id);
+    if (!a) return;
+    // Pre-fill the existing banner form and scroll to it
+    $('#banner-title').value    = a.title    || '';
+    $('#banner-body').value     = a.body     || '';
+    $('#banner-schedule').value = a.schedule ? new Date(a.schedule).toISOString().slice(0,16) : '';
+    if (a.image) {
+      const thumb = document.getElementById('ann-img-thumb');
+      const txt   = document.getElementById('ann-img-text');
+      if (thumb) { thumb.src = a.image; thumb.classList.remove('hidden'); }
+      if (txt)   txt.textContent = '📷 Current image loaded — click to replace';
     }
-    function showLogin(){ $('#login-view').classList.remove('hidden');$('#dashboard-view').classList.add('hidden') }
-    async function loadAll(){await Promise.all([loadPosts(),loadUsers(),loadComments(),loadScholarships(),loadHackathons(),loadReports(),loadAnnouncements(),loadSettings()]);renderEverything()}
+    $('#banner-title').scrollIntoView({ behavior:'smooth', block:'center' });
+    toast('Announcement loaded into the form above. Edit and save.');
+  }
 
-    async function loadPosts(){
-      try{
-        const params=new URLSearchParams({page:1,limit:100,sortBy:'latest',includeUnpublished:'true'});
-        const category=$('#post-category')?.value;const search=$('#post-search')?.value.trim();const status=$('#post-status')?.value;
-        if(category)params.set('category',category);if(search)params.set('search',search);if(status)params.set('status',status);
-        const res=await api.request(`/posts?${params}`,{method:'GET'});state.posts=res.data?.posts||[];
-      }catch(e){toast(e.message)}
-    }
-    async function loadUsers(){
-      try{
-        const params=new URLSearchParams({page:1,limit:100});
-        const search=$('#user-search')?.value.trim();const role=$('#user-role')?.value;const verified=$('#user-verified')?.value;const status=$('#user-status')?.value;
-        if(search)params.set('search',search);if(role)params.set('role',role);if(verified)params.set('verified',verified);if(status)params.set('status',status);
-        const res=await api.request(`/users?${params}`,{method:'GET'});state.users=res.data?.users||[];state.userTotal=res.data?.pagination?.total||state.users.length;
-      }catch(e){toast(e.message)}
-    }
-    async function loadComments(){
-      try{
-        const params=new URLSearchParams({page:1,limit:100});
-        const search=$('#comment-search')?.value.trim();const approved=$('#comment-status')?.value;
-        if(search)params.set('search',search);if(approved)params.set('approved',approved);
-        const res=await api.request(`/comments?${params}`,{method:'GET'});state.comments=res.data?.comments||[];
-      }catch(e){state.comments=[]}
-    }
-    async function loadScholarships(){try{const res=await api.getScholarships();state.scholarships=res.data.scholarships}catch(e){state.scholarships=[]}}
-    async function loadHackathons(){try{const res=await api.getHackathons();state.hackathons=res.data.hackathons}catch(e){state.hackathons=[]}}
-    async function loadReports(){try{const res=await api.getReports();state.reports=res.data.reports}catch(e){state.reports=[]}}
-    async function loadAnnouncements(){try{const res=await api.getAnnouncements(true);state.announcements=res.data.announcements}catch(e){state.announcements=[]}}
-    async function loadSettings(){try{const res=await api.getSettings();state.settings=res.data.settings}catch(e){state.settings={}}}
+  /* ══════════════════════════════════════════════════════════
+     SETTINGS
+  ══════════════════════════════════════════════════════════ */
+  function populateSettings() {
+    $('#keyword-filters').value      = (state.settings.keywordFilters||[]).join(', ');
+    $('#setting-name').value         = state.settings.siteName    || '';
+    $('#setting-tagline').value      = state.settings.siteTagline || '';
+    $('#setting-logo').value         = state.settings.siteLogo    || '';
+    $('#toggle-registrations').checked = state.settings.allowRegistrations !== false;
+    $('#toggle-posting').checked       = state.settings.allowPosting       !== false;
+    $('#toggle-alerts').checked        = state.settings.enableAlerts        !== false;
+  }
+  async function saveSettings() {
+    const data = { siteName: $('#setting-name').value, siteTagline: $('#setting-tagline').value, siteLogo: $('#setting-logo').value, allowRegistrations: $('#toggle-registrations').checked, allowPosting: $('#toggle-posting').checked, enableAlerts: $('#toggle-alerts').checked };
+    try { await api.updateSettings(data); toast('Settings saved'); } catch(e) { toast(e.message); }
+  }
+  function renderSettingsHelpers() {
+    $('#server-log-list').innerHTML = ['API: ' + API_BASE, 'Database: MongoDB Atlas', 'Email provider: Mock (SendGrid ready)', 'Cloudinary: Configured in server/.env'].map(x => `<div class="list-item"><span>${esc(x)}</span></div>`).join('');
+  }
+  function exportCsv(type) { const rows = type==='users'?state.users:state.posts; const csv = rows.map(r => Object.values(r).map(v => `"${String(typeof v==='object'?JSON.stringify(v):v??'').replace(/"/g,'""')}"`).join(',')).join('\n'); const blob = new Blob([csv],{type:'text/csv'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `techhq-${type}.csv`; a.click(); URL.revokeObjectURL(a.href); }
 
-    function renderEverything(){renderOverview();renderUsers();renderPosts();renderComments();renderListings();renderTags();renderReports();renderAnnouncements();populateSettings();renderSettingsHelpers()}
-    function pct(current,previous){if(!previous&&current)return '+100%';if(!previous)return '0%';const n=((current-previous)/previous)*100;return `${n>=0?'+':''}${Math.round(n)}%`}
-    function countBetween(items,start,end){return items.filter(x=>{const d=new Date(x.createdAt);return d>=start&&d<end}).length}
-    function renderOverview(){
-      const now=new Date(),w1=new Date(now-7*864e5),w2=new Date(now-14*864e5),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),month=new Date(now.getFullYear(),now.getMonth(),1);
-      $('#metric-users').textContent=fmt(state.userTotal||state.users.length);$('#metric-posts').textContent=fmt(state.posts.length);$('#metric-comments').textContent=fmt(state.comments.length);$('#metric-views').textContent=fmt(state.posts.reduce((s,p)=>s+Number(p.views||0),0));
-      [['users',state.users],['posts',state.posts],['comments',state.comments]].forEach(([k,arr])=>{const c=countBetween(arr,w1,now),p=countBetween(arr,w2,w1),el=$(`#change-${k}`);el.textContent=`${pct(c,p)} vs last week`;el.className='metric-change '+(c<p?'bad':c===p?'flat':'')});
-      $('#signup-summary').innerHTML=[['Today',countBetween(state.users,today,now)],['This week',countBetween(state.users,w1,now)],['This month',countBetween(state.users,month,now)]].map(([a,b])=>`<div class="list-item"><span>${a}</span><strong>${fmt(b)}</strong></div>`).join('');
-      const catCounts=cats.map(cat=>({cat,count:state.posts.filter(p=>p.category===cat).length}));const max=Math.max(1,...catCounts.map(c=>c.count));
-      $('#category-summary').innerHTML=catCounts.map(c=>`<div><div class="list-item"><span>${c.cat}</span><strong>${fmt(c.count)}</strong></div><div class="bar"><span style="width:${(c.count/max)*100}%"></span></div></div>`).join('');
-      $('#health-summary').innerHTML=`<div class="list-item"><span>Active users estimate</span><strong>${fmt(Math.max(1,Math.min(state.users.length,state.comments.length+state.posts.length)))}</strong></div><div class="list-item"><span>Published posts</span><strong>${fmt(state.posts.filter(p=>p.published!==false).length)}</strong></div><div class="list-item"><span>Archived posts</span><strong>${fmt(state.posts.filter(p=>p.published===false).length)}</strong></div>`;
-      $('#top-posts-list').innerHTML=[...state.posts].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6).map(p=>`<div class="list-item"><div><div class="title">${esc(p.title)}</div><div class="sub">${esc(p.category)}</div></div><strong>${fmt(p.views)} views</strong></div>`).join('')||'<div class="sub">No posts yet.</div>';
-    }
+  /* ══════════════════════════════════════════════════════════
+     MODAL
+  ══════════════════════════════════════════════════════════ */
+  function openModal(title, body, saveLabel, onSave) { $('#modal-title').textContent = title; $('#modal-body').innerHTML = body; $('#modal-save').textContent = saveLabel||'Save'; $('#modal-save').onclick = onSave||closeModal; $('#modal-drawer').classList.add('open'); }
+  function closeModal() { $('#modal-drawer').classList.remove('open'); }
 
-    function renderUsers(){
-      const body=$('#users-body');if(!state.users.length){body.innerHTML='<tr><td colspan="6">No users found.</td></tr>';return}
-      body.innerHTML=state.users.map(u=>`<tr><td><div class="title">${esc(u.name)}</div><div class="sub">${esc(u.email)}</div></td><td><span class="badge ${u.role==='admin'?'warn':u.role==='moderator'?'good':''}">${esc(u.role||'user')}</span></td><td><span class="badge ${u.status==='active'?'good':u.status==='banned'?'bad':'warn'}">${esc(u.status||'active')}</span> ${u.isVerified?'<span class="badge good">Verified</span>':'<span class="badge">Unverified</span>'}</td><td>${toDate(u.createdAt)}</td><td>${fmt(u.postsCount)} posts / ${fmt(u.followersCount)} followers</td><td><div class="actions"><button class="btn" onclick="viewUser('${u._id}')">Profile</button><button class="btn good" onclick="setUserRole('${u._id}','moderator')">Promote</button><button class="btn" onclick="setUserRole('${u._id}','user')">Demote</button><button class="btn warn" onclick="verifyUser('${u._id}',${!u.isVerified})">${u.isVerified?'Unverify':'Verify'}</button><button class="btn danger" onclick="suspendUser('${u._id}')">Suspend</button><button class="btn" onclick="resetPassword('${u._id}')">Reset Password</button><button class="btn danger" onclick="deleteUser('${u._id}')">Delete</button></div></td></tr>`).join('');
-    }
-    async function updateUser(id,data){await api.request(`/users/${id}/admin`,{method:'PATCH',body:JSON.stringify(data)});await loadUsers();renderUsers();renderOverview()}
-    function viewUser(id){const u=state.users.find(x=>x._id===id);if(!u)return;const history=(u.loginHistory||[]).map(h=>`<div class="list-item" style="font-size:.75rem"><span>${new Date(h.timestamp).toLocaleString()}</span><strong>${h.ip}</strong><br><small>${h.userAgent.slice(0,50)}...</small></div>`).join('')||'<div class="sub">No history recorded</div>';openModal('User Profile',`<div class="list"><div class="list-item"><span>Name</span><strong>${esc(u.name)}</strong></div><div class="list-item"><span>Email</span><strong>${esc(u.email)}</strong></div><div class="list-item"><span>Role</span><strong>${esc(u.role)}</strong></div><div class="list-item"><span>Joined</span><strong>${toDate(u.createdAt)}</strong></div><h3>Recent Login History</h3>${history}</div>`,'Close',closeModal)}
-    async function setUserRole(id,role){try{await updateUser(id,{role});toast('User role updated')}catch(e){toast(e.message)}}
-    async function verifyUser(id,isVerified){try{await updateUser(id,{isVerified});toast('Verification updated')}catch(e){toast(e.message)}}
-    async function suspendUser(id){const reason=prompt('Suspension reason to store on the account:');if(reason===null)return;try{await updateUser(id,{status:'suspended',suspensionReason:reason});toast('User suspended. Email notification requires email provider wiring.')}catch(e){toast(e.message)}}
-    async function resetPassword(id){const password=prompt('Enter a temporary password, at least 8 characters:');if(!password)return;try{await api.request(`/users/${id}/reset-password`,{method:'POST',body:JSON.stringify({password})});toast('Password reset')}catch(e){toast(e.message)}}
-    async function deleteUser(id){if(!confirm('Delete this user and cascade their posts/comments?'))return;try{await api.request(`/users/${id}`,{method:'DELETE'});toast('User deleted');await loadAll()}catch(e){toast(e.message)}}
+  /* ══════════════════════════════════════════════════════════
+     EVENT LISTENERS
+  ══════════════════════════════════════════════════════════ */
+  $('#admin-login').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('#login-btn'); $('#login-msg').textContent = ''; setBusy(b,true,'Sign In');
+    try { const res = await api.adminLogin($('#admin-email').value.trim(), $('#admin-password').value, $('#admin-mfa-code').value.trim()); localStorage.setItem(adminTokenKey, res.data.token); localStorage.setItem(adminUserKey, JSON.stringify(res.data.admin)); showDashboard(); }
+    catch(err) { $('#login-msg').textContent = err.message || 'Admin login failed'; }
+    finally    { setBusy(b,false,'Sign In'); }
+  });
 
-    function renderPosts(){
-      const body=$('#posts-body');if(!state.posts.length){body.innerHTML='<tr><td colspan="6">No posts found.</td></tr>';return}
-      body.innerHTML=state.posts.map(p=>{const a=typeof p.author==='object'?p.author?.name:'Unknown';return `<tr><td><input class="post-select" type="checkbox" value="${p._id}"></td><td><div class="title">${esc(p.title)}</div><div class="sub">${esc(a)} / ${toDate(p.createdAt)}</div></td><td><span class="badge">${esc(p.category)}</span></td><td><span class="badge ${p.published===false?'warn':'good'}">${p.published===false?'Archived':'Published'}</span> ${p.featured?'<span class="badge featured">Featured</span>':''}</td><td>${fmt(p.views)} views<div class="sub">${fmt(p.likesCount)} likes / ${fmt(p.commentsCount)} comments</div></td><td><div class="actions"><button class="btn" onclick="openPostEditor('${p._id}')">Edit</button><button class="btn good" onclick="toggleFeatured('${p._id}')">${p.featured?'Unfeature':'Feature'}</button><button class="btn warn" onclick="archivePost('${p._id}',${p.published!==false})">${p.published===false?'Publish':'Archive'}</button><button class="btn danger" onclick="flagPost('${p._id}')">Flag</button><button class="btn danger" onclick="deletePost('${p._id}')">Delete</button></div></td></tr>`}).join('');
-    }
-    function postPayload(p,extra={}){return {title:p.title,content:p.content||p.excerpt||p.title,category:p.category,tags:p.tags||[],featured:!!p.featured,published:p.published!==false,...extra}}
-    async function savePost(id,data){if(id){const p=state.posts.find(x=>x._id===id);await api.updatePost(id,postPayload(p,data))}else{backendTodo('Editorial post creation needs an admin-author mapping endpoint before it can publish safely.');return}await loadPosts();renderPosts();renderOverview()}
-    async function toggleFeatured(id){const p=state.posts.find(x=>x._id===id);try{await savePost(id,{featured:!p.featured});toast('Featured status updated')}catch(e){toast(e.message)}}
-    async function archivePost(id,archive){try{await savePost(id,{published:!archive});toast(archive?'Post archived':'Post published')}catch(e){toast(e.message)}}
-    async function flagPost(id){const p=state.posts.find(x=>x._id===id);try{await api.createReport({type:'post',contentId:id,title:p?.title||'Post',reason:'Flagged as misinformation or spam by admin',offender:p?.author?._id||p?.author});toast('Post added to reports queue');await loadReports();renderReports()}catch(e){toast(e.message)}}
-    async function deletePost(id){if(!confirm('Permanently delete this post?'))return;try{await api.deletePost(id);toast('Post deleted');await loadAll()}catch(e){toast(e.message)}}
-    function selectedPostIds(){return $$('.post-select:checked').map(i=>i.value)}
-    async function bulkArchivePosts(){for(const id of selectedPostIds())await archivePost(id,true);await loadPosts();renderPosts()}
-    async function bulkDeletePosts(){if(!confirm('Delete selected posts permanently?'))return;for(const id of selectedPostIds())await api.deletePost(id);toast('Bulk delete complete');await loadAll()}
-    function openPostEditor(id){const p=id?state.posts.find(x=>x._id===id):{title:'',content:'',category:'news',tags:[]};openModal(id?'Edit Post':'New Editorial Post',`<div class="form"><input class="input" id="edit-title" placeholder="Title" value="${esc(p.title)}"><textarea class="textarea" id="edit-content" placeholder="Content">${esc(p.content||'')}</textarea><select class="select" id="edit-category">${cats.map(c=>`<option value="${c}" ${p.category===c?'selected':''}>${c}</option>`).join('')}</select><input class="input" id="edit-tags" placeholder="tags, comma separated" value="${esc((p.tags||[]).join(', '))}"></div>`,'Save Post',async()=>{const data={title:$('#edit-title').value.trim(),content:$('#edit-content').value.trim(),category:$('#edit-category').value,tags:$('#edit-tags').value.split(',').map(t=>t.trim()).filter(Boolean)};try{await savePost(id,data);closeModal();toast('Post saved')}catch(e){toast(e.message)}})}
+  $('#logout-btn').addEventListener('click', () => { localStorage.removeItem(adminTokenKey); localStorage.removeItem(adminUserKey); api.clearToken(); showLogin(); });
 
-    function renderComments(){const body=$('#comments-body');if(!state.comments.length){body.innerHTML='<tr><td colspan="4">No comments found or comment admin endpoint unavailable.</td></tr>';return}body.innerHTML=state.comments.map(c=>`<tr><td><div class="title">${esc(c.content).slice(0,160)}</div><div class="sub">${esc(c.author?.name||'Unknown')} / ${toDate(c.createdAt)}</div></td><td>${esc(c.post?.title||'Deleted post')}</td><td><span class="badge ${c.approved?'good':'warn'}">${c.approved?'Approved':'Hidden'}</span></td><td><div class="actions"><button class="btn warn" onclick="toggleComment('${c._id}',${!c.approved})">${c.approved?'Hide':'Restore'}</button><button class="btn danger" onclick="deleteComment('${c._id}')">Delete</button><button class="btn" onclick="flagComment('${c._id}')">Flag</button></div></td></tr>`).join('')}
-    async function toggleComment(id,approved){try{await api.request(`/comments/${id}`,{method:'PUT',body:JSON.stringify({approved})});toast('Comment updated');await loadComments();renderComments()}catch(e){toast(e.message)}}
-    async function deleteComment(id){if(!confirm('Delete this comment?'))return;try{await api.deleteComment(id);toast('Comment deleted');await loadComments();renderComments()}catch(e){toast(e.message)}}
-    async function flagComment(id){const c=state.comments.find(x=>x._id===id);try{await api.createReport({type:'comment',contentId:id,title:(c?.content||'Comment').slice(0,70),reason:'Flagged by admin for review',offender:c?.author?._id||c?.author});toast('Comment added to reports queue');await loadReports();renderReports()}catch(e){toast(e.message)}}
-    async function saveKeywordFilters(){const filters=$('#keyword-filters').value.split(',').map(x=>x.trim()).filter(Boolean);try{await api.updateSettings({keywordFilters:filters});toast('Keyword filters saved to server');await loadSettings();populateSettings()}catch(e){toast(e.message)}}
+  $$('[data-panel]').forEach(btn => btn.addEventListener('click', () => {
+    $$('[data-panel]').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+    $$('.main > .panel').forEach(p => p.classList.add('hidden')); $(`#${btn.dataset.panel}`).classList.remove('hidden');
+    $('#page-title').textContent = btn.textContent.trim();
+  }));
 
-    function renderListings(){renderScholarships();renderHackathons()}
-    function renderScholarships(){$('#scholarships-body').innerHTML=state.scholarships.map(s=>`<tr><td><div class="title">${esc(s.title)}</div><div class="sub">${esc(s.eligibility||'')}</div></td><td>${toDate(s.deadline)} ${s.expired?'<span class="badge warn">Expired</span>':''}</td><td>${money(s.amount)}</td><td>${fmt(s.clicks)}</td><td><div class="actions"><button class="btn" onclick="openListingEditor('scholarship','${s._id}')">Edit</button><button class="btn good" onclick="toggleListing('scholarship','${s._id}','featured')">${s.featured?'Unfeature':'Feature'}</button><button class="btn warn" onclick="toggleListing('scholarship','${s._id}','expired')">Expire</button><button class="btn danger" onclick="deleteListing('scholarship','${s._id}')">Delete</button></div></td></tr>`).join('')}
-    function renderHackathons(){$('#hackathons-body').innerHTML=state.hackathons.map(h=>`<tr><td><div class="title">${esc(h.title)}</div></td><td><span class="badge ${h.status==='Open'?'good':h.status==='Closed'?'bad':'warn'}">${esc(h.status)}</span> ${h.featured?'<span class="badge featured">Featured</span>':''}</td><td>${toDate(h.deadline)}</td><td>${fmt(h.clicks)}</td><td><div class="actions"><button class="btn" onclick="openListingEditor('hackathon','${h._id}')">Edit</button><button class="btn good" onclick="toggleListing('hackathon','${h._id}','featured')">${h.featured?'Unfeature':'Feature'}</button><button class="btn warn" onclick="cycleHackathonStatus('${h._id}')">Next Status</button><button class="btn" onclick="toggleListing('hackathon','${h._id}','archived')">Archive</button><button class="btn danger" onclick="deleteListing('hackathon','${h._id}')">Delete</button></div></td></tr>`).join('')}
-    function openListingEditor(type,id){const arr=type==='scholarship'?state.scholarships:state.hackathons;const item=id?arr.find(x=>x._id===id):{title:'',deadline:'',amount:0,eligibility:'',link:'#',status:'Open',clicks:0};openModal(id?'Edit Listing':`Add ${type}`,`<div class="form"><input class="input" id="list-title" placeholder="Title" value="${esc(item.title)}"><input class="input" id="list-deadline" type="date" value="${esc(item.deadline?new Date(item.deadline).toISOString().split('T')[0]:'')}">${type==='scholarship'?`<input class="input" id="list-amount" type="number" placeholder="Amount" value="${esc(item.amount||0)}"><textarea class="textarea" id="list-extra" placeholder="Eligibility">${esc(item.eligibility||'')}</textarea>`:`<select class="select" id="list-status"><option ${item.status==='Open'?'selected':''}>Open</option><option ${item.status==='Ongoing'?'selected':''}>Ongoing</option><option ${item.status==='Closed'?'selected':''}>Closed</option></select>`}<input class="input" id="list-link" placeholder="External link" value="${esc(item.link||'#')}"></div>`,'Save Listing',async()=>{const data={title:$('#list-title').value,deadline:$('#list-deadline').value,link:$('#list-link').value};if(type==='scholarship'){data.amount=Number($('#list-amount').value||0);data.eligibility=$('#list-extra').value}else data.status=$('#list-status').value;try{if(id)await (type==='scholarship'?api.updateScholarship(id,data):api.updateHackathon(id,data));else await (type==='scholarship'?api.createScholarship(data):api.createHackathon(data));closeModal();await (type==='scholarship'?loadScholarships():loadHackathons());renderListings();toast('Listing saved')}catch(e){toast(e.message)}})}
-    async function toggleListing(type,id,key){const arr=type==='scholarship'?state.scholarships:state.hackathons;const item=arr.find(x=>x._id===id);const data={[key]:!item[key]};try{await (type==='scholarship'?api.updateScholarship(id,data):api.updateHackathon(id,data));await (type==='scholarship'?loadScholarships():loadHackathons());renderListings()}catch(e){toast(e.message)}}
-    async function cycleHackathonStatus(id){const h=state.hackathons.find(x=>x._id===id);const next={Open:'Ongoing',Ongoing:'Closed',Closed:'Open'}[h.status]||'Open';try{await api.updateHackathon(id,{status:next});await loadHackathons();renderHackathons()}catch(e){toast(e.message)}}
-    async function deleteListing(type,id){if(!confirm('Delete this listing?'))return;try{await (type==='scholarship'?api.deleteScholarship(id):api.deleteHackathon(id));await (type==='scholarship'?loadScholarships():loadHackathons());renderListings();toast('Listing deleted')}catch(e){toast(e.message)}}
+  $('#refresh-all').addEventListener('click', loadAll);
 
-    function tagStats(){const map=new Map();state.posts.forEach(p=>(p.tags||[]).forEach(t=>map.set(t.replace(/^#/,''),(map.get(t.replace(/^#/,''))||0)+1)));return [...map.entries()].sort((a,b)=>b[1]-a[1])}
-    function renderTags(){$('#tags-body').innerHTML=tagStats().map(([tag,count])=>`<tr><td><span class="badge ${state.pinnedTags.includes(tag)?'featured':''}">#${esc(tag)}</span></td><td>${fmt(count)}</td><td><div class="actions"><button class="btn good" onclick="pinTag('${esc(tag)}')">${state.pinnedTags.includes(tag)?'Unpin':'Pin'}</button><button class="btn danger" onclick="deleteTag('${esc(tag)}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="3">No tags found.</td></tr>'}
-    async function renameTagAcrossPosts(){const from=$('#tag-from').value.replace(/^#/,'').trim(),to=$('#tag-to').value.replace(/^#/,'').trim();if(!from||!to)return;for(const p of state.posts.filter(p=>(p.tags||[]).map(t=>t.replace(/^#/,'')).includes(from))){const tags=[...new Set((p.tags||[]).map(t=>t.replace(/^#/,'')===from?to:t))];await api.updatePost(p._id,{tags})}toast('Tags updated');await loadPosts();renderTags()}
-    function pinTag(tag){state.pinnedTags=state.pinnedTags.includes(tag)?state.pinnedTags.filter(t=>t!==tag):[...state.pinnedTags,tag];saveLocal('admin_pinned_tags',state.pinnedTags);renderTags()}
-    async function deleteTag(tag){if(!confirm(`Delete tag #${tag} from all posts?`))return;for(const p of state.posts.filter(p=>(p.tags||[]).includes(tag))){await api.updatePost(p._id,{tags:(p.tags||[]).filter(t=>t!==tag)})}toast('Tag removed');await loadPosts();renderTags()}
+  // Debounced filter listeners — safe null-check on every element
+  const debounced = (fn, ms=350) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(()=>fn(...a), ms); }; };
+  [['post-search','post-category','post-status'], async () => { await loadPosts(); renderPosts(); renderOverview(); renderTags(); }],
+  [['user-search','user-role','user-verified','user-status'], async () => { await loadUsers(); renderUsers(); renderOverview(); }],
+  [['comment-search','comment-status'], async () => { await loadComments(); renderComments(); renderOverview(); }],
+  [['learning-search','learning-type'], async () => { await loadLearning(); renderLearning(); }],
+  [['roadmap-search','roadmap-difficulty','roadmap-status'], async () => { await loadRoadmaps(); renderRoadmaps(); }],
+  [['challenge-search','challenge-difficulty','challenge-category'], async () => { await loadChallenges(); renderChallenges(); }],
+  [['progress-search','progress-type'], async () => { await loadUserProgress(); renderUserProgress(); }]
 
-    function renderReports(){$('#reports-body').innerHTML=state.reports.map(r=>`<tr><td><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.type)} / ${esc(r.contentId)}</div></td><td>${esc(r.reason)}</td><td>${esc(r.reporter?.name||'Unknown')}</td><td>${esc(r.offender?.name||'Author')}</td><td><div class="actions"><button class="btn good" onclick="dismissReport('${r._id}')">Dismiss</button><button class="btn warn" onclick="warnAuthor('${r._id}')">Warn</button><button class="btn danger" onclick="deleteReported('${r._id}')">Delete Content</button></div></td></tr>`).join('')||'<tr><td colspan="5">No reports in queue.</td></tr>'}
-    async function dismissReport(id){try{await api.updateReport(id,{status:'dismissed'});await loadReports();renderReports();toast('Report dismissed')}catch(e){toast(e.message)}}
-    async function warnAuthor(id){toast('Author warning feature needs email service.');await dismissReport(id)}
-    async function deleteReported(id){const r=state.reports.find(x=>x._id===id);try{if(r.type==='post')await api.deletePost(r.contentId);if(r.type==='comment')await api.deleteComment(r.contentId);await api.deleteReport(id);await loadAll();toast('Content deleted and report closed')}catch(e){toast(e.message)}}
+  // Safely attach each filter group
+  ;[
+    [['post-search','post-category','post-status'],       debounced(async()=>{ await loadPosts();        renderPosts();        renderOverview(); renderTags(); })],
+    [['user-search','user-role','user-verified','user-status'], debounced(async()=>{ await loadUsers();        renderUsers();        renderOverview(); })],
+    [['comment-search','comment-status'],                 debounced(async()=>{ await loadComments();     renderComments();     renderOverview(); })],
+    [['learning-search','learning-type'],                 debounced(async()=>{ await loadLearning();     renderLearning(); })],
+    [['roadmap-search','roadmap-difficulty','roadmap-status'], debounced(async()=>{ await loadRoadmaps();     renderRoadmaps(); })],
+    [['challenge-search','challenge-difficulty','challenge-category'], debounced(async()=>{ await loadChallenges();   renderChallenges(); })],
+    [['progress-search','progress-type'],                 debounced(async()=>{ await loadUserProgress(); renderUserProgress(); })],
+  ].forEach(([ids, handler]) => ids.forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', handler); }));
 
-    function renderAnnouncements(){$('#announcements-body').innerHTML=state.announcements.map(a=>`<tr><td><div class="title">${esc(a.title)}</div><div class="sub">${esc(a.body)}</div></td><td>${a.schedule?new Date(a.schedule).toLocaleString():'Now'}</td><td><span class="badge ${a.status==='published'?'good':a.status==='scheduled'?'warn':'muted'}">${esc(a.status)}</span></td><td><div class="actions"><button class="btn" onclick="openAnnouncementEditor('${a._id}')">Edit</button><button class="btn danger" onclick="deleteAnnouncement('${a._id}')">Remove</button></div></td></tr>`).join('')||'<tr><td colspan="4">No announcements scheduled.</td></tr>'}
-    async function saveAnnouncement(){const data={title:$('#banner-title').value,body:$('#banner-body').value,schedule:$('#banner-schedule').value,status:$('#banner-schedule').value?'scheduled':'published'};try{await api.createAnnouncement(data);await loadAnnouncements();renderAnnouncements();toast('Announcement published')}catch(e){toast(e.message)}}
-    async function deleteAnnouncement(id){if(!confirm('Delete this announcement?'))return;try{await api.deleteAnnouncement(id);await loadAnnouncements();renderAnnouncements();toast('Announcement deleted')}catch(e){toast(e.message)}}
+  document.getElementById('refresh-users')?.addEventListener('click',   async () => { await loadUsers();        renderUsers(); });
+  document.getElementById('refresh-comments')?.addEventListener('click', async () => { await loadComments();     renderComments(); });
+  document.getElementById('select-all-posts')?.addEventListener('change', e => $$('.post-select').forEach(c => c.checked = e.target.checked));
 
-    function populateSettings(){$('#keyword-filters').value=(state.settings.keywordFilters||[]).join(', ');$('#setting-name').value=state.settings.siteName||'';$('#setting-tagline').value=state.settings.siteTagline||'';$('#setting-logo').value=state.settings.siteLogo||'';$('#toggle-registrations').checked=state.settings.allowRegistrations!==false;$('#toggle-posting').checked=state.settings.allowPosting!==false;$('#toggle-alerts').checked=state.settings.enableAlerts!==false}
-    async function saveSettings(){const data={siteName:$('#setting-name').value,siteTagline:$('#setting-tagline').value,siteLogo:$('#setting-logo').value,allowRegistrations:$('#toggle-registrations').checked,allowPosting:$('#toggle-posting').checked,enableAlerts:$('#toggle-alerts').checked};try{await api.updateSettings(data);toast('Settings saved to server')}catch(e){toast(e.message)}}
-    function renderSettingsHelpers(){$('#server-log-list').innerHTML=['API: http://localhost:5000/api','Database: MongoDB Atlas / Local','Email provider: Mock (SendGrid ready)','Cloudinary: Configured in server/.env'].map(x=>`<div class="list-item"><span>${esc(x)}</span></div>`).join('')}
-    function exportCsv(type){const rows=type==='users'?state.users:state.posts;const csv=rows.map(row=>Object.values(row).map(v=>`"${String(typeof v==='object'?JSON.stringify(v):v??'').replace(/"/g,'""')}"`).join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`techhq-${type}.csv`;a.click();URL.revokeObjectURL(a.href)}
+  // Announcement image handler (inline html uses window.handleImageSelect)
+  document.getElementById('ann-img-file')?.addEventListener('change', () => handleImageSelect('ann-img'));
 
-    function openModal(title,body,saveLabel,onSave){$('#modal-title').textContent=title;$('#modal-body').innerHTML=body;$('#modal-save').textContent=saveLabel||'Save';$('#modal-save').onclick=onSave||closeModal;$('#modal-drawer').classList.add('open')}
-    function closeModal(){$('#modal-drawer').classList.remove('open')}
+  /* ── Boot ── */
+  if (localStorage.getItem(adminTokenKey)) showDashboard(); else showLogin();
 
-    $('#admin-login').addEventListener('submit',async e=>{e.preventDefault();const b=$('#login-btn');$('#login-msg').textContent='';setBusy(b,true,'Sign In');try{const res=await api.adminLogin($('#admin-email').value.trim(),$('#admin-password').value,$('#admin-mfa-code').value.trim());localStorage.setItem(adminTokenKey,res.data.token);localStorage.setItem(adminUserKey,JSON.stringify(res.data.admin));showDashboard()}catch(err){$('#login-msg').textContent=err.message||'Admin login failed'}finally{setBusy(b,false,'Sign In')}});
-    $('#logout-btn').addEventListener('click',()=>{localStorage.removeItem(adminTokenKey);localStorage.removeItem(adminUserKey);api.clearToken();showLogin()});
-    $$('[data-panel]').forEach(btn=>btn.addEventListener('click',()=>{$$('[data-panel]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$$('.main > .panel').forEach(p=>p.classList.add('hidden'));$(`#${btn.dataset.panel}`).classList.remove('hidden');$('#page-title').textContent=btn.textContent.trim()}));
-    $('#refresh-all').addEventListener('click',loadAll);['post-search','post-category','post-status'].forEach(id=>$('#'+id).addEventListener('input',()=>clearTimeout(window.postTimer)||(window.postTimer=setTimeout(async()=>{await loadPosts();renderPosts();renderOverview();renderTags()},350))));['user-search','user-role','user-verified','user-status'].forEach(id=>$('#'+id).addEventListener('input',()=>clearTimeout(window.userTimer)||(window.userTimer=setTimeout(async()=>{await loadUsers();renderUsers();renderOverview()},350))));['comment-search','comment-status'].forEach(id=>$('#'+id).addEventListener('input',()=>clearTimeout(window.commentTimer)||(window.commentTimer=setTimeout(async()=>{await loadComments();renderComments();renderOverview()},350))));$('#refresh-users').addEventListener('click',async()=>{await loadUsers();renderUsers()});$('#refresh-comments').addEventListener('click',async()=>{await loadComments();renderComments()});$('#select-all-posts').addEventListener('change',e=>$$('.post-select').forEach(c=>c.checked=e.target.checked));
-    if(localStorage.getItem(adminTokenKey))showDashboard();else showLogin();
-  </script>
+}); // end DOMContentLoaded
+</script>
 </body>
 </html>

@@ -6,523 +6,625 @@
 <title>Hackathons — Tech HQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#07070f;--bg2:#0c0c1c;--bg-card:rgba(255,255,255,0.03);
-  --accent:#00e5ff;--accent-dim:rgba(0,229,255,0.08);
-  --pink:#ff2d78;--green:#00ff88;--purple:#7c3aed;--amber:#f59e0b;
-  --text:#dde6ff;--text2:#7a8ba0;--text3:#3d4f66;
-  --border:rgba(0,229,255,0.12);--border2:rgba(0,229,255,0.32);
-  --nav:68px;--sidebar-width:240px;
+:root {
+  --bg: #03050a;
+  --panel: rgba(15, 23, 42, 0.6);
+  --panel-solid: #0f172a;
+  --sidebar: #05080f;
+  --line: rgba(255, 255, 255, 0.05);
+  --line-bright: rgba(0, 229, 255, 0.2);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --cyan: #00e5ff;
+  --pink: #ff2d78;
+  --green: #00ff88;
+  --amber: #f59e0b;
+  --violet: #8b5cf6;
+  --nav: 72px;
+  --sidebar-width: 280px;
 }
-[data-theme="light"]{--bg:#f0f4ff;--bg2:#e4eaf8;--bg-card:rgba(0,40,120,0.045);--accent:#007acc;--accent-dim:rgba(0,122,204,0.09);--pink:#d0145a;--green:#006e38;--purple:#5a22cc;--amber:#b45309;--text:#0d1117;--text2:#4a5a72;--text3:#8899b0;--border:rgba(0,122,204,0.18);--border2:rgba(0,122,204,0.42)}
-[data-theme="light"] nav{background:rgba(240,244,255,0.94)}
-[data-theme="light"] .s-card,[data-theme="light"] .hack-card,[data-theme="light"] .countdown-block{background:rgba(255,255,255,0.72)}
-[data-theme="light"] footer{background:var(--bg2)}
-[data-theme="light"] .modal-inner{background:#e8eeff}
-[data-theme="light"] .modal-overlay{background:rgba(190,205,240,0.78)}
-[data-theme="light"] .tag{background:rgba(0,0,80,0.05)}
-[data-theme="light"] .timer-box{background:rgba(0,0,80,.06);border-color:rgba(255,45,120,.2)}
-[data-theme="light"] .track-chip{background:rgba(0,0,80,.05)}
-[data-theme="light"] .detail-item{background:rgba(0,0,80,.04)}
-body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;padding-left:var(--sidebar-width);padding-top:var(--nav);transition:background .3s,color .3s,padding-left .3s,padding-top .3s}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--pink);border-radius:3px}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-right:1px solid var(--border);z-index:1000;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:1.5rem 1rem;gap:1.5rem;overflow:hidden}
-.logo{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--accent);text-shadow:0 0 24px rgba(0,229,255,.45);flex-shrink:0;cursor:pointer;margin-bottom:1rem}
-.logo span{color:var(--pink)}
-.nav-links{display:flex;flex-direction:column;gap:.35rem;width:100%}
-.nav-link{display:block;padding:.85rem 1rem;border-radius:10px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all .2s;border:1px solid transparent;width:100%;text-decoration:none}
-.nav-link:hover,.nav-link.active{color:var(--accent);background:var(--accent-dim);border-color:var(--border2)}
-.topbar{position:fixed;top:0;left:var(--sidebar-width);right:0;height:var(--nav);background:rgba(7,7,15,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:999;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1.5rem;}
-.menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--bg-card);color:var(--text2);font-size:1.3rem;cursor:pointer;transition:all .22s;flex-shrink:0}
-.menu-btn:hover{border-color:var(--border2);color:var(--accent);background:var(--accent-dim)}
-.topbar-actions{display:flex;align-items:center;gap:.85rem;flex:1;justify-content:flex-end;flex-wrap:wrap}
-.search-wrap{position:relative;width:220px;min-width:180px}
-.search-wrap svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%)}
-.search-input{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:100%;outline:none;transition:all .2s}
-.search-input:focus{border-color:var(--accent);box-shadow:0 0 12px rgba(0,229,255,.12)}
-.search-input::placeholder{color:var(--text3)}
-.btn-post{background:var(--accent);color:#050510;font-family:'Oxanium',sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.1em;padding:.65rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
-.btn-post:hover{box-shadow:0 0 24px rgba(0,229,255,.45);transform:translateY(-1px)}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-.btn-pink{background:var(--pink);color:#fff;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.1em;padding:.45rem 1.25rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase;white-space:nowrap}
-.btn-pink:hover{box-shadow:0 0 22px rgba(255,45,120,.45);transform:translateY(-1px)}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-left: var(--sidebar-width);
+  padding-top: var(--nav);
+  transition: all 0.3s ease;
+}
 
-/* PAGE HERO */
-.page-header{padding:calc(var(--nav)+3rem) 2rem 0;max-width:1400px;margin:0 auto}
-.page-hero{background:linear-gradient(135deg,rgba(255,45,120,.07) 0%,rgba(0,229,255,.04) 60%,transparent 100%);border:1px solid rgba(255,45,120,.18);border-radius:20px;padding:2.5rem 2.5rem 2rem;margin-bottom:2rem;position:relative;overflow:hidden}
-.page-hero::before{content:'⚡';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-size:8rem;opacity:.06;pointer-events:none}
-.page-hero-label{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.page-hero h1{font-family:'Oxanium',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:.75rem}
-.page-hero h1 span{color:var(--pink);text-shadow:0 0 30px rgba(255,45,120,.3)}
-.page-hero p{color:var(--text2);font-size:1rem;max-width:560px;line-height:1.75;margin-bottom:1.5rem}
-.hero-stats-row{display:flex;gap:2rem;flex-wrap:wrap}
-.hstat-num{font-family:'Oxanium',sans-serif;font-size:1.65rem;font-weight:800;line-height:1}
-.hstat-num.pink{color:var(--pink)}
-.hstat-num.amber{color:var(--amber)}
-.hstat-num.green{color:var(--green)}
-.hstat-label{font-size:.68rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-top:.15rem}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--line-bright); border-radius: 10px; }
+
+/* SHARED NAV/TOPBAR */
+nav {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-width);
+  background: var(--sidebar); border-right: 1px solid var(--line);
+  z-index: 1000; display: flex; flex-direction: column; padding: 2rem 1.5rem;
+}
+.logo { font-family: 'Oxanium', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 3rem; color: var(--text); cursor: pointer; }
+.logo span { color: var(--pink); }
+.nav-link { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.2rem; border-radius: 14px; font-size: 1rem; font-weight: 600; color: var(--muted); text-decoration: none; cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav-link:hover, .nav-link.active { color: var(--cyan); background: rgba(0, 229, 255, 0.05); }
+.nav-link.active { border-left: 3px solid var(--cyan); background: linear-gradient(90deg, rgba(0, 229, 255, 0.1), transparent); }
+
+
+/* PAGE SPECIFIC */
+.page-header { padding: 3rem 2.5rem 0; max-width: 1600px; margin: 0 auto; }
+.page-hero {
+  background: linear-gradient(135deg, rgba(255, 45, 120, 0.05) 0%, rgba(0, 229, 255, 0.03) 60%, transparent 100%);
+  border: 1px solid rgba(255, 45, 120, 0.15); border-radius: 32px;
+  padding: 3.5rem; position: relative; overflow: hidden;
+}
+.page-hero h1 { font-family: 'Oxanium', sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1px; }
+.page-hero h1 span { color: var(--pink); text-shadow: 0 0 30px rgba(255, 45, 120, 0.3); }
+.page-hero p { color: var(--muted); font-size: 1.2rem; max-width: 650px; margin-bottom: 2.5rem; }
+
+.hero-stats-row { display: flex; gap: 4rem; flex-wrap: wrap; }
+.hstat-num { font-family: 'Oxanium', sans-serif; font-size: 2.2rem; font-weight: 800; line-height: 1; margin-bottom: 0.5rem; }
+.hstat-num.pink { color: var(--pink); }
+.hstat-num.amber { color: var(--amber); }
+.hstat-num.green { color: var(--green); }
+.hstat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; font-family: 'IBM Plex Mono'; }
 
 /* FEATURED COUNTDOWN */
-.featured-wrap{max-width:1400px;margin:0 auto;padding:0 1.5rem 1.5rem}
-.section-title{font-family:'Oxanium',sans-serif;font-size:.95rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
-.section-title::before{content:'';width:3px;height:16px;background:var(--pink);border-radius:2px;box-shadow:0 0 8px var(--pink)}
-.countdown-block{background:linear-gradient(135deg,rgba(255,45,120,.07),rgba(0,229,255,.04));border:1px solid rgba(255,45,120,.22);border-radius:16px;padding:1.75rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
-.cd-info h2{font-family:'Oxanium',sans-serif;font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:.35rem}
-.cd-info p{color:var(--text2);font-size:.9rem;margin-bottom:.85rem}
-.cd-meta{display:flex;gap:1rem;flex-wrap:wrap}
-.cd-chip{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--pink);border:1px solid rgba(255,45,120,.25);padding:.2rem .6rem;border-radius:4px;background:rgba(255,45,120,.06)}
-.cd-timer{display:flex;gap:.75rem;flex-shrink:0}
-.timer-box{background:rgba(255,45,120,.08);border:1px solid rgba(255,45,120,.22);border-radius:10px;padding:.75rem 1rem;text-align:center;min-width:64px}
-.timer-num{font-family:'Oxanium',sans-serif;font-size:2rem;font-weight:800;color:var(--pink);line-height:1;display:block}
-.timer-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;display:block;margin-top:.2rem}
+.featured-wrap { max-width: 1600px; margin: 0 auto; padding: 3rem 2.5rem 0; }
+.countdown-block {
+  background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line-bright);
+  border-radius: 28px; padding: 2.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+}
+.cd-timer { display: flex; gap: 1rem; }
+.timer-box { background: rgba(255, 45, 120, 0.05); border: 1px solid rgba(255, 45, 120, 0.1); border-radius: 20px; padding: 1rem 1.5rem; text-align: center; min-width: 90px; }
+.timer-num { font-family: 'Oxanium'; font-size: 2rem; font-weight: 800; color: var(--pink); display: block; }
+.timer-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-family: 'IBM Plex Mono'; }
 
 /* LAYOUT */
-.page-wrap{max-width:1400px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:240px 1fr;gap:1.5rem}
-.sidebar{position:sticky;top:calc(var(--nav)+1rem);height:fit-content;display:flex;flex-direction:column;gap:1rem}
-.s-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.25rem}
-.s-head{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);margin-bottom:.9rem;padding-bottom:.7rem;border-bottom:1px solid var(--border)}
-.filter-pill{display:flex;align-items:center;justify-content:space-between;padding:.5rem .85rem;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:.22rem;border:1px solid transparent;font-weight:600;font-size:.875rem;color:var(--text2);width:100%;background:none;text-align:left}
-.filter-pill:hover{color:var(--text);background:rgba(255,45,120,.07);border-color:rgba(255,45,120,.2)}
-.filter-pill.active{color:var(--pink);background:rgba(255,45,120,.1);border-color:rgba(255,45,120,.28)}
-.pill-count{font-size:.68rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
-.tag{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);cursor:pointer;transition:all .2s;font-family:'IBM Plex Mono',monospace;display:inline-block;margin:.18rem .15rem}
-.tag:hover{border-color:var(--pink);color:var(--pink)}
-.main-content{min-width:0}
-.toolbar{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap}
-.toolbar-title{font-family:'Oxanium',sans-serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem;flex:1}
-.toolbar-title::before{content:'';width:3px;height:18px;background:var(--pink);border-radius:2px;box-shadow:0 0 8px var(--pink)}
-.sort-select{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .8rem;color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.82rem;outline:none;cursor:pointer;transition:all .2s;appearance:none;padding-right:1.8rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ff2d78' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center}
-.sort-select option{background:#0c0c1e}
-.search-bar{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.38rem .85rem .38rem 2rem;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.85rem;width:220px;outline:none;transition:all .2s}
-.search-bar:focus{border-color:var(--pink);box-shadow:0 0 12px rgba(255,45,120,.1)}
-.search-bar::placeholder{color:var(--text3)}
-.search-wrap-bar{position:relative}
-.search-wrap-bar svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+.page-wrap { max-width: 1600px; margin: 0 auto; padding: 3rem 2.5rem; display: grid; grid-template-columns: 300px 1fr; gap: 3rem; }
 
-/* HACKATHON CARD */
-.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.2rem}
-.hack-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .28s;animation:fadeUp .4s ease both;cursor:pointer}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.hack-card:hover{border-color:rgba(255,45,120,.32);transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 28px rgba(255,45,120,.06)}
-.hack-card.featured{border-color:rgba(255,45,120,.3)}
-.card-banner{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;overflow:hidden}
-.card-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(7,7,15,.9))}
-.banner-label{position:absolute;top:.65rem;right:.65rem;z-index:1}
-.card-body{padding:1.25rem}
-.hack-title{font-family:'Oxanium',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.35rem;line-height:1.4}
-.hack-org{font-size:.8rem;color:var(--text2);margin-bottom:.9rem}
-.prize-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem;flex-wrap:wrap}
-.prize-badge{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(255,45,120,.1));border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:.45rem .85rem;font-family:'Oxanium',sans-serif;font-size:.95rem;font-weight:800;color:var(--amber)}
-.mode-badge{font-family:'IBM Plex Mono',monospace;font-size:.62rem;text-transform:uppercase;padding:.22rem .55rem;border-radius:4px;border:1px solid}
-.mode-online{color:var(--green);border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.07)}
-.mode-hybrid{color:var(--accent);border-color:rgba(0,229,255,.3);background:rgba(0,229,255,.07)}
-.mode-inperson{color:var(--purple);border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.07)}
-.tracks-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.9rem}
-.track-chip{font-size:.72rem;padding:.2rem .6rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Mono',monospace}
-.hack-meta-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-bottom:.9rem}
-.meta-cell{text-align:center;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:7px;padding:.45rem .4rem}
-[data-theme="light"] .meta-cell{background:rgba(0,0,80,.04)}
-.meta-label{font-family:'IBM Plex Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.15rem}
-.meta-val{font-size:.82rem;font-weight:700;color:var(--text)}
-.deadline-bar{margin-bottom:1rem}
-.dl-label{font-size:.72rem;color:var(--text2);display:flex;justify-content:space-between;margin-bottom:.38rem}
-.dl-label span{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-size:.68rem}
-.progress-track{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
-.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--amber))}
-.card-footer{display:flex;gap:.6rem;padding-top:.9rem;border-top:1px solid var(--border)}
-.btn-register{flex:1;background:var(--pink);color:#fff;font-family:'Oxanium',sans-serif;font-size:.8rem;font-weight:800;letter-spacing:.08em;padding:.52rem 1rem;border-radius:8px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
-.btn-register:hover{box-shadow:0 0 20px rgba(255,45,120,.4)}
-.btn-icon{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s;flex-shrink:0}
-.btn-icon:hover{border-color:var(--pink);color:var(--pink)}
+.sidebar { position: sticky; top: calc(var(--nav) + 2rem); height: fit-content; display: grid; gap: 1.5rem; }
+.s-card { background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 24px; padding: 1.8rem; }
+.s-head { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--pink); margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--line); }
+
+.filter-pill { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1.2rem; border-radius: 14px; cursor: pointer; transition: 0.25s; margin-bottom: 0.4rem; border: 1px solid transparent; font-weight: 700; font-size: 0.95rem; color: var(--muted); width: 100%; background: none; text-align: left; }
+.filter-pill:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.filter-pill.active { color: var(--pink); border-color: rgba(255, 45, 120, 0.15); background: rgba(255, 45, 120, 0.03); }
+
+/* CARDS */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 2rem; }
+.hack-card {
+  background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 28px;
+  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; position: relative; overflow: hidden; animation: fadeUp 0.6s ease both;
+}
+.hack-card:hover { border-color: rgba(255, 45, 120, 0.25); transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+.card-banner { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
+.card-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, var(--bg)); }
+.card-body { padding: 2rem; }
+
+.prize-badge { background: linear-gradient(135deg, var(--amber), var(--pink)); color: #000; font-family: 'Oxanium'; font-weight: 800; padding: 0.5rem 1rem; border-radius: 10px; font-size: 1.1rem; }
+.mode-badge { font-family: 'IBM Plex Mono'; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid; }
+.mode-online { color: var(--green); border-color: rgba(0, 255, 136, 0.2); }
+.mode-inperson { color: var(--violet); border-color: rgba(139, 92, 246, 0.2); }
+
+.track-chip { font-family: 'IBM Plex Mono'; font-size: 0.7rem; color: var(--muted); border: 1px solid var(--line); padding: 0.3rem 0.7rem; border-radius: 8px; }
+
+.btn-register { width: 100%; background: var(--pink); color: #fff; font-family: 'Oxanium'; font-weight: 800; padding: 1rem; border-radius: 14px; border: none; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+.btn-register:hover { box-shadow: 0 10px 25px rgba(255, 45, 120, 0.3); transform: translateY(-2px); }
 
 /* MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(5,5,16,.88);backdrop-filter:blur(12px);z-index:2000;display:none;align-items:center;justify-content:center;padding:1rem}
-.modal-overlay.open{display:flex}
-.modal-inner{background:#0c0c1e;border:1px solid rgba(255,45,120,.28);border-radius:18px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 0 70px rgba(255,45,120,.1);animation:slideUp .3s ease}
-@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
-.modal-head{padding:1.4rem 1.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;z-index:1}
-.modal-ttl{font-family:'Oxanium',sans-serif;font-size:1.1rem;font-weight:700;color:var(--pink)}
-.modal-x{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:1rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
-.modal-x:hover{border-color:var(--pink);color:var(--pink)}
-.modal-body{padding:1.5rem 1.75rem}
-.detail-item{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem;margin-bottom:.55rem}
-.detail-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:.25rem}
-.detail-val{font-size:.9rem;font-weight:700;color:var(--text)}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.1rem}
-.section-label{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem;margin-top:1.2rem}
-.modal-desc{font-size:.92rem;color:var(--text2);line-height:1.75}
-.req-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
-.req-list li{font-size:.9rem;color:var(--text2);display:flex;align-items:flex-start;gap:.6rem;line-height:1.5}
-.req-list li::before{content:'→';color:var(--pink);font-family:'IBM Plex Mono',monospace;font-size:.78rem;margin-top:.15rem;flex-shrink:0}
-.modal-foot{padding:1rem 1.75rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.75rem}
-.btn-register-full{flex:1;background:var(--pink);color:#fff;font-family:'Oxanium',sans-serif;font-size:.88rem;font-weight:800;letter-spacing:.08em;padding:.65rem;border-radius:10px;border:none;cursor:pointer;transition:all .22s;text-transform:uppercase}
-.btn-register-full:hover{box-shadow:0 0 24px rgba(255,45,120,.45)}
-.btn-cancel{padding:.65rem 1.2rem;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.9rem;cursor:pointer;transition:all .2s}
+.modal-overlay { position: fixed; inset: 0; background: rgba(2,4,8,0.9); backdrop-filter: blur(25px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 2rem; }
+.modal-overlay.open { display: flex; animation: fadeIn 0.3s ease; }
+.modal-inner { background: var(--panel-solid); border: 1px solid var(--line-bright); border-radius: 32px; width: min(750px, 100%); max-height: 90vh; overflow-y: auto; }
 
-/* TOAST */
-.toast{position:fixed;bottom:2rem;right:2rem;background:#0c0c1e;border:1px solid var(--pink);border-radius:10px;padding:.85rem 1.4rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 0 32px rgba(255,45,120,.18);z-index:3000;transform:translateY(80px);opacity:0;transition:all .3s ease}
-.toast.show{transform:translateY(0);opacity:1}
-[data-theme="light"] .toast{background:#e8eeff}
-footer{border-top:1px solid var(--border);margin-top:5rem;padding:2.5rem 2rem;text-align:center}
-.footer-logo{font-family:'Oxanium',sans-serif;font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:.06em;margin-bottom:.5rem}
-.footer-logo span{color:var(--pink)}
-.footer-sub{font-size:.82rem;color:var(--text3);font-family:'IBM Plex Mono',monospace}
-.footer-links{display:flex;gap:1.5rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
-.footer-link{font-size:.8rem;color:var(--text2);cursor:pointer;transition:color .2s;text-decoration:none}
-.footer-link:hover{color:var(--accent)}
-@media(max-width:1100px){.page-wrap{grid-template-columns:220px 1fr}.cards-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
-@media(max-width:900px){.page-wrap{grid-template-columns:1fr}.sidebar{position:static}}
-@media(max-width:768px){
-  body{padding-left:0;padding-top:var(--nav)}
-  nav{top:var(--nav);left:0;right:0;bottom:auto;width:100%;height:auto;max-height:0;overflow:hidden;transition:max-height .25s ease;border-right:none;border-bottom:1px solid var(--border);padding:0 1rem;background:rgba(7,7,15,.97)}
-  nav.open{max-height:360px;padding:1rem}
-  nav .logo{margin-bottom:.75rem}
-  nav .nav-links{display:flex;flex-direction:column;gap:.45rem;width:100%}
-  .topbar{left:0;right:0;padding:0 .75rem}
-  .menu-btn{display:flex}
-  .topbar-actions{gap:.6rem;justify-content:flex-end}
-  .btn-pink{font-size:.72rem;padding:.55rem .75rem;min-height:38px}
-  .page-header{padding:1.25rem .9rem 0}
-  .page-hero{border-radius:14px;padding:1.35rem 1rem;margin-bottom:1rem}
-  .page-hero-label{font-size:.58rem;letter-spacing:.12em;line-height:1.4}
-  .page-hero h1{font-size:clamp(1.65rem,9vw,2.35rem)}
-  .page-hero p{font-size:.92rem;line-height:1.55}
-  .hero-stats-row{gap:.9rem}
-  .cd-timer{display:none}
-  .page-wrap{padding:1rem .75rem;gap:1rem}
-  .sidebar{display:grid;grid-template-columns:1fr;gap:.75rem}
-  .s-card{padding:1rem}
-  .toolbar{align-items:stretch;gap:.55rem}
-  .toolbar-title{width:100%;flex-basis:100%}
-  .search-wrap{width:100%;min-width:0}
-  .search-bar,.sort-select{width:100%;min-height:42px}
-  .cards-grid{grid-template-columns:1fr;gap:.85rem}
-  .hack-card{padding:1rem;border-radius:10px}
-  .info-grid{grid-template-columns:1fr}
-  .modal-inner{max-width:calc(100vw - 1rem);border-radius:12px}
-  .modal-body{padding:1rem}
-  .toast{left:.75rem;right:.75rem;bottom:1rem;max-width:none}
-}
-@media(max-width:480px){
-  .topbar{gap:.5rem}
-  .btn-pink{max-width:calc(100vw - 5.25rem);overflow:hidden;text-overflow:ellipsis}
-  .page-hero{padding:1rem .85rem}
-  .hero-stats-row{display:grid;grid-template-columns:1fr 1fr}
-  .card-footer{flex-direction:column;align-items:stretch}
-  .btn-register,.btn-save,.btn-share{width:100%}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 1000px) {
+  body { padding-left: 0; }
+  nav { transform: translateX(-100%); }
+  nav.open { transform: translateX(0); }
+  .topbar { left: 0; }
+  .page-wrap { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .countdown-block { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="stylesheet" href="../css/styles.css">
+<base target="_parent">
 </head>
 <body>
 
 <nav id="navmenu">
-  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span> HQ</span></div>
+  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span>HQ</span></div>
   <div class="nav-links">
-    <a class="nav-link" href="TechHQ.html">Home</a>
-    <a class="nav-link" href="TechHQ.html">Tech News</a>
+    <a class="nav-link" href="TechHQ.html">Home Feed</a>
     <a class="nav-link" href="scholarships.html">Scholarships</a>
     <a class="nav-link active" href="hackathons.html">Hackathons</a>
     <a class="nav-link" href="learning.html">Learning</a>
-    <a class="nav-link" href="TechHQ.html">Community</a>
   </div>
 </nav>
+
 <header class="topbar">
-  <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <!-- Left side: Page title + mobile menu -->
+  <div class="topbar-left">
+    <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+    <div class="current-page">
+      <span class="page-icon">⚡</span>
+      <h1 class="page-title">Hackathons</h1>
+    </div>
+  </div>
+
+  <!-- Right side: Actions -->
   <div class="topbar-actions">
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
-    <button class="btn-pink" onclick="showToast('Hackathon submission portal coming soon! 🔥','🔥')">⚡ Submit Hackathon</button>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input class="search-input" type="text" placeholder="Search hackathons, tracks...">
+    </div>
+    <button class="theme-btn" id="theme-btn" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
   </div>
 </header>
 
-<!-- HERO -->
 <div class="page-header">
   <div class="page-hero">
-    <div class="page-hero-label"><span class="live-dot"></span>85 Active Hackathons — Updated Daily</div>
-    <h1>Compete. Build.<br><span>Win Big.</span></h1>
-    <p>From solo sprints to global team competitions — find hackathons across Africa and the world, with prizes ranging from certificates to $500,000 cash awards.</p>
+    <h1>Initialize <span>Execution</span></h1>
+    <p>Deploy your skills in global tech challenges. Compete for massive prizes, elite networking, and career-defining opportunities.</p>
     <div class="hero-stats-row">
-      <div class="hstat"><div class="hstat-num pink">85</div><div class="hstat-label">Active Now</div></div>
+      <div class="hstat"><div class="hstat-num pink" id="stat-active">0</div><div class="hstat-label">Active Ops</div></div>
       <div class="hstat"><div class="hstat-num amber">$2.4M+</div><div class="hstat-label">Total Prizes</div></div>
-      <div class="hstat"><div class="hstat-num green">12</div><div class="hstat-label">Ending This Week</div></div>
+      <div class="hstat"><div class="hstat-num green" id="stat-closing">0</div><div class="hstat-label">Ending Soon</div></div>
     </div>
   </div>
 </div>
 
-<!-- FEATURED COUNTDOWN -->
-<div class="featured-wrap">
-  <div class="section-title">⚡ Most Anticipated Hackathon</div>
+<div class="featured-wrap" id="featured-section" style="display:none">
   <div class="countdown-block">
-    <div class="cd-info">
-      <h2>🏆 African Dev Cup 2025</h2>
-      <p>Africa's largest developer competition — FinTech, AgriTech, HealthTech, and EdTech tracks. Teams of 2–5. Remote or in-person.</p>
-      <div class="cd-meta">
-        <span class="cd-chip">$100,000 Prize Pool</span>
-        <span class="cd-chip">🌍 Pan-African</span>
-        <span class="cd-chip">Teams 2–5</span>
-        <span class="cd-chip">6-Month Incubation</span>
-      </div>
+    <div>
+      <div style="font-family:'IBM Plex Mono'; color:var(--pink); font-size:0.8rem; margin-bottom:1rem; letter-spacing:0.2em">● MISSION CRITICAL: FEATURED OP</div>
+      <h2 id="f-title" style="font-family:'Oxanium'; font-size:2rem; margin-bottom:0.5rem">--</h2>
+      <p id="f-desc" style="color:var(--muted); max-width:600px">--</p>
     </div>
-    <div class="cd-timer" id="countdown-timer">
-      <div class="timer-box"><span class="timer-num" id="cd-d">--</span><span class="timer-label">Days</span></div>
-      <div class="timer-box"><span class="timer-num" id="cd-h">--</span><span class="timer-label">Hours</span></div>
-      <div class="timer-box"><span class="timer-num" id="cd-m">--</span><span class="timer-label">Mins</span></div>
-      <div class="timer-box"><span class="timer-num" id="cd-s">--</span><span class="timer-label">Secs</span></div>
+    <div class="cd-timer">
+      <div class="timer-box"><span class="timer-num" id="cd-d">00</span><span class="timer-label">Days</span></div>
+      <div class="timer-box"><span class="timer-num" id="cd-h">00</span><span class="timer-label">Hours</span></div>
+      <div class="timer-box"><span class="timer-num" id="cd-m">00</span><span class="timer-label">Mins</span></div>
     </div>
   </div>
 </div>
 
-<!-- MAIN LAYOUT -->
 <div class="page-wrap">
   <aside class="sidebar">
     <div class="s-card">
-      <div class="s-head">// Status</div>
-      <button class="filter-pill active" onclick="setFilter('all',this)">All<span class="pill-count" id="fc-all">—</span></button>
-      <button class="filter-pill" onclick="setFilter('open',this)">🔴 Registration Open<span class="pill-count" id="fc-open">—</span></button>
-      <button class="filter-pill" onclick="setFilter('ongoing',this)">⚡ Ongoing<span class="pill-count" id="fc-ongoing">—</span></button>
-      <button class="filter-pill" onclick="setFilter('upcoming',this)">📅 Upcoming<span class="pill-count" id="fc-upcoming">—</span></button>
+      <div class="s-head">Operation Status</div>
+      <button class="filter-pill active" onclick="setFilter('all',this)">All Ops <span class="pill-count" id="fc-all">0</span></button>
+      <button class="filter-pill" onclick="setFilter('open',this)">Registration Open <span class="pill-count" id="fc-open">0</span></button>
+      <button class="filter-pill" onclick="setFilter('ongoing',this)">Ongoing <span class="pill-count" id="fc-ongoing">0</span></button>
     </div>
     <div class="s-card">
-      <div class="s-head">// Mode</div>
-      <button class="filter-pill" onclick="setModeFilter('all',this)">All Modes</button>
-      <button class="filter-pill" onclick="setModeFilter('online',this)">🌐 Online / Remote</button>
-      <button class="filter-pill" onclick="setModeFilter('in-person',this)">🏟️ In-Person</button>
-      <button class="filter-pill" onclick="setModeFilter('hybrid',this)">🔀 Hybrid</button>
+      <div class="s-head">Deployment Mode</div>
+      <button class="filter-pill active" onclick="setMode('all',this)">All Modes</button>
+      <button class="filter-pill" onclick="setMode('online',this)">Online Ops</button>
+      <button class="filter-pill" onclick="setMode('in-person',this)">On-Site Ops</button>
     </div>
     <div class="s-card">
-      <div class="s-head">// Track / Theme</div>
-      <button class="filter-pill" onclick="setTrackFilter('all',this)">All Tracks</button>
-      <button class="filter-pill" onclick="setTrackFilter('fintech',this)">💳 FinTech</button>
-      <button class="filter-pill" onclick="setTrackFilter('health',this)">❤️ HealthTech</button>
-      <button class="filter-pill" onclick="setTrackFilter('ai',this)">🤖 AI / ML</button>
-      <button class="filter-pill" onclick="setTrackFilter('web3',this)">🔗 Web3</button>
-      <button class="filter-pill" onclick="setTrackFilter('climate',this)">🌱 Climate Tech</button>
-      <button class="filter-pill" onclick="setTrackFilter('open',this)">🎯 Open Theme</button>
-    </div>
-    <div class="s-card">
-      <div class="s-head">// Region</div>
-      <button class="filter-pill" onclick="setRegionFilter('all',this)">Global</button>
-      <button class="filter-pill" onclick="setRegionFilter('africa',this)">🌍 Africa</button>
-      <button class="filter-pill" onclick="setRegionFilter('nigeria',this)">🇳🇬 Nigeria</button>
-      <button class="filter-pill" onclick="setRegionFilter('global',this)">🌐 International</button>
+      <div class="s-head">Target Track</div>
+      <button class="filter-pill active" onclick="setTrack('all',this)">All Tracks</button>
+      <button class="filter-pill" onclick="setTrack('AI',this)">AI / ML</button>
+      <button class="filter-pill" onclick="setTrack('Web3',this)">Web3 / Crypto</button>
+      <button class="filter-pill" onclick="setTrack('FinTech',this)">FinTech</button>
     </div>
   </aside>
 
   <main>
-    <div class="toolbar">
-      <div class="toolbar-title" id="feed-title">All Hackathons</div>
-      <div class="search-wrap-bar">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff2d78" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="search-bar" type="text" placeholder="Search hackathons…" oninput="doSearch(this.value)">
-      </div>
-      <select class="sort-select" onchange="setSort(this.value)">
-        <option value="deadline">Sort: Deadline</option>
-        <option value="prize">Sort: Prize ↑</option>
-        <option value="newest">Sort: Newest</option>
-      </select>
+    <div style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
+  <h2 style="font-family:'Oxanium'; font-size:1.8rem">Tactical Feed</h2>
+  <button class="btn-post" style="background:var(--pink); color:#fff" onclick="showCreateModal()">
+    ⚡ SUBMIT EVENT
+  </button>
+</div>
+
+    <div class="cards-grid" id="cards-grid">
+      <!-- Hackathon cards will be injected here -->
     </div>
-    <div class="cards-grid" id="cards-grid"></div>
   </main>
 </div>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal-inner">
-    <div class="modal-head">
-      <div class="modal-ttl" id="modal-title">Hackathon Details</div>
-      <button class="modal-x" onclick="closeModal()">✕</button>
-    </div>
-    <div class="modal-body" id="modal-body"></div>
-    <div class="modal-foot">
-      <button class="btn-register-full" id="modal-register-btn">Register Now →</button>
-      <button class="btn-cancel" onclick="closeModal()">Close</button>
+<!-- CREATE HACKATHON MODAL -->
+<div class="modal-overlay" id="create-modal">
+  <div class="modal-inner" style="width: min(680px, 95%);">
+    <div style="padding: 2.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="font-family:'Oxanium'; margin:0;">Deploy New Operation</h2>
+        <button onclick="closeCreateModal()" style="background:none; border:none; font-size:2rem; color:var(--muted); cursor:pointer;">×</button>
+      </div>
+
+      <div class="form-group">
+        <label class="upload-label">Banner Image <span style="color:var(--muted); font-weight:normal;">(Optional)</span></label>
+        <input type="file" id="hackathon-image" accept="image/*" hidden>
+        <div class="upload-area" id="upload-area">
+          <span>📸 Drag & drop or click to upload banner (optional)</span>
+          <img id="image-preview" style="max-height: 200px; margin-top: 12px; border-radius: 12px; display: none; width: 100%; object-fit: cover;">
+        </div>
+      </div>
+
+      <!-- Other fields -->
+      <input type="text" id="create-title" class="form-input" placeholder="Operation Title" style="width:100%; margin-bottom:1rem;">
+      <textarea id="create-desc" class="form-input" placeholder="Mission brief..." rows="4" style="width:100%; margin-bottom:1rem; resize:vertical;"></textarea>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+        <input type="number" id="create-prize" class="form-input" placeholder="Prize Pool ($)">
+        <input type="date" id="create-deadline" class="form-input">
+      </div>
+
+      <button onclick="submitNewHackathon()" class="btn-register" style="width:100%; margin-top:1rem;">
+        INITIALIZE DEPLOYMENT
+      </button>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"><span id="toast-icon">⚡</span><span id="toast-msg">Done!</span></div>
-
-<footer>
-  <div class="footer-logo">TECH<span> HQ</span></div>
-  <div class="footer-sub">// Your tech headquarters, all in one place</div>
-  <div class="footer-links">
-    <a class="footer-link" href="techhq.html">Home</a>
-    <a class="footer-link" href="scholarships.html">Scholarships</a>
-    <a class="footer-link" href="hackathons.html">Hackathons</a>
-    <a class="footer-link" href="learning.html">Learning</a>
-  </div>
-</footer>
-
+<script src="../js/api.js"></script>
 <script>
-const HACKATHONS=[
-  {id:1,title:"African Dev Cup 2025",org:"AfriDev Foundation",emoji:"🏆",color:"linear-gradient(135deg,#ff2d78,#f59e0b)",status:"open",mode:"hybrid",region:"africa",tracks:["FinTech","AgriTech","HealthTech","EdTech"],prize:100000,currency:"USD",prizeLabel:"$100,000",teamMin:2,teamMax:5,deadline:"2025-06-15",startDate:"2025-07-01",endDate:"2025-07-03",featured:true,participants:3200,link:"#",description:"Africa's largest hackathon returns for its 5th edition. Build solutions for Africa's most pressing challenges across FinTech, AgriTech, HealthTech, and EdTech. Top 3 teams get cash prizes + 6-month incubation.",requirements:["African resident","Teams of 2–5","Register on platform","Submit concept note by deadline","Attend virtual kickoff"]},
-  {id:2,title:"HackNaija 2025",org:"HackNaija.io",emoji:"🇳🇬",color:"linear-gradient(135deg,#008751,#008751)",status:"open",mode:"in-person",region:"nigeria",tracks:["FinTech","Open Theme","AI"],prize:5000000,currency:"NGN",prizeLabel:"₦5,000,000",teamMin:1,teamMax:4,deadline:"2025-05-30",startDate:"2025-06-14",endDate:"2025-06-15",featured:true,participants:1800,link:"#",description:"Nigeria's flagship hackathon. Build solutions tackling real Nigerian problems — from payments to agriculture. In-person finale in Lagos with live demo day.",requirements:["Nigerian resident or citizen","Solo or team up to 4","Laptop required for in-person","Prototype must be functional"]},
-  {id:3,title:"Google Solution Challenge 2025",org:"Google Developers",emoji:"🔵",color:"linear-gradient(135deg,#4285f4,#0f9d58)",status:"ongoing",mode:"online",region:"global",tracks:["Climate","Education","Health","Inclusivity"],prize:15000,currency:"USD",prizeLabel:"$15,000",teamMin:2,teamMax:4,deadline:"2025-05-31",startDate:"2025-02-01",endDate:"2025-05-31",featured:false,participants:12000,link:"#",description:"Google's global challenge for university students to build solutions for the UN Sustainable Development Goals using Google technologies.",requirements:["University student","Use at least one Google technology","Submit working prototype","Google Developer Student Club membership preferred"]},
-  {id:4,title:"ETHGlobal Superhack",org:"ETHGlobal",emoji:"⬡",color:"linear-gradient(135deg,#627EEA,#a855f7)",status:"open",mode:"hybrid",region:"global",tracks:["Web3","DeFi","NFT","Infrastructure"],prize:75000,currency:"USD",prizeLabel:"$75,000",teamMin:1,teamMax:5,deadline:"2025-07-01",startDate:"2025-07-18",endDate:"2025-07-20",featured:false,participants:2400,link:"#",description:"ETHGlobal's flagship hackathon for Web3 builders. Use Ethereum, Layer 2s, and protocol tooling to build the next generation of decentralized applications.",requirements:["Web3 development interest","Solo or team of up to 5","Online participation available","Submit on Devfolio"]},
-  {id:5,title:"MLH Global Hack Week",org:"Major League Hacking",emoji:"🌍",color:"linear-gradient(135deg,#00e5ff,#7c3aed)",status:"upcoming",mode:"online",region:"global",tracks:["AI","Open Source","Web Dev","Games"],prize:25000,currency:"USD",prizeLabel:"$25,000",teamMin:1,teamMax:4,deadline:"2025-07-15",startDate:"2025-08-01",endDate:"2025-08-07",featured:false,participants:5000,link:"#",description:"MLH's week-long global hackathon series with daily workshops, challenges, and prizes. Perfect for beginners and experienced hackers alike.",requirements:["Any skill level welcome","Individual or team","Register on MLH website","Attend at least 3 workshops"]},
-  {id:6,title:"Fintech Frontier Challenge",org:"Interswitch Group",emoji:"💳",color:"linear-gradient(135deg,#f59e0b,#ef4444)",status:"open",mode:"hybrid",region:"nigeria",tracks:["FinTech","Payments","Banking"],prize:3000000,currency:"NGN",prizeLabel:"₦3,000,000",teamMin:2,teamMax:3,deadline:"2025-06-25",startDate:"2025-07-10",endDate:"2025-07-11",featured:false,participants:620,link:"#",description:"Interswitch challenges developers to reinvent payment experiences for underserved communities across Nigeria. Winners get cash prizes and potential partnerships.",requirements:["Nigerian developer","Teams of 2–3","Build on Interswitch APIs","Must demo working product"]},
-  {id:7,title:"NASA Space Apps Challenge",org:"NASA",emoji:"🚀",color:"linear-gradient(135deg,#0b3d91,#fc3d21)",status:"upcoming",mode:"in-person",region:"global",tracks:["Space","Climate","AI","Data Science"],prize:0,currency:"USD",prizeLabel:"Global Recognition",teamMin:1,teamMax:6,deadline:"2025-09-30",startDate:"2025-10-03",endDate:"2025-10-05",featured:false,participants:29000,link:"#",description:"The world's largest hackathon runs in over 300 cities globally. Use NASA open data to solve real space and earth science challenges.",requirements:["Any skill level","Participate in your city","Teams of 1–6","Register on spaceapps.nasa.gov"]},
-  {id:8,title:"Zindi Africa Data Science Hackathon",org:"Zindi Africa",emoji:"📊",color:"linear-gradient(135deg,#8b5cf6,#00e5ff)",status:"ongoing",mode:"online",region:"africa",tracks:["AI","Data Science","ML"],prize:10000,currency:"USD",prizeLabel:"$10,000",teamMin:1,teamMax:3,deadline:"2025-06-30",startDate:"2025-05-01",endDate:"2025-06-30",featured:false,participants:1100,link:"#",description:"Zindi's data science competition for African machine learning engineers. Solve real-world African business problems using ML and AI approaches.",requirements:["African data scientist or ML engineer","Submit predictions via Zindi platform","Solo or team of up to 3","Use any ML framework"]},
-];
+let allHackathons = [], currentFilters = { status: 'all', mode: 'all', track: 'all', search: '' };
+const $ = s => document.querySelector(s);
 
-let filter='all',modeFilter='all',trackFilter='all',regionFilter='all',searchQuery='',sortBy='deadline';
-const registered=new Set();
+async function initApp() {
+  try {
+    const res = await api.getHackathons();
+    allHackathons = res.data.hackathons || [];
+    renderCards();
+    updateStats();
+    setupFeatured();
+  } catch (e) {
+    console.error('Failed to fetch hackathons', e);
+  }
+}
 
-function getFiltered(){
-  return HACKATHONS.filter(h=>{
-    if(filter!=='all'&&h.status!==filter) return false;
-    if(modeFilter!=='all'&&h.mode!==modeFilter) return false;
-    if(regionFilter!=='all'&&h.region!==regionFilter&&h.region!=='global') return false;
-    if(trackFilter!=='all'&&!h.tracks.some(t=>t.toLowerCase().includes(trackFilter))) return false;
-    if(searchQuery){const q=searchQuery.toLowerCase();if(!h.title.toLowerCase().includes(q)&&!h.org.toLowerCase().includes(q)&&!h.tracks.some(t=>t.toLowerCase().includes(q))) return false;}
+function renderCards() {
+  const filtered = allHackathons.filter(h => {
+    if (currentFilters.status !== 'all' && h.status !== currentFilters.status) return false;
+    if (currentFilters.mode !== 'all' && h.mode !== currentFilters.mode) return false;
+    if (currentFilters.track !== 'all' && !h.tracks.includes(currentFilters.track)) return false;
+    if (currentFilters.search && !h.title.toLowerCase().includes(currentFilters.search.toLowerCase())) return false;
     return true;
-  }).sort((a,b)=>{
-    if(sortBy==='deadline') return new Date(a.deadline)-new Date(b.deadline);
-    if(sortBy==='prize')    return b.prize-a.prize;
-    return 0;
   });
-}
 
-function daysLeft(d){return Math.ceil((new Date(d)-Date.now())/(1000*60*60*24));}
-function deadlineProgress(dl){
-  const total=30*24*60*60*1000,elapsed=total-Math.max(0,new Date(dl)-Date.now());
-  return Math.max(0,Math.min(100,(elapsed/total)*100));
-}
-
-function renderCards(){
-  const data=getFiltered();
-  updateCounts();
-  if(!data.length){
-    document.getElementById('cards-grid').innerHTML='<div style="text-align:center;padding:4rem 2rem;color:var(--text3);font-family:IBM Plex Mono,monospace;font-size:.85rem;grid-column:1/-1">⚡ No hackathons match your filters.</div>';
+  const grid = $('#cards-grid');
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 6rem; color: var(--muted); font-family: \'IBM Plex Mono\'">// No operations found in this sector.</div>';
     return;
   }
-  document.getElementById('cards-grid').innerHTML=data.map((h,i)=>{
-    const days=daysLeft(h.deadline);
-    const modeClass=h.mode==='online'?'mode-online':h.mode==='hybrid'?'mode-hybrid':'mode-inperson';
-    const modeLabel=h.mode==='online'?'🌐 Online':h.mode==='hybrid'?'🔀 Hybrid':'🏟️ In-Person';
-    const statusColor=h.status==='open'?'var(--green)':h.status==='ongoing'?'var(--amber)':'var(--accent)';
-    const statusLabel=h.status==='open'?'Open':'ongoing'?'Live Now':'Upcoming';
-    return `<div class="hack-card ${h.featured?'featured':''}" style="animation-delay:${i*.06}s" onclick="openModal(${h.id})">
-      <div class="card-banner" style="background:${h.color}">
-        <span style="font-size:2.2rem;position:relative;z-index:1">${h.emoji}</span>
-        <div class="banner-label"><span style="font-family:IBM Plex Mono,monospace;font-size:.6rem;color:white;background:rgba(0,0,0,.5);padding:.2rem .5rem;border-radius:4px;text-transform:uppercase;letter-spacing:.08em">${h.status==='open'?'● REG OPEN':h.status==='ongoing'?'● LIVE':'○ UPCOMING'}</span></div>
+
+  grid.innerHTML = filtered.map((h, i) => {
+    const deadline = new Date(h.deadline);
+    const today = new Date();
+    const daysLeft = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+
+    return `
+      <div class="hack-card ${h.featured ? 'featured' : ''}" style="animation-delay: ${i * 0.06}s" onclick="openModal('${h._id}')">
+        <div class="card-banner" style="background: ${h.color || 'var(--panel-solid)'}">
+          ${h.emoji || '⚡'}
+        </div>
+        <div class="card-body">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem">
+            <span class="mode-badge mode-${h.mode}">${h.mode.toUpperCase()}</span>
+            <span style="font-family: 'IBM Plex Mono'; font-size: 0.7rem; color: var(--muted)">${h.region.toUpperCase()}</span>
+          </div>
+          <div class="hack-title">${esc(h.title)}</div>
+          <div class="hack-org" style="margin-bottom: 2rem">VIA ${esc(h.org).toUpperCase()}</div>
+          
+          <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem">
+            <div class="prize-badge">${h.prizeLabel || '$' + h.prize.toLocaleString()}</div>
+            <div style="font-size: 0.8rem; color: var(--muted)">PRIZE POOL</div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem">
+            ${(h.tracks || []).map(t => `<span class="track-chip">#${t.toUpperCase()}</span>`).join('')}
+          </div>
+
+          <div class="deadline-bar" style="margin-bottom: 2.5rem">
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.6rem">
+              <span style="color: var(--muted)">REG DEADLINE: ${deadline.toLocaleDateString()}</span>
+              <span style="color: var(--pink)">${daysLeft > 0 ? daysLeft + 'D LEFT' : 'CLOSED'}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: ${Math.max(10, Math.min(100, (daysLeft/30)*100))}%"></div></div>
+          </div>
+
+          <button class="btn-register" onclick="event.stopPropagation(); registerNow('${h._id}', '${h.link}')">INITIALIZE REGISTRATION</button>
+        </div>
       </div>
-      <div class="card-body">
-        <div class="hack-title">${h.title}</div>
-        <div class="hack-org">${h.org}</div>
-        <div class="prize-row">
-          <div class="prize-badge">${h.prizeLabel}</div>
-          <span class="mode-badge ${modeClass}">${modeLabel}</span>
-        </div>
-        <div class="tracks-row">${h.tracks.slice(0,3).map(t=>`<span class="track-chip">#${t}</span>`).join('')}${h.tracks.length>3?`<span class="track-chip">+${h.tracks.length-3}</span>`:''}</div>
-        <div class="hack-meta-row">
-          <div class="meta-cell"><div class="meta-label">Team Size</div><div class="meta-val">${h.teamMin===h.teamMax?h.teamMin:h.teamMin+'–'+h.teamMax}</div></div>
-          <div class="meta-cell"><div class="meta-label">Participants</div><div class="meta-val">${h.participants.toLocaleString()}</div></div>
-          <div class="meta-cell"><div class="meta-label">Region</div><div class="meta-val">${h.region==='global'?'🌐':h.region==='nigeria'?'🇳🇬':'🌍'}</div></div>
-        </div>
-        <div class="deadline-bar">
-          <div class="dl-label">Reg deadline: ${new Date(h.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}<span>${days>0?days+'d left':'Closed'}</span></div>
-          <div class="progress-track"><div class="progress-fill" style="width:${deadlineProgress(h.deadline)}%"></div></div>
-        </div>
-        <div class="card-footer">
-          <button class="btn-register ${registered.has(h.id)?'':''}'" onclick="event.stopPropagation();registerNow(${h.id})">${registered.has(h.id)?'✓ Registered':'Register Now →'}</button>
-          <button class="btn-icon" onclick="event.stopPropagation();shareItem('${h.title.replace(/'/g,"\\'")}')">↗</button>
-        </div>
-      </div>
-    </div>`;
+    `;
   }).join('');
 }
 
-function updateCounts(){
-  document.getElementById('fc-all').textContent=HACKATHONS.length;
-  document.getElementById('fc-open').textContent=HACKATHONS.filter(h=>h.status==='open').length;
-  document.getElementById('fc-ongoing').textContent=HACKATHONS.filter(h=>h.status==='ongoing').length;
-  document.getElementById('fc-upcoming').textContent=HACKATHONS.filter(h=>h.status==='upcoming').length;
+function updateStats() {
+  $('#fc-all').textContent = allHackathons.length;
+  $('#fc-open').textContent = allHackathons.filter(h => h.status === 'open').length;
+  $('#fc-ongoing').textContent = allHackathons.filter(h => h.status === 'ongoing').length;
+  $('#stat-active').textContent = allHackathons.filter(h => h.status === 'open' || h.status === 'ongoing').length;
+  $('#stat-closing').textContent = allHackathons.filter(h => {
+    const d = new Date(h.deadline);
+    const diff = (d - new Date()) / (1000 * 3600 * 24);
+    return diff > 0 && diff < 7;
+  }).length;
 }
 
-function openModal(id){
-  const h=HACKATHONS.find(x=>x.id===id);if(!h) return;
-  document.getElementById('modal-title').textContent=h.emoji+' '+h.title;
-  document.getElementById('modal-body').innerHTML=`
-    <div style="background:${h.color};border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1.2rem">${h.emoji}</div>
-    <div style="font-family:'Oxanium',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.3rem">${h.title}</div>
-    <div style="font-size:.85rem;color:var(--text2);margin-bottom:1.1rem">${h.org} · ${h.mode==='online'?'🌐 Online':h.mode==='hybrid'?'🔀 Hybrid':'🏟️ In-Person'}</div>
-    <div class="info-grid">
-      <div class="detail-item"><div class="detail-label">Prize Pool</div><div class="detail-val" style="color:var(--amber)">${h.prizeLabel}</div></div>
-      <div class="detail-item"><div class="detail-label">Team Size</div><div class="detail-val">${h.teamMin}–${h.teamMax} people</div></div>
-      <div class="detail-item"><div class="detail-label">Reg Deadline</div><div class="detail-val" style="color:var(--pink)">${new Date(h.deadline).toDateString()}</div></div>
-      <div class="detail-item"><div class="detail-label">Hackathon Dates</div><div class="detail-val">${new Date(h.startDate).toDateString()}</div></div>
-    </div>
-    <div class="section-label">// Tracks</div>
-    <div style="margin:.4rem 0 1rem">${h.tracks.map(t=>`<span class="track-chip" style="margin:.18rem">${t}</span>`).join('')}</div>
-    <div class="section-label">// About</div>
-    <div class="modal-desc">${h.description}</div>
-    <div class="section-label">// Requirements</div>
-    <ul class="req-list">${h.requirements.map(r=>`<li>${r}</li>`).join('')}</ul>
-    <div style="margin-top:1rem;font-family:IBM Plex Mono,monospace;font-size:.7rem;color:var(--text3)">${h.participants.toLocaleString()} participants registered</div>
-  `;
-  document.getElementById('modal-register-btn').onclick=()=>registerNow(id);
-  document.getElementById('modal-overlay').classList.add('open');
+function setupFeatured() {
+  const f = allHackathons.find(h => h.featured);
+  if (!f) return;
+  
+  $('#f-title').textContent = f.title.toUpperCase();
+  $('#f-desc').textContent = f.description;
+  $('#featured-section').style.display = 'block';
+  
+  // Simple countdown logic
+  const target = new Date(f.deadline);
+  const updateTimer = () => {
+    const diff = target - new Date();
+    if (diff <= 0) return;
+    $('#cd-d').textContent = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+    $('#cd-h').textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+    $('#cd-m').textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+  };
+  updateTimer();
+  setInterval(updateTimer, 60000);
 }
-function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
-document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
-function registerNow(id){
-  registered.add(id);
-  showToast('Registration confirmed! Check your email. 🎉','✅');
-  closeModal();
+function setFilter(status, el) {
+  currentFilters.status = status;
+  el.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
   renderCards();
 }
-function shareItem(t){if(navigator.share)navigator.share({title:t,url:location.href});else{navigator.clipboard.writeText(location.href);showToast('Link copied!','📋');}}
 
-// Filters
-function setFilter(f,el){filter=f;document.querySelectorAll('.s-card:nth-child(1) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
-function setModeFilter(f,el){modeFilter=f;document.querySelectorAll('.s-card:nth-child(2) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
-function setTrackFilter(f,el){trackFilter=f;document.querySelectorAll('.s-card:nth-child(3) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
-function setRegionFilter(f,el){regionFilter=f;document.querySelectorAll('.s-card:nth-child(4) .filter-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderCards();}
-let searchT;
-function doSearch(v){clearTimeout(searchT);searchT=setTimeout(()=>{searchQuery=v;renderCards();},350);}
-function setSort(v){sortBy=v;renderCards();}
+function setMode(mode, el) {
+  currentFilters.mode = mode;
+  el.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
 
-// Countdown
-function startCountdown(){
-  const target=new Date('2025-06-15T23:59:59');
-  function tick(){
-    const diff=target-Date.now();
-    if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
-    const d=Math.floor(diff/(1000*60*60*24)),h=Math.floor((diff%(1000*60*60*24))/(1000*60*60)),m=Math.floor((diff%(1000*60*60))/(1000*60)),s=Math.floor((diff%60000)/1000);
-    document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
-    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
-    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
-    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+function setTrack(track, el) {
+  currentFilters.track = track;
+  el.parentElement.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+
+function doSearch(val) { currentFilters.search = val; renderCards(); }
+
+function openModal(id) {
+  const h = allHackathons.find(x => x._id === id);
+  if (!h) return;
+  
+  $('#modal-content').innerHTML = `
+    <div style="padding: 3rem">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem">
+        <h2 style="font-family:'Oxanium'; font-size: 2.2rem; margin: 0">${esc(h.title)}</h2>
+        <button onclick="closeModal()" style="background: none; border: none; color: var(--muted); font-size: 2.5rem; cursor: pointer;">×</button>
+      </div>
+      <div style="display: grid; gap: 2rem">
+        <div class="detail-item">
+          <div class="detail-label">Tactical Overview</div>
+          <div style="color: var(--muted); font-size: 1.2rem; line-height: 1.7">${esc(h.description || 'Intelligence not available.')}</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem">
+          <div class="detail-item">
+            <div class="detail-label">Prize Pool</div>
+            <div class="detail-val" style="color: var(--amber)">${h.prizeLabel || '$' + h.prize.toLocaleString()}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Team Configuration</div>
+            <div class="detail-val">${h.teamMin}-${h.teamMax} OPERATIVES</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Operational Requirements</div>
+          <ul style="padding-left: 1.5rem; color: var(--text); font-size: 1.1rem; display: grid; gap: 0.8rem">
+            ${(h.requirements || []).map(r => `<li>${esc(r)}</li>`).join('') || '<li>Standard hacking gear required.</li>'}
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 4rem; display: flex; gap: 1.5rem">
+        <button class="btn-register" style="flex: 2" onclick="registerNow('${h._id}', '${h.link}')">INITIALIZE DEPLOYMENT</button>
+        <button class="cta-secondary" style="flex: 1; border-radius: 14px" onclick="closeModal()">ABORT</button>
+      </div>
+    </div>
+  `;
+  $('#modal-overlay').classList.add('open');
+}
+
+function closeModal() { $('#modal-overlay').classList.remove('open'); }
+
+function registerNow(id, link) {
+  api.trackHackathonClick(id);
+  window.open(link, '_blank');
+  showToast('REDIRECTING TO MISSION PORTAL');
+}
+
+function showToast(msg, icon='⚡') {
+  const t = $('#toast');
+  t.textContent = icon + ' ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function esc(v) { return String(v || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])); }
+
+$('#menu-toggle').onclick = () => $('#navmenu').classList.toggle('open');
+
+// Image upload logic for hackathon creation (not fully implemented in this snippet)
+let currentUploadUrl = '';
+
+// Compression function (same as before)
+async function compressImage(file, maxWidth = 1200, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let { width, height } = img;
+
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob((blob) => {
+          resolve({ blob, compressedSize: blob.size });
+        }, 'image/jpeg', quality);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Handle image upload (optional)
+async function handleImageUpload(file) {
+  if (!file) return;
+  const preview = document.getElementById('image-preview');
+
+  try {
+    showToast('Compressing image...', '⚙️');
+    const { blob } = await compressImage(file);
+
+    preview.src = URL.createObjectURL(blob);
+    preview.style.display = 'block';
+
+    const formData = new FormData();
+    formData.append('image', blob, file.name);
+
+    const res = await fetch('/api/hackathons/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+
+    if (data.success) {
+      currentUploadUrl = data.url;
+      showToast('Image ready (optional)', '✅');
+    }
+  } catch (err) {
+    console.error(err);
+    showToast('Image processing failed', '⚠️');
   }
-  tick();setInterval(tick,1000);
 }
 
-function showToast(msg,icon='⚡'){
-  document.getElementById('toast-msg').textContent=msg;
-  document.getElementById('toast-icon').textContent=icon;
-  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);
+// Initialize upload
+function initImageUpload() {
+  const area = document.getElementById('upload-area');
+  const input = document.getElementById('hackathon-image');
+  if (!area || !input) return;
+
+  area.addEventListener('click', () => input.click());
+  input.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) handleImageUpload(file);
+  });
+
+  // Drag & Drop
+  area.addEventListener('dragover', e => { e.preventDefault(); area.style.borderColor = 'var(--cyan)'; });
+  area.addEventListener('dragleave', () => area.style.borderColor = 'var(--line-bright)');
+  area.addEventListener('drop', e => {
+    e.preventDefault();
+    area.style.borderColor = 'var(--line-bright)';
+    const file = e.dataTransfer.files[0];
+    if (file) handleImageUpload(file);
+  });
 }
-function toggleTheme(){const r=document.documentElement,isL=r.getAttribute('data-theme')==='light';r.setAttribute('data-theme',isL?'dark':'light');document.getElementById('theme-btn').textContent=isL?'🌙':'☀️';localStorage.setItem('techhq-theme',isL?'dark':'light');}
-(function(){const s=localStorage.getItem('techhq-theme');if(s==='light'){document.documentElement.setAttribute('data-theme','light');document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('theme-btn');if(b)b.textContent='☀️';})}})();
+
+// Show Create Modal
+function showCreateModal() {
+  currentUploadUrl = ''; // Reset
+  document.getElementById('image-preview').style.display = 'none';
+  document.getElementById('create-modal').classList.add('open');
+}
+
+function closeCreateModal() {
+  document.getElementById('create-modal').classList.remove('open');
+}
+
+// Submit to MongoDB
+async function submitNewHackathon() {
+  const title = document.getElementById('create-title').value.trim();
+  if (!title) return showToast('Title is required', '⚠️');
+
+  const newHackathon = {
+    title,
+    description: document.getElementById('create-desc').value.trim(),
+    prize: parseInt(document.getElementById('create-prize').value) || 0,
+    deadline: document.getElementById('create-deadline').value,
+    image: currentUploadUrl || null,        // ← Optional
+    status: 'open',
+    mode: 'online',
+    tracks: ['General'],
+    // Add other fields as needed
+  };
+
+  try {
+    // Use your existing api.js
+    const res = await api.createHackathon(newHackathon);   // Adjust method name if needed
+    showToast('Operation deployed successfully!', '🚀');
+    closeCreateModal();
+    initApp(); // Refresh list
+  } catch (err) {
+    showToast('Deployment failed', '❌');
+    console.error(err);
+  }
+}
+
+// ===== THEME TOGGLE =====
+function toggleTheme(){
+  const root=document.documentElement;
+  const isLight=root.getAttribute('data-theme')==='light';
+  root.setAttribute('data-theme',isLight?'dark':'light');
+  document.getElementById('theme-btn').textContent=isLight?'🌙':'☀️';
+  localStorage.setItem('techHQ-theme',isLight?'dark':'light');
+}
+window.toggleTheme = toggleTheme;
+
+function initTopbarActions(){
+  const themeBtn = document.getElementById('theme-btn');
+  const postBtn = document.getElementById('post-btn');
+  const searchInput = document.querySelector('.search-input');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  if(postBtn) postBtn.addEventListener('click', handlePostClick);
+  if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
+  if(logoutBtn) logoutBtn.addEventListener('click', logout);
+}
 
 function initMenuToggle(){
-  const toggle=document.getElementById('menu-toggle');
-  const nav=document.getElementById('navmenu');
-  if(!toggle||!nav)return;
-  toggle.addEventListener('click',()=>nav.classList.toggle('open'));
-  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('open')));
-  window.addEventListener('resize',()=>{if(window.innerWidth>768)nav.classList.remove('open');});
+  const toggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('navmenu');
+  if(!toggle||!navMenu) return;
+  toggle.addEventListener('click', ()=>navMenu.classList.toggle('open'));
+  window.addEventListener('resize', ()=>{ if(window.innerWidth > 768) navMenu.classList.remove('open'); });
 }
 
-initMenuToggle();
-renderCards();
-startCountdown();
+// Restore saved preference
+function loadSavedTheme() {
+  const savedTheme = localStorage.getItem('techHQ-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) {
+    themeBtn.textContent = savedTheme === 'light' ? '☀️' : '🌙';
+  }
+}
+
+initTopbarActions();
+initImageUpload();
+loadSavedTheme();
+initApp();
 </script>
 </body>
 </html>

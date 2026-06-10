@@ -2,26 +2,23 @@
  * API Service Module
  * Centralized API calls for all frontend requests
  */
-
 class ApiService {
   constructor(baseURL = 'http://localhost:5000/api') {
     this.baseURL = baseURL;
-    this.token = localStorage.getItem('techHQ_token');
+    this.token = localStorage.getItem('techHQ_token') || localStorage.getItem('techHQ_admin_token');
   }
 
-  // Set token after login
   setToken(token) {
     this.token = token;
     localStorage.setItem('techHQ_token', token);
   }
 
-  // Remove token on logout
   clearToken() {
     this.token = null;
     localStorage.removeItem('techHQ_token');
+    localStorage.removeItem('techHQ_admin_token');
   }
 
-  // Generic fetch wrapper
   async request(endpoint, options = {}) {
     const headers = {
       'Content-Type': 'application/json',
@@ -41,15 +38,12 @@ class ApiService {
       const data = await response.json();
 
       if (!response.ok) {
-        const details = Array.isArray(data.errors)
-          ? data.errors.map(error => error.message).filter(Boolean).join(' ')
-          : '';
-        throw new Error(details || data.message || 'API request failed');
+        throw new Error(data.message || data.error || 'Request failed');
       }
 
       return data;
     } catch (error) {
-      console.error(`API Error: ${endpoint}`, error);
+      console.error(`API Error [${endpoint}]:`, error);
       throw error;
     }
   }
@@ -62,7 +56,7 @@ class ApiService {
     });
   }
 
-  async login(email, password) {
+  async login(email, password,) {
     return this.request('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password })
@@ -80,6 +74,51 @@ class ApiService {
     return this.request('/auth/verify', { method: 'GET' });
   }
 
+  // ==================== IMAGE UPLOAD ====================
+  async uploadImage(file) {
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const response = await fetch(`${this.baseURL}/upload`, {
+      method: 'POST',
+      body: formData,
+      headers: this.token ? { 'Authorization': `Bearer ${this.token}` } : {}
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Upload failed');
+    return data.url;
+  }
+
+  // ==================== LEARNING ====================
+  async getLearningContent() {
+    return this.request('/learning');
+  }
+
+  async createLearning(data) {
+    return this.request('/learning', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+  }
+
+  async updateLearning(id, data) {
+    return this.request(`/learning/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data)
+    });
+  }
+
+  async deleteLearning(id) {
+    return this.request(`/learning/${id}`, { method: 'DELETE' });
+  }
+
+  async updateLearningProgress(roadmapId, progress) {
+    return this.request('/learning/progress', {
+      method: 'POST',
+      body: JSON.stringify({ roadmapId, progress })
+    });
+  }
   // ===== POSTS ENDPOINTS =====
   async getPosts(category = null, sortBy = 'latest', page = 1, limit = 10) {
     const params = new URLSearchParams({
@@ -125,50 +164,52 @@ class ApiService {
     return this.request('/posts/trending/all', { method: 'GET' });
   }
 
-  // ===== SCHOLARSHIPS ENDPOINTS =====
+// ==================== SCHOLARSHIPS ====================
   async getScholarships(params = {}) {
     const query = new URLSearchParams(params).toString();
-    return this.request(`/scholarships?${query}`, { method: 'GET' });
+    return this.request(`/scholarships?${query}`);
   }
 
   async createScholarship(data) {
-    return this.request('/scholarships', { method: 'POST', body: JSON.stringify(data) });
+    return this.request('/scholarships', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
   }
 
   async updateScholarship(id, data) {
-    return this.request(`/scholarships/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+    return this.request(`/scholarships/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data)
+    });
   }
 
   async deleteScholarship(id) {
     return this.request(`/scholarships/${id}`, { method: 'DELETE' });
   }
-
-  async trackScholarshipClick(id) {
-    return this.request(`/scholarships/${id}/click`, { method: 'POST' });
-  }
-
-  // ===== HACKATHONS ENDPOINTS =====
+ // ==================== HACKATHONS ====================
   async getHackathons(params = {}) {
     const query = new URLSearchParams(params).toString();
-    return this.request(`/hackathons?${query}`, { method: 'GET' });
+    return this.request(`/hackathons?${query}`);
   }
 
   async createHackathon(data) {
-    return this.request('/hackathons', { method: 'POST', body: JSON.stringify(data) });
+    return this.request('/hackathons', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
   }
 
   async updateHackathon(id, data) {
-    return this.request(`/hackathons/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+    return this.request(`/hackathons/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data)
+    });
   }
 
   async deleteHackathon(id) {
     return this.request(`/hackathons/${id}`, { method: 'DELETE' });
   }
-
-  async trackHackathonClick(id) {
-    return this.request(`/hackathons/${id}/click`, { method: 'POST' });
-  }
-
   // ===== REPORTS ENDPOINTS =====
   async getReports() {
     return this.request('/reports', { method: 'GET' });
@@ -275,8 +316,38 @@ class ApiService {
   async healthCheck() {
     return this.request('/health', { method: 'GET' });
   }
+
+  async getLearning(params = {}) {
+    const query = new URLSearchParams({
+      page: params.page || 1,
+      limit: params.limit || 20,
+      ...params
+    });
+    return this.request(`/learning?${query}`);
+  }
+
+  async createLearning(data) {
+    return this.request('/learning', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+  }
+
+  async updateLearning(id, data) {
+    return this.request(`/learning/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data)
+    });
+  }
+
+  async deleteLearning(id) {
+    return this.request(`/learning/${id}`, {
+      method: 'DELETE'
+    });
+  }
 }
 
 // Create global instance
 const api = new ApiService('http://localhost:5000/api');
+window.api = api;
 
