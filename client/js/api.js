@@ -3,7 +3,7 @@
  * Centralized API calls for all frontend requests
  */
 class ApiService {
-  constructor(baseURL = 'http://localhost:5000/api') {
+  constructor(baseURL = window.TechHQConfig?.API_BASE || window.API_BASE || 'http://localhost:5000/api') {
     this.baseURL = baseURL;
     this.token = localStorage.getItem('techHQ_token') || localStorage.getItem('techHQ_admin_token');
   }
@@ -35,10 +35,17 @@ class ApiService {
         headers
       });
 
-      const data = await response.json();
+      const text = await response.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (parseError) {
+        data = { message: text };
+      }
 
       if (!response.ok) {
-        throw new Error(data.message || data.error || 'Request failed');
+        const detail = data.message || data.error || response.statusText || 'Request failed';
+        throw new Error(`${detail}${response.status ? ` (${response.status})` : ''}`);
       }
 
       return data;
@@ -86,31 +93,39 @@ class ApiService {
     });
 
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Upload failed');
+    if (!response.ok) throw new Error(data.message || data.error || 'Upload failed');
+    this.lastUpload = data.file || data;
+    return data.key || data.url;
+  }
+
+  async getSignedFileUrl(key) {
+    if (!key || /^https?:\/\//i.test(key)) return key;
+    const data = await this.request(`/files/signed-url?key=${encodeURIComponent(key)}`, { method: 'GET' });
     return data.url;
+  }
+
+  async getSignedFileUrls(keys = []) {
+    const data = await this.request('/files/signed-urls', {
+      method: 'POST',
+      body: JSON.stringify({ keys })
+    });
+    return data.files || [];
   }
 
   // ==================== LEARNING ====================
   async getLearningContent() {
-    return this.request('/learning');
-  }
-
-  async createLearning(data) {
-    return this.request('/learning', {
-      method: 'POST',
-      body: JSON.stringify(data)
-    });
-  }
-
-  async updateLearning(id, data) {
-    return this.request(`/learning/${id}`, {
-      method: 'PUT',
-      body: JSON.stringify(data)
-    });
-  }
-
-  async deleteLearning(id) {
-    return this.request(`/learning/${id}`, { method: 'DELETE' });
+    const [resources, roadmaps, challenges] = await Promise.all([
+      this.request('/learning'),
+      this.request('/learning/roadmaps'),
+      this.request('/learning/challenges')
+    ]);
+    return {
+      data: {
+        resources: resources.data?.resources || resources.data || [],
+        roadmaps: roadmaps.data?.roadmaps || [],
+        challenges: challenges.data?.challenges || []
+      }
+    };
   }
 
   async updateLearningProgress(roadmapId, progress) {
@@ -187,18 +202,22 @@ class ApiService {
   async deleteScholarship(id) {
     return this.request(`/scholarships/${id}`, { method: 'DELETE' });
   }
+
+  async trackScholarshipClick(id) {
+    return this.request(`/scholarships/${id}/click`, { method: 'POST' });
+  }
  // ==================== HACKATHONS ====================
   async getHackathons(params = {}) {
     const query = new URLSearchParams(params).toString();
     return this.request(`/hackathons?${query}`);
   }
 
-  async createHackathon(data) {
-    return this.request('/hackathons', {
-      method: 'POST',
-      body: JSON.stringify(data)
-    });
-  }
+ async createHackathon(data) {
+  return this.request('/hackathons', {
+    method: 'POST',
+    body: JSON.stringify(data)
+  });
+ }
 
   async updateHackathon(id, data) {
     return this.request(`/hackathons/${id}`, {
@@ -209,6 +228,10 @@ class ApiService {
 
   async deleteHackathon(id) {
     return this.request(`/hackathons/${id}`, { method: 'DELETE' });
+  }
+
+  async trackHackathonClick(id) {
+    return this.request(`/hackathons/${id}/click`, { method: 'POST' });
   }
   // ===== REPORTS ENDPOINTS =====
   async getReports() {
@@ -248,6 +271,10 @@ class ApiService {
   // ===== SETTINGS ENDPOINTS =====
   async getSettings() {
     return this.request('/settings', { method: 'GET' });
+  }
+
+  async getPublicSettings() {
+    return this.request('/settings/public', { method: 'GET' });
   }
 
   async updateSettings(data) {
@@ -348,6 +375,5 @@ class ApiService {
 }
 
 // Create global instance
-const api = new ApiService('http://localhost:5000/api');
+const api = new ApiService();
 window.api = api;
-

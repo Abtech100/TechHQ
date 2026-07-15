@@ -306,7 +306,12 @@
       <div class="section-head"><div><h2>Settings & Configuration</h2><p>Site identity, feature toggles, nav categories, email templates, API key notes, logs, and exports.</p></div></div>
       <div class="grid two">
         <div class="card"><h2>Site Identity</h2><div class="form" style="margin-top:.8rem"><input class="input" id="setting-name" placeholder="Site name"><input class="input" id="setting-tagline" placeholder="Tagline"><input class="input" id="setting-logo" placeholder="Logo URL"><button class="btn primary" type="button" onclick="saveSettings()">Save Settings</button></div></div>
+        <div class="card"><h2>TechHQ Hero</h2><div class="form" style="margin-top:.8rem"><input class="input" id="setting-hero-title-1" placeholder="Hero title line 1"><input class="input" id="setting-hero-title-2" placeholder="Hero title line 2"><textarea class="textarea" id="setting-hero-subtitle" placeholder="Hero subtitle"></textarea><input class="input" id="setting-hero-primary-cta" placeholder="Primary CTA label"><input class="input" id="setting-hero-secondary-cta" placeholder="Secondary CTA label"><input class="input" id="setting-hero-secondary-url" placeholder="Secondary CTA URL"><input class="input" id="setting-hero-bg" placeholder="Hero background image URL or uploaded key"><div class="img-upload-section"><label class="lbl" for="setting-hero-bg-file">Upload hero background</label><label class="img-drop" for="setting-hero-bg-file"><input id="setting-hero-bg-file" type="file" accept="image/*" onchange="handleImageSelect('setting-hero-bg')"><div class="img-drop-text" id="setting-hero-bg-text">Choose a wide image for the TechHQ hero</div><img class="img-thumb hidden" id="setting-hero-bg-thumb" alt="Hero background preview"></label><div class="img-upload-hint">Recommended: 1920x1080 or wider, optimized JPG/WebP.</div></div><button class="btn primary" type="button" onclick="saveSettings()">Save Hero</button></div></div>
         <div class="card"><h2>Feature Toggles</h2><div class="form" style="margin-top:.8rem"><label><input type="checkbox" id="toggle-registrations"> Allow new registrations</label><label><input type="checkbox" id="toggle-posting"> Allow community posting</label><label><input type="checkbox" id="toggle-alerts"> Enable scholarship alerts</label><button class="btn primary" type="button" onclick="saveSettings()">Save Toggles</button></div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><h2>Homepage Stats</h2><div class="form" style="margin-top:.8rem"><input class="input" id="setting-stat-members" placeholder="Members stat, e.g. 3+"><input class="input" id="setting-stat-scholarships" placeholder="Scholarships stat"><input class="input" id="setting-stat-hackathons" placeholder="Hackathons stat"><input class="input" id="setting-stat-resources" placeholder="Resources stat"><button class="btn primary" type="button" onclick="saveSettings()">Save Stats</button></div></div>
+        <div class="card"><h2>SEO Defaults</h2><div class="form" style="margin-top:.8rem"><input class="input" id="setting-seo-title" placeholder="Default SEO title"><textarea class="textarea" id="setting-seo-description" placeholder="Default SEO description"></textarea><button class="btn primary" type="button" onclick="saveSettings()">Save SEO</button></div></div>
       </div>
       <div class="grid two">
         <div class="card"><h2>Server Logs & API Keys</h2><p class="sub">For safety, secrets stay in server/.env. This console can show masked provider status after a backend settings endpoint is added.</p><div class="list" id="server-log-list"></div></div>
@@ -327,6 +332,8 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="../js/config.js"></script>
+<script src="../js/dom.js"></script>
 <script src="../js/api.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -337,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const adminTokenKey = 'techHQ_admin_token';
   const adminUserKey  = 'techHQ_admin_user';
   // Set your backend base URL here (or in window.__TECHHQ_API__ before this script runs)
-  const API_BASE = window.__TECHHQ_API__ || 'http://localhost:5000/api';
+  const API_BASE = window.__TECHHQ_API__ || window.TechHQConfig?.API_BASE || 'http://localhost:5000/api';
 
   const state = {
     posts:[], users:[], comments:[], reports:[],
@@ -394,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Also expose handleImageSelect for announcement panel (inline onclick) */
   window.handleImageSelect = window.handleImageSelect; // already global
 
-  /* Uploads the pending file for fieldId; returns URL string or null */
+  /* Uploads the pending file for fieldId; returns an S3 key string or null */
   async function uploadImage(fieldId) {
     const file = pendingUploads[fieldId];
     if (!file) return null;
@@ -407,9 +414,9 @@ document.addEventListener('DOMContentLoaded', () => {
       body: formData,
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.message || 'Image upload failed');
+    if (!res.ok) throw new Error(data.message || data.error || 'Image upload failed');
     delete pendingUploads[fieldId];
-    return data.data?.url || data.data?.secure_url || data.url || null;
+    return data.key || data.data?.key || data.data?.url || data.data?.secure_url || data.url || null;
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1136,13 +1143,68 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#setting-name').value         = state.settings.siteName    || '';
     $('#setting-tagline').value      = state.settings.siteTagline || '';
     $('#setting-logo').value         = state.settings.siteLogo    || '';
+    $('#setting-hero-title-1').value = state.settings.heroTitleLine1 || '';
+    $('#setting-hero-title-2').value = state.settings.heroTitleLine2 || '';
+    $('#setting-hero-subtitle').value = state.settings.heroSubtitle || '';
+    $('#setting-hero-primary-cta').value = state.settings.heroPrimaryCtaLabel || '';
+    $('#setting-hero-secondary-cta').value = state.settings.heroSecondaryCtaLabel || '';
+    $('#setting-hero-secondary-url').value = state.settings.heroSecondaryCtaUrl || '';
+    $('#setting-hero-bg').value      = state.settings.heroBackgroundImage || '';
+    $('#setting-stat-members').value = state.settings.heroStatMembers || '';
+    $('#setting-stat-scholarships').value = state.settings.heroStatScholarships || '';
+    $('#setting-stat-hackathons').value = state.settings.heroStatHackathons || '';
+    $('#setting-stat-resources').value = state.settings.heroStatResources || '';
+    $('#setting-seo-title').value = state.settings.seoTitle || '';
+    $('#setting-seo-description').value = state.settings.seoDescription || '';
+    updateHeroPreview(state.settings.heroBackgroundImage || '');
     $('#toggle-registrations').checked = state.settings.allowRegistrations !== false;
     $('#toggle-posting').checked       = state.settings.allowPosting       !== false;
     $('#toggle-alerts').checked        = state.settings.enableAlerts        !== false;
   }
+  function updateHeroPreview(value) {
+    const thumb = document.getElementById('setting-hero-bg-thumb');
+    const txt = document.getElementById('setting-hero-bg-text');
+    if (!thumb || !txt) return;
+    if (/^(https?:\/\/|\/uploads\/|data:)/i.test(value || '')) {
+      thumb.src = value;
+      thumb.classList.remove('hidden');
+      txt.textContent = 'Current hero image loaded';
+      return;
+    }
+    thumb.removeAttribute('src');
+    thumb.classList.add('hidden');
+    txt.textContent = value ? 'Uploaded media key saved' : 'Choose a wide image for the TechHQ hero';
+  }
   async function saveSettings() {
-    const data = { siteName: $('#setting-name').value, siteTagline: $('#setting-tagline').value, siteLogo: $('#setting-logo').value, allowRegistrations: $('#toggle-registrations').checked, allowPosting: $('#toggle-posting').checked, enableAlerts: $('#toggle-alerts').checked };
-    try { await api.updateSettings(data); toast('Settings saved'); } catch(e) { toast(e.message); }
+    try {
+      const heroUpload = await uploadImage('setting-hero-bg').catch(() => null);
+      const data = {
+        siteName: $('#setting-name').value,
+        siteTagline: $('#setting-tagline').value,
+        siteLogo: $('#setting-logo').value,
+        heroTitleLine1: $('#setting-hero-title-1').value.trim(),
+        heroTitleLine2: $('#setting-hero-title-2').value.trim(),
+        heroSubtitle: $('#setting-hero-subtitle').value.trim(),
+        heroPrimaryCtaLabel: $('#setting-hero-primary-cta').value.trim(),
+        heroSecondaryCtaLabel: $('#setting-hero-secondary-cta').value.trim(),
+        heroSecondaryCtaUrl: $('#setting-hero-secondary-url').value.trim(),
+        heroBackgroundImage: heroUpload || $('#setting-hero-bg').value.trim(),
+        heroStatMembers: $('#setting-stat-members').value.trim(),
+        heroStatScholarships: $('#setting-stat-scholarships').value.trim(),
+        heroStatHackathons: $('#setting-stat-hackathons').value.trim(),
+        heroStatResources: $('#setting-stat-resources').value.trim(),
+        seoTitle: $('#setting-seo-title').value.trim(),
+        seoDescription: $('#setting-seo-description').value.trim(),
+        allowRegistrations: $('#toggle-registrations').checked,
+        allowPosting: $('#toggle-posting').checked,
+        enableAlerts: $('#toggle-alerts').checked
+      };
+      await api.updateSettings(data);
+      state.settings = { ...state.settings, ...data };
+      $('#setting-hero-bg').value = data.heroBackgroundImage;
+      updateHeroPreview(data.heroBackgroundImage);
+      toast('Settings saved');
+    } catch(e) { toast(e.message); }
   }
   function renderSettingsHelpers() {
     $('#server-log-list').innerHTML = ['API: ' + API_BASE, 'Database: MongoDB Atlas', 'Email provider: Mock (SendGrid ready)', 'Cloudinary: Configured in server/.env'].map(x => `<div class="list-item"><span>${esc(x)}</span></div>`).join('');
@@ -1205,6 +1267,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── Boot ── */
   if (localStorage.getItem(adminTokenKey)) showDashboard(); else showLogin();
+  // Paste this at the very bottom of DOMContentLoaded, just before the closing });
+
+// ── Expose all onclick-called functions to global scope ──────
+  Object.assign(window, {
+  // Users
+  viewUser, setUserRole, verifyUser, suspendUser, resetPassword, deleteUser,
+
+  // Posts
+  openPostEditor, toggleFeatured, archivePost, flagPost,
+  deletePost, bulkArchivePosts, bulkDeletePosts,
+
+  // Comments
+  toggleComment, deleteComment, flagComment, saveKeywordFilters,
+
+  // Scholarships & Hackathons
+  openListingEditor, toggleListing, cycleHackathonStatus, deleteListing,
+
+  // Learning — Resources
+  openLearningEditor, toggleLearningFeatured, archiveLearning, deleteLearning, refreshLearning,
+
+  // Learning — Roadmaps
+  openRoadmapEditor, toggleRoadmapFeatured, toggleRoadmapStatus, deleteRoadmap, addRoadmapStep,
+
+  // Learning — Challenges
+  openChallengeEditor, toggleChallengeStatus, deleteChallenge,
+
+  // Learning — User Progress
+  resetUserProgress,
+
+  // Tags
+  renameTagAcrossPosts, pinTag, deleteTag,
+
+  // Reports
+  dismissReport, warnAuthor, deleteReported, createDemoReport,
+
+  // Announcements
+  saveAnnouncement, deleteAnnouncement, openAnnouncementEditor,
+
+  // Settings
+  saveSettings, exportCsv,
+
+  // Utilities
+  backendTodo, closeModal, handleImageSelect, });
 
 }); // end DOMContentLoaded
 </script>

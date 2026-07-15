@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find technology scholarships, grants, fellowships, and funded learning opportunities for students and builders.">
 <title>Scholarships — Tech HQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -143,7 +144,6 @@ nav {
 }
 </style>
 <link rel="stylesheet" href="../css/styles.css">
-<base target="_blank">
 </head>
 <body>
 
@@ -177,11 +177,11 @@ nav {
 
 <div class="page-header">
   <div class="page-hero">
-    <h1>Forge Your <span>Education</span></h1>
-    <p>Access high-value scholarships and grants tailored for Africa's next generation of tech titans. Filter by sector, region, and award value.</p>
+    <h1>Fund Your <span>Tech Education</span></h1>
+    <p>Discover scholarships, grants, fellowships, and funded programs for students and builders in technology. Filter by field, region, deadline, and award value.</p>
     <div class="hero-stats-row">
       <div class="hstat"><div class="hstat-num green" id="stat-open">0</div><div class="hstat-label">Active Now</div></div>
-      <div class="hstat"><div class="hstat-num cyan">$12M+</div><div class="hstat-label">Total Value</div></div>
+      <div class="hstat"><div class="hstat-num cyan">$12M+</div><div class="hstat-label">Available Funding</div></div>
       <div class="hstat"><div class="hstat-num amber" id="stat-closing">0</div><div class="hstat-label">Closing Soon</div></div>
     </div>
   </div>
@@ -190,8 +190,8 @@ nav {
 <div class="page-wrap">
   <aside class="sidebar">
     <div class="s-card">
-      <div class="s-head">Channel Status</div>
-      <button class="filter-pill active" onclick="setFilter('all',this)">All Channels <span class="pill-count" id="fc-all">0</span></button>
+      <div class="s-head">Application Status</div>
+      <button class="filter-pill active" onclick="setFilter('all',this)">All Opportunities <span class="pill-count" id="fc-all">0</span></button>
       <button class="filter-pill" onclick="setFilter('open',this)">Open Now <span class="pill-count" id="fc-open">0</span></button>
       <button class="filter-pill" onclick="setFilter('closing',this)">Closing Soon <span class="pill-count" id="fc-closing">0</span></button>
     </div>
@@ -211,9 +211,9 @@ nav {
 
   <main>
     <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
-      <h2 style="font-family:'Oxanium'; font-size:1.8rem">Available Opportunities</h2>
+      <h2 style="font-family:'Oxanium'; font-size:1.8rem">Scholarship Opportunities</h2>
       <div class="search-wrap" style="width: 300px;">
-        <input class="input" type="text" placeholder="Search intel..." oninput="doSearch(this.value)" style="width: 100%; padding: 0.6rem 1rem;">
+        <input class="input" type="text" placeholder="Search scholarships..." oninput="doSearch(this.value)" style="width: 100%; padding: 0.6rem 1rem;">
       </div>
     </div>
     <div class="cards-grid" id="cards-grid"></div>
@@ -229,6 +229,8 @@ nav {
 
 <div class="toast" id="toast">SYSTEM NOTIFIED</div>
 
+<script src="../js/config.js"></script>
+<script src="../js/dom.js"></script>
 <script src="../js/api.js"></script>
 <script>
 let allScholarships = [], currentFilters = { status: 'all', field: 'all', minAmount: 0, search: '' };
@@ -256,7 +258,7 @@ function renderCards() {
 
   const grid = $('#cards-grid');
   if (filtered.length === 0) {
-    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 5rem; color: var(--muted); font-family: \'IBM Plex Mono\'">// No opportunities found in this sector.</div>';
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 5rem; color: var(--muted); font-family: \'IBM Plex Mono\'">No scholarships match your filters.</div>';
     return;
   }
 
@@ -269,6 +271,7 @@ function renderCards() {
 
     return `
       <div class="sch-card ${s.featured ? 'featured' : ''}" style="animation-delay: ${i * 0.05}s" onclick="openModal('${s._id}')">
+        ${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" style="width:100%;height:150px;object-fit:cover;border-radius:18px;margin-bottom:1.25rem;border:1px solid var(--line)" onerror="this.style.display='none'">` : ''}
         <div class="card-top">
           <div class="org-logo">${s.logo || '🎓'}</div>
           <div style="display: flex; gap: 0.5rem">
@@ -298,7 +301,7 @@ function renderCards() {
           </div>
         </div>
         <div style="display: flex; gap: 1rem">
-          <button class="btn-apply" onclick="event.stopPropagation(); applyNow('${s._id}', '${s.link}')">INITIALIZE APPLICATION</button>
+          <button class="btn-apply" onclick="event.stopPropagation(); applyNow('${s._id}', '${s.link}')">Apply Now</button>
         </div>
       </div>
     `;
@@ -365,7 +368,7 @@ function openModal(id) {
         </div>
       </div>
       <div style="margin-top: 3rem; display: flex; gap: 1.5rem">
-        <button class="btn-apply" style="padding: 1.2rem" onclick="applyNow('${s._id}', '${s.link}')">PROCEED TO PORTAL</button>
+        <button class="btn-apply" style="padding: 1.2rem" onclick="applyNow('${s._id}', '${s.link}')">Open Application Portal</button>
         <button class="cta-secondary" style="border-radius: 12px" onclick="closeModal()">CLOSE</button>
       </div>
     </div>
@@ -378,7 +381,7 @@ function closeModal() { $('#modal-overlay').classList.remove('open'); }
 function applyNow(id, link) {
   api.trackScholarshipClick(id);
   window.open(link, '_blank');
-  showToast('REDIRECTING TO EXTERNAL PORTAL');
+  showToast('Opening application portal');
 }
 
 function showToast(msg) {
@@ -436,16 +439,8 @@ async function handleImageUpload(file) {
     preview.src = URL.createObjectURL(blob);
     preview.style.display = 'block';
 
-    const formData = new FormData();
-    formData.append('image', blob, file.name);
-
-    const res = await fetch('/api/scholarships/upload', { method: 'POST', body: formData });
-    const data = await res.json();
-
-    if (data.success) {
-      currentUploadUrl = data.url;
-      showToast('Image ready (optional)', '✅');
-    }
+    currentUploadUrl = await api.uploadImage(new File([blob], file.name, { type: blob.type || file.type }));
+    showToast('Image ready (optional)', '✓');
   } catch (err) {
     console.error(err);
     showToast('Image processing failed', '⚠️');
@@ -506,11 +501,11 @@ async function submitNewScholarship() {
   try {
     // Use your existing api.js
     const res = await api.createScholarship(newScholarship);   // Adjust method name if needed
-    showToast('Operation deployed successfully!', '🚀');
+    showToast('Scholarship submitted successfully');
     closeCreateModal();
     initApp(); // Refresh list
   } catch (err) {
-    showToast('Deployment failed', '❌');
+    showToast('Scholarship could not be submitted');
     console.error(err);
   }
 }

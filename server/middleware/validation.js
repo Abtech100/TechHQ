@@ -55,6 +55,15 @@ exports.validateLogin = [
     .withMessage('Password is required')
 ];
 
+exports.validateAdminLogin = [
+  ...exports.validateLogin,
+  body('mfaCode')
+    .optional({ checkFalsy: true })
+    .trim()
+    .matches(/^\d{6}$/)
+    .withMessage('MFA code must be 6 digits')
+];
+
 exports.validatePost = [
   body('title')
     .trim()

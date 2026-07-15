@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Follow developer roadmaps, practice coding challenges, and browse curated technical learning resources.">
 <title>Learning — Tech HQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -131,7 +132,7 @@ nav {
         <circle cx="11" cy="11" r="8"/>
         <path d="m21 21-4.35-4.35"/>
       </svg>
-      <input class="search-input" type="text" placeholder="Search tracks..." oninput="filterLearning(this.value)">
+      <input class="search-input" type="text" placeholder="Search learning paths..." oninput="filterLearning(this.value)">
     </div>
     <button class="theme-btn" id="theme-btn">🌙</button>
   </div>
@@ -139,8 +140,8 @@ nav {
 
 <div class="page-header">
   <div class="page-hero">
-    <h1>Level Up Your <span>Capability</span></h1>
-    <p>Structured roadmaps, interactive challenges, and elite resources to turn you into a top-tier developer.</p>
+    <h1>Build Your <span>Developer Skills</span></h1>
+    <p>Follow structured roadmaps, practice with challenges, and explore curated resources for web, data, cloud, AI, and software engineering.</p>
   </div>
 </div>
 
@@ -178,6 +179,8 @@ nav {
 
 <div class="toast" id="toast"></div>
 
+<script src="../js/config.js"></script>
+<script src="../js/dom.js"></script>
 <script src="../js/api.js"></script>
 <script>
 // ==================== DATA & STATE ====================
@@ -266,7 +269,7 @@ function renderResources(filter = 'all') {
   
   container.innerHTML = filtered.map(r => `
     <div class="res-card" onclick="window.open('${r.url}', '_blank')">
-      ${r.thumbnail ? `<img src="${r.thumbnail}" class="res-image">` : ''}
+      ${r.image || r.thumbnail ? `<img src="${r.image || r.thumbnail}" class="res-image" onerror="this.style.display='none'">` : ''}
       <div style="font-family:'Oxanium';font-size:1.25rem;font-weight:700;margin:1rem 0">${esc(r.title)}</div>
       <div style="color:var(--muted)">${r.duration || ''}</div>
       <button class="btn-start" style="margin-top:1.5rem">START LESSON →</button>
@@ -389,16 +392,8 @@ async function handleImageUpload(file) {
     preview.src = URL.createObjectURL(blob);
     preview.style.display = 'block';
 
-    const formData = new FormData();
-    formData.append('image', blob, file.name);
-
-    const res = await fetch('/api/scholarships/upload', { method: 'POST', body: formData });
-    const data = await res.json();
-
-    if (data.success) {
-      currentUploadUrl = data.url;
-      showToast('Image ready (optional)', '✅');
-    }
+    currentUploadUrl = await api.uploadImage(new File([blob], file.name, { type: blob.type || file.type }));
+    showToast('Image ready (optional)', '✓');
   } catch (err) {
     console.error(err);
     showToast('Image processing failed', '⚠️');
@@ -408,7 +403,7 @@ async function handleImageUpload(file) {
 // Initialize upload
 function initImageUpload() {
   const area = document.getElementById('upload-area');
-  const input = document.getElementById('scholarships-image');
+  const input = document.getElementById('learning-image') || document.getElementById('post-image');
   if (!area || !input) return;
 
   area.addEventListener('click', () => input.click());
@@ -444,7 +439,7 @@ async function submitNewLearningPost() {
   const title = document.getElementById('create-title').value.trim();
   if (!title) return showToast('Title is required', '⚠️');
 
-  const newScholarshipsPost = {
+  const newLearningResource = {
     title,
     description: document.getElementById('create-desc').value.trim(),
     prize: parseInt(document.getElementById('create-prize').value) || 0,
@@ -458,12 +453,12 @@ async function submitNewLearningPost() {
 
   try {
     // Use your existing api.js
-    const res = await api.createScholarshipsPost(newScholarshipsPost);   // Adjust method name if needed
-    showToast('Operation deployed successfully!', '🚀');
+    const res = await api.createLearning(newLearningResource);
+    showToast('Learning resource created successfully');
     closeCreateModal();
     initApp(); // Refresh list
   } catch (err) {
-    showToast('Deployment failed', '❌');
+    showToast('Learning resource could not be created');
     console.error(err);
   }
 }

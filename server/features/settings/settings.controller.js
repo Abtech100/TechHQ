@@ -1,4 +1,44 @@
 const Setting = require('../../models/Setting');
+const { getSignedReadUrl } = require('../../services/upload');
+const cache = require('../../services/cache');
+const AuditLog = require('../../models/AuditLog');
+const { sanitizeSetting } = require('../../services/settingsValidation');
+
+const publicImageSettings = new Set(['heroBackgroundImage']);
+const publicSettingKeys = [
+  'siteName',
+  'siteTagline',
+  'siteLogo',
+  'heroBackgroundImage',
+  'heroTitleLine1',
+  'heroTitleLine2',
+  'heroSubtitle',
+  'heroPrimaryCtaLabel',
+  'heroSecondaryCtaLabel',
+  'heroSecondaryCtaUrl',
+  'heroStatMembers',
+  'heroStatScholarships',
+  'heroStatHackathons',
+  'heroStatResources',
+  'seoTitle',
+  'seoDescription'
+];
+const publicSettingsCacheTtl = Number(process.env.PUBLIC_SETTINGS_CACHE_TTL_MS) || 60000;
+function resolvePublicSetting(key, value) {
+  if (!publicImageSettings.has(key) || !value || typeof value !== 'string') {
+    return value;
+  }
+
+  if (/^https?:\/\//i.test(value) || value.startsWith('/uploads/') || value.startsWith('data:')) {
+    return value;
+  }
+
+  try {
+    return getSignedReadUrl(value);
+  } catch (error) {
+    return value;
+  }
+}
 
 exports.getAllSettings = async (req, res) => {
   try {
@@ -14,22 +54,73 @@ exports.getAllSettings = async (req, res) => {
 exports.updateSettings = async (req, res) => {
   try {
     const updates = req.body; // { key: value, ... }
-    const promises = Object.entries(updates).map(([key, value]) => {
+    const sanitized = Object.fromEntries(
+      Object.entries(updates).map(([key, value]) => [key, sanitizeSetting(key, value)])
+    );
+
+    const promises = Object.entries(sanitized).map(([key, value]) => {
       return Setting.findOneAndUpdate({ key }, { value }, { upsert: true, new: true });
     });
     await Promise.all(promises);
+    cache.del('settings:public:');
+
+    AuditLog.create({
+      actor: req.userId,
+      actorRole: req.user?.role || 'admin',
+      action: 'settings.update',
+      target: 'settings',
+      changes: sanitized,
+      ip: req.ip || req.connection?.remoteAddress || '',
+      userAgent: req.get('User-Agent') || ''
+    }).catch(error => console.error('Audit log failed:', error.message));
+
     res.status(200).json({ status: 'success', message: 'Settings updated' });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
   }
 };
 
 exports.getSetting = async (req, res) => {
   try {
+    const cacheKey = `settings:public:${req.params.key}`;
+    const cached = cache.get(cacheKey);
+    if (cached) return res.status(200).json(cached);
+
     const setting = await Setting.findOne({ key: req.params.key });
     if (!setting) return res.status(404).json({ status: 'error', message: 'Setting not found' });
-    res.status(200).json({ status: 'success', data: { value: setting.value } });
+    const payload = {
+      status: 'success',
+      data: {
+        value: resolvePublicSetting(setting.key, setting.value),
+        key: setting.value
+      }
+    };
+    cache.set(cacheKey, payload, publicSettingsCacheTtl);
+    res.status(200).json(payload);
   } catch (error) {
     res.status(500).json({ status: 'error', message: error.message });
   }
 };
+
+exports.getPublicSettings = async (req, res) => {
+  try {
+    const cacheKey = 'settings:public:all';
+    const cached = cache.get(cacheKey);
+    if (cached) return res.status(200).json(cached);
+
+    const settings = await Setting.find({ key: { $in: publicSettingKeys } });
+    const settingsMap = {};
+    settings.forEach(setting => {
+      settingsMap[setting.key] = resolvePublicSetting(setting.key, setting.value);
+      if (setting.key === 'heroBackgroundImage') settingsMap.heroBackgroundImageKey = setting.value;
+    });
+
+    const payload = { status: 'success', data: { settings: settingsMap } };
+    cache.set(cacheKey, payload, publicSettingsCacheTtl);
+    res.status(200).json(payload);
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: error.message });
+  }
+};
+
+exports._private = { sanitizeSetting, resolvePublicSetting };

@@ -1,7 +1,17 @@
 const Scholarship = require('../../models/Scholarship');
+const { signFileFields, signFileList } = require('../../services/upload');
+const cache = require('../../services/cache');
+
+function clearScholarshipCache() {
+  cache.del('scholarships:public:');
+}
 
 exports.getAllScholarships = async (req, res) => {
   try {
+    const cacheKey = `scholarships:public:${req.originalUrl}`;
+    const cached = cache.get(cacheKey);
+    if (cached) return res.status(200).json(cached);
+
     const { featured, status, region, field, minAmount, search } = req.query;
     const filter = {};
     
@@ -20,7 +30,9 @@ exports.getAllScholarships = async (req, res) => {
     }
 
     const scholarships = await Scholarship.find(filter).sort({ deadline: 1 });
-    res.status(200).json({ status: 'success', data: { scholarships } });
+    const payload = { status: 'success', data: { scholarships: signFileList(scholarships, ['image', 'fileUrl']) } };
+    cache.set(cacheKey, payload, 60000);
+    res.status(200).json(payload);
   } catch (error) {
     res.status(500).json({ status: 'error', message: error.message });
   }
@@ -30,7 +42,8 @@ exports.createScholarship = async (req, res) => {
   try {
     const scholarship = new Scholarship(req.body);
     await scholarship.save();
-    res.status(201).json({ status: 'success', data: { scholarship } });
+    clearScholarshipCache();
+    res.status(201).json({ status: 'success', data: { scholarship: signFileFields(scholarship, ['image', 'fileUrl']) } });
   } catch (error) {
     if (error.name === 'ValidationError') {
       return res.status(400).json({ status: 'error', message: error.message });
@@ -43,7 +56,8 @@ exports.updateScholarship = async (req, res) => {
   try {
     const scholarship = await Scholarship.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
     if (!scholarship) return res.status(404).json({ status: 'error', message: 'Scholarship not found' });
-    res.status(200).json({ status: 'success', data: { scholarship } });
+    clearScholarshipCache();
+    res.status(200).json({ status: 'success', data: { scholarship: signFileFields(scholarship, ['image', 'fileUrl']) } });
   } catch (error) {
     if (error.name === 'ValidationError') {
       return res.status(400).json({ status: 'error', message: error.message });
@@ -55,6 +69,7 @@ exports.updateScholarship = async (req, res) => {
 exports.deleteScholarship = async (req, res) => {
   try {
     await Scholarship.findByIdAndDelete(req.params.id);
+    clearScholarshipCache();
     res.status(200).json({ status: 'success', message: 'Scholarship deleted' });
   } catch (error) {
     res.status(500).json({ status: 'error', message: error.message });

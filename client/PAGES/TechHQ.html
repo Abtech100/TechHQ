@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+// Around line 74 - adminLogin function
+
+async adminLogin(email, password) {
+  return this.request('POST', '/auth/admin/login', { email, password });
+}<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +26,7 @@
   --violet: #8b5cf6;
   --nav: 72px;
   --sidebar-width: 280px;
+  --hero-bg-image: url("/uploads/1781993727432-Hi%20tech%20background.jpg");
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -116,7 +121,7 @@ nav {
   body { padding-left: 0; }
   nav { transform: translateX(-100%); }
   nav.open { transform: translateX(0); }
-  .topbar { left: 0; }
+  .topbar { right: 0; }
   .page-wrap { grid-template-columns: 1fr; }
   .sidebar { display: none; }
   .countdown-block { grid-template-columns: 1fr; }
@@ -142,6 +147,26 @@ nav {
   padding: 4rem 2.5rem;
 }
 
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-bg-image);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.08) contrast(1.04);
+  transform: scale(1.02);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 5, 10, 0.92) 0%, rgba(3, 5, 10, 0.68) 44%, rgba(3, 5, 10, 0.86) 100%),
+    linear-gradient(180deg, rgba(3, 5, 10, 0.18) 0%, var(--bg) 100%);
+}
+
 .hero-grid {
   position: absolute;
   inset: 0;
@@ -152,6 +177,7 @@ nav {
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
   pointer-events: none;
+  z-index: 1;
 }
 
 #hero-canvas {
@@ -160,24 +186,24 @@ nav {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 1;
 }
 
 .hero-glow {
   position: absolute;
-  top: -200px;
-  right: -200px;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(180deg, transparent, rgba(0,229,255,0.08));
   pointer-events: none;
-  border-radius: 50%;
+  z-index: 1;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 900px;
-  text-align: center;
+  max-width: 960px;
+  text-align: left;
+  margin-right: auto;
   animation: fadeUp 0.8s ease both;
 }
 
@@ -238,8 +264,8 @@ nav {
 .hero-sub {
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
-  max-width: 600px;
-  margin: 0 auto 2.5rem;
+  max-width: 640px;
+  margin: 0 0 2.5rem;
   line-height: 1.7;
 }
 
@@ -247,7 +273,7 @@ nav {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   margin-bottom: 3rem;
 }
 
@@ -292,7 +318,7 @@ nav {
 
 .hero-stats {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 3rem;
   flex-wrap: wrap;
 }
@@ -982,204 +1008,6 @@ footer {
   color: var(--cyan);
 }
 
-/* ===== TOPBAR ELEMENTS ===== */
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.menu-btn {
-  display: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--text);
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: 0.2s;
-  align-items: center;
-  justify-content: center;
-}
-
-.menu-btn:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
-
-.theme-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--text);
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.theme-btn:hover {
-  border-color: var(--cyan);
-  background: rgba(0,229,255,0.05);
-}
-
-.search-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0.5rem 1rem;
-  transition: 0.2s;
-}
-
-.search-wrap:focus-within {
-  border-color: rgba(0,229,255,0.3);
-}
-
-.search-input {
-  background: transparent;
-  border: none;
-  color: var(--text);
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.9rem;
-  width: 160px;
-  outline: none;
-}
-
-.search-input::placeholder {
-  color: var(--text3);
-}
-
-.btn-post {
-  padding: 0.65rem 1.2rem;
-  border-radius: 12px;
-  border: none;
-  background: var(--pink);
-  color: #fff;
-  font-family: 'Oxanium', sans-serif;
-  font-weight: 700;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: 0.3s;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.btn-post:hover {
-  box-shadow: 0 6px 18px rgba(255,45,120,0.3);
-  transform: translateY(-2px);
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 1200px) {
-  .main-wrap {
-    grid-template-columns: 240px 1fr 260px;
-    gap: 2rem;
-    padding: 2rem;
-  }
-}
-
-@media (max-width: 1000px) {
-  body {
-    padding-left: 0;
-  }
-
-  nav {
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-  }
-
-  nav.open {
-    transform: translateX(0);
-  }
-
-  .topbar {
-    left: 0;
-    justify-content: space-between;
-  }
-
-  .menu-btn {
-    display: flex;
-  }
-
-  .main-wrap {
-    grid-template-columns: 1fr;
-    padding: 2rem 1.5rem;
-  }
-
-  .sidebar-l,
-  .sidebar-r {
-    position: static;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
-
-  .sidebar-l .s-card,
-  .sidebar-r .s-card {
-    margin-bottom: 0;
-  }
-
-  .hero {
-    min-height: auto;
-    padding: 3rem 1.5rem;
-  }
-
-  .hero-cta {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .hero-stats {
-    gap: 2rem;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .search-wrap {
-    display: none;
-  }
-
-  .footer-links {
-    gap: 1rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .sidebar-l,
-  .sidebar-r {
-    grid-template-columns: 1fr;
-  }
-
-  .card-footer {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-stats {
-    gap: 1.5rem;
-  }
-
-  .filter-bar {
-    gap: 0.4rem;
-  }
-
-  .filt-btn {
-    padding: 0.5rem 0.8rem;
-    font-size: 0.75rem;
-  }
-}
-
 </style>
 <link rel="stylesheet" href="../css/styles.css">
 <base target="_parent">
@@ -1195,7 +1023,7 @@ footer {
       <a class="nav-link" href="scholarships.html">Scholarships</a>
       <a class="nav-link" href="hackathons.html">Hackathons</a>
       <a class="nav-link" href="learning.html">Learning</a>
-      <a class="nav-link" href="community.html">Community</a>
+      <a class="nav-link" href="#" onclick="filterCat('community',this);return false;">Community</a>
   </div>
 </nav>
 
@@ -1209,15 +1037,72 @@ footer {
     </div>
     <button class="btn-post" id="post-btn">+ Post Update</button>
     <button class="icon-btn" aria-label="Notifications">🛎️</button>
-    <div class="user-profile">
-      <img src="https://i.pravatar.cc/32" alt="Profile" class="avatar">
+    <div class="user-panel-wrap" id="user-panel-wrap">
+      <button class="user-panel-toggle" id="user-panel-toggle" type="button" aria-label="Open user control panel" aria-expanded="false" aria-controls="user-panel" title="User menu">
+        <span class="avatar" id="user-panel-avatar" style="background:#00e5ff">U</span>
+      </button>
+
+      <div class="user-panel" id="user-panel" role="dialog" aria-modal="false" aria-labelledby="user-panel-name" aria-hidden="true">
+        <button class="modal-x" id="user-panel-close" aria-label="Close user panel" title="Close">✕</button>
+
+        <div class="user-panel-head">
+          <span class="avatar" id="user-panel-avatar-lg" style="background:#00e5ff;width:44px;height:44px">U</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:.5rem">
+              <div class="user-panel-name" id="user-panel-name">Guest</div>
+              <div id="user-state-label" style="font-size:.72rem;color:var(--text3);">Not signed in</div>
+            </div>
+            <div class="user-panel-email" id="user-panel-email">Sign in to manage your account</div>
+            <div id="user-role" style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Role: Visitor</div>
+          </div>
+        </div>
+
+        <div class="user-panel-stats">
+          <div class="user-panel-stat"><strong id="user-panel-posts">0</strong><span>Posts</span></div>
+          <div class="user-panel-stat"><strong id="user-panel-likes">0</strong><span>Likes</span></div>
+          <div class="user-panel-stat"><strong id="user-panel-saved">0</strong><span>Saved</span></div>
+        </div>
+
+        <!-- Profile edit -->
+        <div class="user-panel-form">
+          <input id="user-panel-edit-name" placeholder="Display name" aria-label="Edit display name">
+          <textarea id="user-panel-edit-bio" rows="3" placeholder="Short bio" aria-label="Edit bio"></textarea>
+          <input id="user-panel-edit-avatar" placeholder="Avatar image URL" aria-label="Avatar URL">
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <button class="btn-post" type="button" id="user-panel-save">Save Profile</button>
+            <button class="cta-secondary" type="button" id="user-panel-edit-profile">Edit Profile</button>
+            <button class="theme-btn" id="user-panel-logout" title="Logout" aria-label="Logout" style="background:rgba(255,45,120,.1);border-color:rgba(255,45,120,.3);color:#ff2d78">Logout</button>
+          </div>
+        </div>
+
+        <!-- Navigation shortcuts -->
+        <div style="display:grid;gap:.35rem;padding-top:.5rem;border-top:1px solid var(--line);">
+          <button class="menu-btn" onclick="filterCat('all')" title="Dashboard">🏠 Dashboard</button>
+          <button class="menu-btn" id="user-panel-my-posts" type="button" title="My posts">📰 My Posts</button>
+          <button class="menu-btn" onclick="window.location.href='scholarships.html'" title="Scholarships">🎓 Scholarships</button>
+          <button class="menu-btn" onclick="handlePostClick()" title="Upload a post">📤 Upload Post</button>
+          <button class="menu-btn" onclick="document.getElementById('user-panel-edit-name')?.focus()" title="Profile settings">⚙️ Profile</button>
+        </div>
+        <!-- Notifications -->
+        <div style="display:flex;gap:.5rem;align-items:center;padding-top:.5rem;border-top:1px solid var(--line);">
+          <button class="btn-secondary" id="user-panel-notifications" title="View notifications">🔔 Notifications <span id="notif-count" style="margin-left:.5rem;color:var(--pink)">0</span></button>
+          <div style="font-size:.8rem;color:var(--muted);">Deadlines • Messages • System</div>
+        </div>
+        <!-- Quick actions -->
+        <div class="user-panel-actions" style="padding-top:.5rem;border-top:1px solid var(--line);">
+          <button class="btn-secondary" id="user-panel-upload" title="Upload file">📤 Upload</button>
+          <button class="btn-secondary" id="user-panel-apply" title="Apply for scholarship">📝 Apply</button>
+          <button class="btn-secondary" id="user-panel-save-bookmark" title="Saved opportunities">🔖 Saved</button>
+          <button class="btn-secondary" id="user-panel-change-pass" title="Change password">🔒 Change Password</button>
+        </div>
+      </div>
     </div>
     <div id="auth-nav" style="display:none;align-items:center;gap:1rem">
       <div style="font-size:.8rem;color:var(--text2)">
         <div id="user-name">User</div>
         <div style="font-size:.65rem;color:var(--text3)">logged in</div>
       </div>
-      <button class="theme-btn" id="logout-btn" title="Logout" style="background:rgba(255,45,120,.1);border-color:rgba(255,45,120,.3);color:#ff2d78">❌</button>
+    
     </div>
     <div id="auth-login" style="display:flex;gap:.5rem">
       <button class="btn-post" onclick="window.location.href='auth.html'" style="background:transparent;border:1px solid var(--border2);color:var(--text2)">Login</button>
@@ -1234,8 +1119,8 @@ footer {
   <div class="hero-content">
     <div class="hero-chip"><span class="dot"></span>Live — Nigeria & Africa's #1 Tech HQ</div>
     <h1 class="hero-title">
-      <span class="t1">Stay Ahead of the</span>
-      <span class="t2">Tech Revolution</span>
+      <span class="t1" id="hero-title-1">Stay Ahead of the</span>
+      <span class="t2" id="hero-title-2">Tech Revolution</span>
     </h1>
     <p class="hero-sub">Scholarships, hackathons, breaking tech news, and learning resources — everything a tech mind needs, in one place.</p>
     <div class="hero-cta">
@@ -1408,6 +1293,8 @@ footer {
   </div>
 </footer>
 
+<script src="../js/config.js"></script>
+<script src="../js/dom.js"></script>
 <script src="../js/api.js"></script>
 <script>
 // ===== AUTH STATE =====
@@ -1455,6 +1342,7 @@ function updateAuthUI() {
     const authorField = document.getElementById('author-field');
     if (authorField) authorField.style.display = 'flex';
   }
+  renderUserPanel();
 }
 
 function logout() {
@@ -1480,6 +1368,112 @@ function handlePostClick() {
     return;
   }
   openModal();
+}
+
+function userId(user=currentUser) {
+  return user?._id || user?.id || null;
+}
+
+function userInitials(user=currentUser) {
+  const name = user?.name || user?.email || 'User';
+  return (user?.initials || name.split(' ').map(w=>w[0]).join('')).toUpperCase().slice(0,2) || 'U';
+}
+
+function setPanelAvatar(el, user=currentUser) {
+  if (!el) return;
+  const initials = userInitials(user);
+  const color = user?.avatarColor || '#00e5ff';
+  // Render image with fallback to initials without replacing element node
+  if (user?.avatar) {
+    el.innerHTML = `<img src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name || 'User')}" onerror="this.remove(); thisInsertFallback(this.parentElement, '${initials}', '${color}')">`;
+  } else {
+    el.innerHTML = `<span class="avatar" style="background:${color};width:100%;height:100%;display:flex;align-items:center;justify-content:center">${initials}</span>`;
+  }
+}
+
+function thisInsertFallback(parent, initials, color){
+  if(!parent) return;
+  parent.innerHTML = `<span class="avatar" style="background:${color};width:100%;height:100%;display:flex;align-items:center;justify-content:center">${initials}</span>`;
+}
+
+function renderUserPanel() {
+  const nameEl = document.getElementById('user-panel-name');
+  const emailEl = document.getElementById('user-panel-email');
+  const postsEl = document.getElementById('user-panel-posts');
+  const likesEl = document.getElementById('user-panel-likes');
+  const savedEl = document.getElementById('user-panel-saved');
+  const editName = document.getElementById('user-panel-edit-name');
+  const editBio = document.getElementById('user-panel-edit-bio');
+  const editAvatar = document.getElementById('user-panel-edit-avatar');
+  const saveBtn = document.getElementById('user-panel-save');
+  const myPostsBtn = document.getElementById('user-panel-my-posts');
+  const logoutBtn = document.getElementById('user-panel-logout');
+  const stateLabel = document.getElementById('user-state-label');
+  const roleLabel = document.getElementById('user-role');
+  const notifCount = document.getElementById('notif-count');
+
+  setPanelAvatar(document.getElementById('user-panel-avatar'));
+  setPanelAvatar(document.getElementById('user-panel-avatar-lg'));
+
+  if (!isAuthenticated || !currentUser) {
+    if (nameEl) nameEl.textContent = 'Guest';
+    if (emailEl) emailEl.textContent = 'Sign in to manage your account';
+    if (postsEl) postsEl.textContent = '0';
+    if (likesEl) likesEl.textContent = '0';
+    if (savedEl) savedEl.textContent = String(liked.size || 0);
+    if (stateLabel) stateLabel.textContent = 'Not signed in';
+    if (roleLabel) roleLabel.textContent = 'Role: Visitor';
+    if (notifCount) notifCount.textContent = '0';
+    [editName, editBio, editAvatar, saveBtn, myPostsBtn, logoutBtn].forEach(el => { if (el) el.disabled = true; });
+    return;
+  }
+
+  const id = userId();
+  const mine = allPosts.filter(p => p.authorId === id || p.author === currentUser.name);
+  const totalLikes = mine.reduce((sum, p) => sum + (Number(p.likes) || 0), 0);
+  if (nameEl) nameEl.textContent = currentUser.name || 'User';
+  if (emailEl) emailEl.textContent = currentUser.email || '';
+  if (postsEl) postsEl.textContent = String(currentUser.postsCount ?? mine.length);
+  if (likesEl) likesEl.textContent = String(currentUser.totalLikes ?? totalLikes);
+  if (savedEl) savedEl.textContent = String(liked.size);
+  if (editName && editName.value === '') editName.value = currentUser.name || '';
+  if (editBio && editBio.value === '') editBio.value = currentUser.bio || '';
+  if (editAvatar && editAvatar.value === '') editAvatar.value = currentUser.avatar || '';
+  if (stateLabel) stateLabel.textContent = 'Signed in';
+  if (roleLabel) roleLabel.textContent = `Role: ${currentUser.role || 'Member'}`;
+  if (notifCount) notifCount.textContent = String(currentUser.notifications?.length || 0);
+  [editName, editBio, editAvatar, saveBtn, myPostsBtn, logoutBtn].forEach(el => { if (el) el.disabled = false; });
+}
+
+function showMyPosts() {
+  if (!isAuthenticated || !currentUser) return handlePostClick();
+  const id = userId();
+  posts = allPosts.filter(p => p.authorId === id || p.author === currentUser.name);
+  activeFilter = 'all';
+  document.getElementById('feed-title').textContent = 'My Posts';
+  renderFeed();
+  document.getElementById('user-panel')?.classList.remove('open');
+  document.querySelector('.main-wrap')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function saveUserPanelProfile() {
+  if (!isAuthenticated || !currentUser) return;
+  const id = userId();
+  if (!id) return showToast('Could not find your user id');
+  const data = {
+    name: document.getElementById('user-panel-edit-name')?.value.trim(),
+    bio: document.getElementById('user-panel-edit-bio')?.value.trim(),
+    avatar: document.getElementById('user-panel-edit-avatar')?.value.trim()
+  };
+  try {
+    const res = await api.updateUserProfile(id, data);
+    currentUser = { ...currentUser, ...(res.data?.user || data) };
+    localStorage.setItem('techHQ_user', JSON.stringify(currentUser));
+    updateAuthUI();
+    showToast('Profile updated');
+  } catch (error) {
+    showToast(error.message);
+  }
 }
 
 // ===== STATE =====
@@ -1518,7 +1512,7 @@ function normalizePost(p){
     title: p.title || 'Untitled update',
     excerpt: p.excerpt || p.content || '',
     content: p.content || '',                    // full content
-    image: p.image || null,                      // ← New
+    image: p.image || p.coverImage || null,
     author: authorName,
     authorId: typeof p.author === 'object' ? p.author?._id : null,
     ai: authorInitials,
@@ -1679,6 +1673,7 @@ function renderTicker(){
 // ===== ACTIONS =====
 function filterCat(cat, navEl, sideEl){
   activeFilter = cat;
+  posts = [...allPosts];
   document.querySelectorAll('.nav-link').forEach(el=>el.classList.remove('active'));
   if(navEl) navEl.classList.add('active');
   else document.querySelector(`.nav-link[onclick*="'${cat}'"]`)?.classList.add('active');
@@ -1800,6 +1795,52 @@ function showToast(msg='Update published!'){
   setTimeout(()=>t.classList.remove('show'),3200);
 }
 
+function cssUrl(value) {
+  return `url("${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}")`;
+}
+
+async function applyHeroSettings() {
+  try {
+    const response = await api.getPublicSettings();
+    const settings = response?.data?.settings || {};
+    const image = settings.heroBackgroundImage;
+    if (image) {
+      document.documentElement.style.setProperty('--hero-bg-image', cssUrl(image));
+    }
+    const setText = (selector, value) => {
+      const el = document.querySelector(selector);
+      if (el && value) el.textContent = value;
+    };
+    setText('#hero-title-1', settings.heroTitleLine1);
+    setText('#hero-title-2', settings.heroTitleLine2);
+    setText('.hero-sub', settings.heroSubtitle);
+    setText('.cta-primary', settings.heroPrimaryCtaLabel);
+    setText('.cta-secondary', settings.heroSecondaryCtaLabel);
+    if (settings.heroSecondaryCtaUrl) {
+      const secondary = document.querySelector('.cta-secondary');
+      if (secondary) secondary.onclick = () => { window.location.href = settings.heroSecondaryCtaUrl; };
+    }
+    setText('#c-members', settings.heroStatMembers);
+    setText('.hero-stats .hstat:nth-child(2) .hstat-num', settings.heroStatScholarships);
+    setText('.hero-stats .hstat:nth-child(3) .hstat-num', settings.heroStatHackathons);
+    setText('.hero-stats .hstat:nth-child(4) .hstat-num', settings.heroStatResources);
+    if (settings.seoTitle) document.title = settings.seoTitle;
+    if (settings.seoDescription) {
+      let meta = document.querySelector('meta[name="description"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'description';
+        document.head.appendChild(meta);
+      }
+      meta.content = settings.seoDescription;
+    }
+  } catch (error) {
+    if (!String(error.message || '').includes('Setting not found')) {
+      console.warn('Public settings could not be loaded:', error);
+    }
+  }
+}
+
 // ===== PARTICLES =====
 const canvas=document.getElementById('hero-canvas');
 const ctx=canvas?.getContext('2d');
@@ -1837,11 +1878,10 @@ if(canvas&&ctx){resizeCanvas();initParticles();drawParticles();}
 
 // ===== INIT =====
 async function initApp(){
-  initMenuToggle();
-  initTopbarActions();
   // Check authentication
   await checkAuth();
   updateAuthUI();
+  await applyHeroSettings();
 
   try {
     // Fetch posts from backend
@@ -1876,7 +1916,7 @@ async function initApp(){
     showToast('⚠ Could not load posts from server');
   }
   
-  renderFeed();renderCounts();renderTrending();renderContributors();renderTags();renderTicker();
+  renderFeed();renderCounts();renderTrending();renderContributors();renderTags();renderTicker();renderUserPanel();
 }
 
 let currentUploadUrl = '';
@@ -1922,19 +1962,8 @@ async function handleImageUpload(file) {
     preview.src = URL.createObjectURL(blob);
     preview.style.display = 'block';
 
-    const formData = new FormData();
-    formData.append('image', blob, file.name);
-
-    const res = await fetch('/api/posts/upload', { 
-      method: 'POST', 
-      body: formData 
-    });
-    const data = await res.json();
-
-    if (data.success) {
-      currentUploadUrl = data.url;
-      showToast('Image attached successfully', '✅');
-    }
+    currentUploadUrl = await api.uploadImage(new File([blob], file.name, { type: blob.type || file.type }));
+    showToast('Image attached successfully', '✓');
   } catch (err) {
     console.error(err);
     showToast('Image processing failed', '⚠️');
@@ -1980,12 +2009,61 @@ function initTopbarActions(){
   const themeBtn = document.getElementById('theme-btn');
   const postBtn = document.getElementById('post-btn');
   const searchInput = document.querySelector('.search-input');
-  const logoutBtn = document.getElementById('logout-btn');
+  const logoutBtnTop = document.getElementById('logout-btn'); // topbar quick logout
+  const userPanelToggle = document.getElementById('user-panel-toggle');
+  const userPanel = document.getElementById('user-panel');
+  const panelSave = document.getElementById('user-panel-save');
+  const panelMyPosts = document.getElementById('user-panel-my-posts');
+  const panelLogout = document.getElementById('user-panel-logout');
+  const panelClose = document.getElementById('user-panel-close');
+  const panelUpload = document.getElementById('user-panel-upload');
+  const panelApply = document.getElementById('user-panel-apply');
+  const panelSaved = document.getElementById('user-panel-save-bookmark');
+  const panelChangePass = document.getElementById('user-panel-change-pass');
+  const panelNotifications = document.getElementById('user-panel-notifications');
 
   if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
   if(postBtn) postBtn.addEventListener('click', handlePostClick);
   if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
-  if(logoutBtn) logoutBtn.addEventListener('click', logout);
+  if(logoutBtnTop) logoutBtnTop.addEventListener('click', logout);
+  if(userPanelToggle) userPanelToggle.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = userPanel?.classList.toggle('open');
+    const expanded = userPanelToggle.getAttribute('aria-expanded') === 'true';
+    userPanelToggle.setAttribute('aria-expanded', String(!expanded));
+    if(userPanel){
+      userPanel.setAttribute('aria-hidden', String(!userPanel.classList.contains('open')));
+      userPanel.setAttribute('aria-modal', String(userPanel.classList.contains('open')));
+    }
+  });
+  if(panelClose) panelClose.addEventListener('click', e => {
+    e.stopPropagation();
+    userPanel?.classList.remove('open');
+    userPanelToggle?.setAttribute('aria-expanded', 'false');
+    userPanel?.setAttribute('aria-hidden','true');
+  });
+  if(userPanel) userPanel.addEventListener('click', e => e.stopPropagation());
+  if(panelSave) panelSave.addEventListener('click', saveUserPanelProfile);
+  if(panelMyPosts) panelMyPosts.addEventListener('click', showMyPosts);
+  if(panelLogout) panelLogout.addEventListener('click', logout);
+  if(panelUpload) panelUpload.addEventListener('click', handlePostClick);
+  if(panelApply) panelApply.addEventListener('click', () => { window.location.href = 'scholarships.html'; });
+  if(panelSaved) panelSaved.addEventListener('click', () => showToast('Saved opportunities will appear here'));
+  if(panelChangePass) panelChangePass.addEventListener('click', () => { window.location.href = 'auth.html'; });
+  if(panelNotifications) panelNotifications.addEventListener('click', () => showToast('No new notifications'));
+  document.addEventListener('click', () => {
+    userPanel?.classList.remove('open');
+    if(userPanelToggle) userPanelToggle.setAttribute('aria-expanded','false');
+    if(userPanel) userPanel.setAttribute('aria-hidden','true');
+  });
+  // close panel with Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      userPanel?.classList.remove('open');
+      if(userPanelToggle) userPanelToggle.setAttribute('aria-expanded','false');
+      if(userPanel) userPanel.setAttribute('aria-hidden','true');
+    }
+  });
 }
 
 function initMenuToggle(){
@@ -2009,6 +2087,7 @@ function loadSavedTheme() {
 
 initTopbarActions();
 initMenuToggle();
+toggleTheme();
 loadSavedTheme();
 initImageUpload();
 initViewModal();       

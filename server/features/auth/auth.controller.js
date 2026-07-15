@@ -88,7 +88,10 @@ exports.loginAdmin = async (req, res) => {
       }
     });
   } catch (error) {
-    res.status(500).json(error);
+    res.status(500).json({
+      status: 'error',
+      message: error.message || 'Admin login failed'
+    });
   }
 };
 

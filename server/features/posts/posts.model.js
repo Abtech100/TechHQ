@@ -46,6 +46,14 @@ const postSchema = new mongoose.Schema(
       type: String,
       trim: true
     },
+    image: {
+      type: String,
+      trim: true
+    },
+    coverImage: {
+      type: String,
+      trim: true
+    },
     likes: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User'
@@ -105,4 +113,4 @@ postSchema.statics.getWithAuthor = async function(id) {
     });
 };
 
-module.exports = mongoose.model('Post', postSchema);
+module.exports = mongoose.models.Post || mongoose.model('Post', postSchema);

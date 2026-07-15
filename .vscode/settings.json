@@ -1,4 +1,10 @@
 {
     "mdb.mcp.server": "autoStartEnabled",
-    "mongodbLanguageServer.trace.server": "verbose"
+    "mongodbLanguageServer.trace.server": "verbose",
+    "chat.agent.enabled": false,
+    "chat.editing.explainChanges.enabled": true,
+    "chat.restoreLastPanelSession": true,
+    "inlineChat.defaultModel": "Auto (copilot)",
+    "gemini-cli.debug.logging.enabled": true,
+    "terminal.integrated.defaultProfile.windows": "Command Prompt"
 }

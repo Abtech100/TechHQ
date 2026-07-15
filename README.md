@@ -74,6 +74,17 @@ A modern, full-stack technical news and learning platform serving Africa's tech 
    npm run dev
    ```
 
+   Required S3 upload settings:
+   ```env
+   AWS_S3_BUCKET=your-bucket-name
+   AWS_REGION=us-east-1
+   AWS_ACCESS_KEY_ID=your-access-key
+   AWS_SECRET_ACCESS_KEY=your-secret-key
+   AWS_S3_KEY_PREFIX=uploads
+   # Optional: CDN/custom domain, for example https://cdn.example.com
+   AWS_S3_PUBLIC_URL_BASE=
+   ```
+
 3. **Setup frontend:**
    ```bash
    cd ../client

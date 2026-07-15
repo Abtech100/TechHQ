@@ -1,44 +1,11 @@
-// routes/scholarships.js
-const express = require('express');
-const multer = require('multer');
-const { GridFsStorage } = require('multer-gridfs-storage');
 const mongoose = require('mongoose');
-const router = express.Router();
-
-// GridFS Setup (best for MongoDB)
-const storage = new GridFsStorage({
-  url: process.env.MONGODB_URI || 'mongodb://localhost:27017/techhq',
-  options: {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-  },
-  file: (req, file) => ({
-    bucketName: 'scholarships',
-    filename: `${Date.now()}-${file.originalname}`
-  })
-});
-
-const upload = multer({ storage });
-
-// Upload endpoint
-router.post('/upload', upload.single('image'), async (req, res) => {
-  try {
-    if (!req.file) return res.status(400).json({ message: 'No file uploaded' });
-
-    res.json({
-      success: true,
-      url: `/uploads/${req.file.filename}`,   // or store full GridFS id
-      filename: req.file.filename,
-      id: req.file.id
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
 
 const scholarshipSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  org: { type: String, required: true },
+  title: { type: String, required: true, trim: true },
+  description: { type: String, default: '' },
+  fileUrl: { type: String, default: '' },
+  fileKey: { type: String, default: '' },
+  org: { type: String, required: true, trim: true },
   logo: { type: String, default: '🎓' },
   amount: { type: Number, default: 0 },
   currency: { type: String, default: 'USD' },
@@ -49,12 +16,11 @@ const scholarshipSchema = new mongoose.Schema({
   opened: { type: Date, default: Date.now },
   region: { type: String, default: 'global' },
   field: { type: String, default: 'cs' },
-  tags: [{ type: String }],
-  description: { type: String },
+  tags: [{ type: String, trim: true }],
   requirements: [{ type: String }],
+  image: { type: String, default: '' },
   link: { type: String, default: '#' },
   clicks: { type: Number, default: 0 }
 }, { timestamps: true });
 
-const Scholarship = mongoose.models.Scholarship || mongoose.model('Scholarship', scholarshipSchema);
-module.exports = Scholarship;
+module.exports = mongoose.models.Scholarship || mongoose.model('Scholarship', scholarshipSchema);

@@ -22,4 +22,14 @@ module.exports = {
     maxFileSize: Number(process.env.MAX_FILE_SIZE) || 5242880,
     dir: process.env.UPLOAD_DIR || 'uploads/',
   },
+  s3: {
+    bucket: process.env.AWS_S3_BUCKET,
+    region: process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || 'us-east-1',
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+    endpoint: process.env.AWS_S3_ENDPOINT,
+    forcePathStyle: process.env.AWS_S3_FORCE_PATH_STYLE === 'true',
+    publicUrlBase: process.env.AWS_S3_PUBLIC_URL_BASE,
+    keyPrefix: process.env.AWS_S3_KEY_PREFIX || 'uploads',
+  },
 };

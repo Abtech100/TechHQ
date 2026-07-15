@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore online, hybrid, and in-person hackathons with prizes, tracks, deadlines, and registration links.">
 <title>Hackathons — Tech HQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -171,8 +172,8 @@ nav {
 
 <div class="page-header">
   <div class="page-hero">
-    <h1>Initialize <span>Execution</span></h1>
-    <p>Deploy your skills in global tech challenges. Compete for massive prizes, elite networking, and career-defining opportunities.</p>
+    <h1>Build, Compete, <span>Get Noticed</span></h1>
+    <p>Explore online, hybrid, and in-person hackathons with clear deadlines, prize pools, tracks, and registration links.</p>
     <div class="hero-stats-row">
       <div class="hstat"><div class="hstat-num pink" id="stat-active">0</div><div class="hstat-label">Active Ops</div></div>
       <div class="hstat"><div class="hstat-num amber">$2.4M+</div><div class="hstat-label">Total Prizes</div></div>
@@ -184,7 +185,7 @@ nav {
 <div class="featured-wrap" id="featured-section" style="display:none">
   <div class="countdown-block">
     <div>
-      <div style="font-family:'IBM Plex Mono'; color:var(--pink); font-size:0.8rem; margin-bottom:1rem; letter-spacing:0.2em">● MISSION CRITICAL: FEATURED OP</div>
+      <div style="font-family:'IBM Plex Mono'; color:var(--pink); font-size:0.8rem; margin-bottom:1rem; letter-spacing:0.2em">FEATURED HACKATHON</div>
       <h2 id="f-title" style="font-family:'Oxanium'; font-size:2rem; margin-bottom:0.5rem">--</h2>
       <p id="f-desc" style="color:var(--muted); max-width:600px">--</p>
     </div>
@@ -199,13 +200,13 @@ nav {
 <div class="page-wrap">
   <aside class="sidebar">
     <div class="s-card">
-      <div class="s-head">Operation Status</div>
-      <button class="filter-pill active" onclick="setFilter('all',this)">All Ops <span class="pill-count" id="fc-all">0</span></button>
+      <div class="s-head">Event Status</div>
+      <button class="filter-pill active" onclick="setFilter('all',this)">All Events <span class="pill-count" id="fc-all">0</span></button>
       <button class="filter-pill" onclick="setFilter('open',this)">Registration Open <span class="pill-count" id="fc-open">0</span></button>
       <button class="filter-pill" onclick="setFilter('ongoing',this)">Ongoing <span class="pill-count" id="fc-ongoing">0</span></button>
     </div>
     <div class="s-card">
-      <div class="s-head">Deployment Mode</div>
+      <div class="s-head">Participation Mode</div>
       <button class="filter-pill active" onclick="setMode('all',this)">All Modes</button>
       <button class="filter-pill" onclick="setMode('online',this)">Online Ops</button>
       <button class="filter-pill" onclick="setMode('in-person',this)">On-Site Ops</button>
@@ -221,7 +222,7 @@ nav {
 
   <main>
     <div style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: center;">
-  <h2 style="font-family:'Oxanium'; font-size:1.8rem">Tactical Feed</h2>
+  <h2 style="font-family:'Oxanium'; font-size:1.8rem">Hackathon Feed</h2>
   <button class="btn-post" style="background:var(--pink); color:#fff" onclick="showCreateModal()">
     ⚡ SUBMIT EVENT
   </button>
@@ -238,7 +239,7 @@ nav {
   <div class="modal-inner" style="width: min(680px, 95%);">
     <div style="padding: 2.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-        <h2 style="font-family:'Oxanium'; margin:0;">Deploy New Operation</h2>
+        <h2 style="font-family:'Oxanium'; margin:0;">Submit a Hackathon</h2>
         <button onclick="closeCreateModal()" style="background:none; border:none; font-size:2rem; color:var(--muted); cursor:pointer;">×</button>
       </div>
 
@@ -252,8 +253,8 @@ nav {
       </div>
 
       <!-- Other fields -->
-      <input type="text" id="create-title" class="form-input" placeholder="Operation Title" style="width:100%; margin-bottom:1rem;">
-      <textarea id="create-desc" class="form-input" placeholder="Mission brief..." rows="4" style="width:100%; margin-bottom:1rem; resize:vertical;"></textarea>
+      <input type="text" id="create-title" class="form-input" placeholder="Hackathon title" style="width:100%; margin-bottom:1rem;">
+      <textarea id="create-desc" class="form-input" placeholder="Event description..." rows="4" style="width:100%; margin-bottom:1rem; resize:vertical;"></textarea>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
         <input type="number" id="create-prize" class="form-input" placeholder="Prize Pool ($)">
@@ -261,12 +262,17 @@ nav {
       </div>
 
       <button onclick="submitNewHackathon()" class="btn-register" style="width:100%; margin-top:1rem;">
-        INITIALIZE DEPLOYMENT
+        Submit Hackathon
       </button>
     </div>
   </div>
 </div>
 
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/dom.js"></script>
 <script src="../js/api.js"></script>
 <script>
 let allHackathons = [], currentFilters = { status: 'all', mode: 'all', track: 'all', search: '' };
@@ -295,7 +301,7 @@ function renderCards() {
 
   const grid = $('#cards-grid');
   if (filtered.length === 0) {
-    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 6rem; color: var(--muted); font-family: \'IBM Plex Mono\'">// No operations found in this sector.</div>';
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 6rem; color: var(--muted); font-family: \'IBM Plex Mono\'">No hackathons match your filters.</div>';
     return;
   }
 
@@ -306,8 +312,8 @@ function renderCards() {
 
     return `
       <div class="hack-card ${h.featured ? 'featured' : ''}" style="animation-delay: ${i * 0.06}s" onclick="openModal('${h._id}')">
-        <div class="card-banner" style="background: ${h.color || 'var(--panel-solid)'}">
-          ${h.emoji || '⚡'}
+        <div class="card-banner" style="background: ${h.image ? `url('${esc(h.image)}') center/cover` : (h.color || 'var(--panel-solid)')}">
+          ${h.image ? '' : (h.emoji || '⚡')}
         </div>
         <div class="card-body">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem">
@@ -334,7 +340,7 @@ function renderCards() {
             <div class="progress-track"><div class="progress-fill" style="width: ${Math.max(10, Math.min(100, (daysLeft/30)*100))}%"></div></div>
           </div>
 
-          <button class="btn-register" onclick="event.stopPropagation(); registerNow('${h._id}', '${h.link}')">INITIALIZE REGISTRATION</button>
+          <button class="btn-register" onclick="event.stopPropagation(); registerNow('${h._id}', '${h.link}')">Register</button>
         </div>
       </div>
     `;
@@ -409,7 +415,7 @@ function openModal(id) {
       </div>
       <div style="display: grid; gap: 2rem">
         <div class="detail-item">
-          <div class="detail-label">Tactical Overview</div>
+          <div class="detail-label">Event Overview</div>
           <div style="color: var(--muted); font-size: 1.2rem; line-height: 1.7">${esc(h.description || 'Intelligence not available.')}</div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem">
@@ -423,15 +429,15 @@ function openModal(id) {
           </div>
         </div>
         <div class="detail-item">
-          <div class="detail-label">Operational Requirements</div>
+          <div class="detail-label">Requirements</div>
           <ul style="padding-left: 1.5rem; color: var(--text); font-size: 1.1rem; display: grid; gap: 0.8rem">
             ${(h.requirements || []).map(r => `<li>${esc(r)}</li>`).join('') || '<li>Standard hacking gear required.</li>'}
           </ul>
         </div>
       </div>
       <div style="margin-top: 4rem; display: flex; gap: 1.5rem">
-        <button class="btn-register" style="flex: 2" onclick="registerNow('${h._id}', '${h.link}')">INITIALIZE DEPLOYMENT</button>
-        <button class="cta-secondary" style="flex: 1; border-radius: 14px" onclick="closeModal()">ABORT</button>
+        <button class="btn-register" style="flex: 2" onclick="registerNow('${h._id}', '${h.link}')">Open Registration</button>
+        <button class="cta-secondary" style="flex: 1; border-radius: 14px" onclick="closeModal()">Close</button>
       </div>
     </div>
   `;
@@ -443,11 +449,15 @@ function closeModal() { $('#modal-overlay').classList.remove('open'); }
 function registerNow(id, link) {
   api.trackHackathonClick(id);
   window.open(link, '_blank');
-  showToast('REDIRECTING TO MISSION PORTAL');
+  showToast('Opening registration page');
 }
 
 function showToast(msg, icon='⚡') {
   const t = $('#toast');
+  if (!t) {
+    console.warn('Toast element not found');
+    return;
+  }
   t.textContent = icon + ' ' + msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 3000);
@@ -501,18 +511,10 @@ async function handleImageUpload(file) {
     preview.src = URL.createObjectURL(blob);
     preview.style.display = 'block';
 
-    const formData = new FormData();
-    formData.append('image', blob, file.name);
-
-    const res = await fetch('/api/hackathons/upload', { method: 'POST', body: formData });
-    const data = await res.json();
-
-    if (data.success) {
-      currentUploadUrl = data.url;
-      showToast('Image ready (optional)', '✅');
-    }
+    currentUploadUrl = await api.uploadImage(new File([blob], file.name, { type: blob.type || file.type }));
+    showToast('Image ready (optional)', '✓');
   } catch (err) {
-    console.error(err);
+    console.error('Image upload error:', err);
     showToast('Image processing failed', '⚠️');
   }
 }
@@ -561,22 +563,21 @@ async function submitNewHackathon() {
     description: document.getElementById('create-desc').value.trim(),
     prize: parseInt(document.getElementById('create-prize').value) || 0,
     deadline: document.getElementById('create-deadline').value,
-    image: currentUploadUrl || null,        // ← Optional
+    image: currentUploadUrl || null,
     status: 'open',
     mode: 'online',
     tracks: ['General'],
-    // Add other fields as needed
   };
 
   try {
-    // Use your existing api.js
-    const res = await api.createHackathon(newHackathon);   // Adjust method name if needed
-    showToast('Operation deployed successfully!', '🚀');
+    showToast('Creating hackathon...', '🚀');
+    const res = await api.createHackathon(newHackathon);
+    showToast('Hackathon created successfully!', '✅');
     closeCreateModal();
-    initApp(); // Refresh list
+    initApp();
   } catch (err) {
-    showToast('Deployment failed', '❌');
-    console.error(err);
+    console.error(' error:', err);
+    showToast(`Creation failed: ${err.message}`, '❌');
   }
 }
 

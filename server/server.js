@@ -7,8 +7,9 @@ const compression = require('compression');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 const config = require('./services/config.js');
+const uploadRoutes = require('./services/upload.js');
 
-// Import routes
+// routes
 const authRoutes = require('./features/auth/auth.routes');
 const postRoutes = require('./features/posts/posts.routes');
 const userRoutes = require('./features/users/users.routes');
@@ -33,45 +34,51 @@ app.use(morgan('combined')); // Request logging
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // Limit each IP to 100 requests per windowMs
+  skip: req => req.method === 'OPTIONS',
   message: 'Too many requests from this IP, please try again later.'
 });
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5, // Stricter limit for auth endpoints
-  skipSuccessfulRequests: true
+  skipSuccessfulRequests: true,
+  skip: req => req.method === 'OPTIONS'
 });
-
-app.use('/api/', limiter);
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
 
 // ===== BODY PARSING =====
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ limit: '10kb', extended: true }));
+app.use(express.static('public'));
+app.use('/uploads', express.static(config.upload.dir));
 
 // ===== CORS CONFIGURATION =====
+const defaultAllowedOrigins = [
+  'http://localhost:3000',
+  'http://localhost:5000',
+  'http://localhost:5500',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:5000',
+  'http://127.0.0.1:5500',
+  process.env.CLIENT_URL
+].filter(Boolean);
+const allowedOrigins = Array.from(new Set([...(config.allowedOrigins || []), ...defaultAllowedOrigins]));
 const corsOptions = {
-  origin: [
-    'http://localhost:3000',
-    'http://localhost:5000',
-    'http://127.0.0.1:3000',
-    'http://127.0.0.1:5500',
-    process.env.CLIENT_URL || 'http://localhost:3000'
-  ],
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error(`CORS blocked origin: ${origin}`));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204
 };
 
 // Remove any manual header-setting middleware / duplicate cors() calls and use a single configured CORS middleware:
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
 
-app.use(cors({ origin: config.allowedOrigins }));
-app.use(rateLimit({
-  windowMs: config.rateLimitWindowMs,
-  max: config.rateLimitMax,
-}));
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/register', authLimiter);
+app.use('/api/', limiter);
 
 // ===== DATABASE CONNECTION =====
 
@@ -88,10 +95,13 @@ const connectDB = async () => {
   }
 };
 
-connectDB();
+if (process.env.NODE_ENV !== 'test') {
+  connectDB();
+}
 
 
 // ===== API ROUTES =====
+app.use('/api', uploadRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/users', userRoutes);
@@ -102,7 +112,7 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/announcements', announcementRoutes);
 app.use('/api/settings', settingRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/learning', learningRoutes);  
+app.use('/api/learning', learningRoutes); 
 
 // ===== HEALTH CHECK =====
 app.get('/api/health', (req, res) => {
@@ -139,18 +149,22 @@ app.use((req, res) => {
 });
 
 // ===== SERVER STARTUP =====
+let server;
 const PORT = process.env.PORT || 5000;
-const server = app.listen(PORT, () => {
-  console.log(`
+if (require.main === module) {
+  server = app.listen(PORT, () => {
+    console.log(`
  TECH HQ SERVER RUNNING
    Environment: ${process.env.NODE_ENV || 'development'}       
      Port: ${PORT}  API: http://localhost:${PORT}/api     
   `);
-});
+  });
+}
 
 // ===== GRACEFUL SHUTDOWN =====
 process.on('SIGTERM', () => {
   console.log('SIGTERM received. Shutting down gracefully...');
+  if (!server) return process.exit(0);
   server.close(() => {
     console.log('Server closed');
     mongoose.connection.close(false, () => {

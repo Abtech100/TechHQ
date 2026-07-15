@@ -68,6 +68,17 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
+    lastActive: {
+      type: Date,
+      default: Date.now
+    },
+    loginHistory: [
+      {
+        timestamp: { type: Date, default: Date.now },
+        ip: String,
+        userAgent: String
+      }
+    ],
     followers: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User'
@@ -124,4 +135,4 @@ userSchema.methods.getPublicProfile = function() {
   };
 };
 
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.models.User || mongoose.model('User', userSchema);

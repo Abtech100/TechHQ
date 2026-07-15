@@ -7,6 +7,12 @@
 const Post = require('./posts.model');
 const User = require('../auth/auth.model');
 const Comment = require('../comments/comments.model');
+const { signFileFields, signFileList } = require('../../services/upload');
+const cache = require('../../services/cache');
+
+function clearPostsCache() {
+  cache.del('posts:public:');
+}
 
 /**
  * Create a new post
@@ -14,8 +20,8 @@ const Comment = require('../comments/comments.model');
  */
 exports.createPost = async (req, res) => {
   try {
-    const { title, content, category, tags, sourceUrl } = req.body;
-    const excerpt = content.substring(0, 500).trim() + '...';
+    const { title, content, category, tags, sourceUrl, image, coverImage } = req.body;
+    const excerpt = `${content.substring(0, 497).trim()}...`;
 
     const post = new Post({
       title,
@@ -24,13 +30,16 @@ exports.createPost = async (req, res) => {
       category,
       author: req.userId,
       tags: tags || [],
-      sourceUrl
+      sourceUrl,
+      image: image || coverImage,
+      coverImage: coverImage || image
     });
 
     await post.save();
 
     // Update user posts count
     await User.findByIdAndUpdate(req.userId, { $inc: { postsCount: 1 } });
+    clearPostsCache();
 
     // Populate author details
     await post.populate({
@@ -41,7 +50,7 @@ exports.createPost = async (req, res) => {
     res.status(201).json({
       status: 'success',
       message: 'Post created successfully',
-      data: { post }
+      data: { post: signFileFields(post, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
@@ -58,6 +67,10 @@ exports.createPost = async (req, res) => {
 exports.getPosts = async (req, res) => {
   try {
     const { category, sortBy, page = 1, limit = 10, search } = req.query;
+    const isPublicRead = !req.user?.role && !search;
+    const cacheKey = `posts:public:${req.originalUrl}`;
+    const cached = isPublicRead ? cache.get(cacheKey) : null;
+    if (cached) return res.status(200).json(cached);
 
     let filter = { published: true };
     if (req.user?.role === 'admin' && req.query.includeUnpublished === 'true') {
@@ -92,10 +105,10 @@ exports.getPosts = async (req, res) => {
 
     const total = await Post.countDocuments(filter);
 
-    res.status(200).json({
+    const payload = {
       status: 'success',
       data: {
-        posts,
+        posts: signFileList(posts, ['image', 'coverImage']),
         pagination: {
           total,
           page: parseInt(page),
@@ -103,7 +116,9 @@ exports.getPosts = async (req, res) => {
           pages: Math.ceil(total / parseInt(limit))
         }
       }
-    });
+    };
+    if (isPublicRead) cache.set(cacheKey, payload, 30000);
+    res.status(200).json(payload);
   } catch (error) {
     res.status(500).json({
       status: 'error',
@@ -140,7 +155,7 @@ exports.getPost = async (req, res) => {
 
     res.status(200).json({
       status: 'success',
-      data: { post }
+      data: { post: signFileFields(post, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
@@ -174,7 +189,7 @@ exports.updatePost = async (req, res) => {
     }
 
     // Update only allowed fields
-    const { title, content, category, tags, featured, published } = req.body;
+    const { title, content, category, tags, featured, published, image, coverImage } = req.body;
     if (title) post.title = title;
     if (content) {
       post.content = content;
@@ -182,6 +197,10 @@ exports.updatePost = async (req, res) => {
     }
     if (category) post.category = category;
     if (tags) post.tags = tags;
+    if (image !== undefined || coverImage !== undefined) {
+      post.image = image || coverImage || '';
+      post.coverImage = coverImage || image || '';
+    }
     if (req.user.role === 'admin' && typeof featured === 'boolean') {
       post.featured = featured;
     }
@@ -190,11 +209,12 @@ exports.updatePost = async (req, res) => {
     }
 
     await post.save();
+    clearPostsCache();
 
     res.status(200).json({
       status: 'success',
       message: 'Post updated successfully',
-      data: { post }
+      data: { post: signFileFields(post, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
@@ -232,6 +252,7 @@ exports.deletePost = async (req, res) => {
 
     // Update user posts count
     await User.findByIdAndUpdate(post.author, { $inc: { postsCount: -1 } });
+    clearPostsCache();
 
     res.status(200).json({
       status: 'success',
@@ -306,7 +327,7 @@ exports.getTrendingPosts = async (req, res) => {
 
     res.status(200).json({
       status: 'success',
-      data: { posts }
+      data: { posts: signFileList(posts, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
