@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Comments Service
  * Handles all comment-related API calls
  * Location: client/features/comments/services/
@@ -105,3 +105,4 @@ class CommentsService {
 }
 
 module.exports = CommentsService;
+

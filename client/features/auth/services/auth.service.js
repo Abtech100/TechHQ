@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Authentication Service
  * Handles all authentication-related API calls
  * Location: client/features/auth/services/
@@ -130,3 +130,4 @@ class AuthService {
 
 // Export singleton instance
 module.exports = new AuthService();
+

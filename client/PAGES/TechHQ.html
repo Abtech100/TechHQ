@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-// Around line 74 - adminLogin function
-
-async adminLogin(email, password) {
-  return this.request('POST', '/auth/admin/login', { email, password });
-}<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,7 +22,7 @@ async adminLogin(email, password) {
   --violet: #8b5cf6;
   --nav: 72px;
   --sidebar-width: 280px;
-  --hero-bg-image: url("/uploads/1781993727432-Hi%20tech%20background.jpg");
+  --hero-bg-image: url("http://localhost:5000/uploads/1781993727432-Hi%20tech%20background.jpg");
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1024,11 +1020,16 @@ footer {
       <a class="nav-link" href="hackathons.html">Hackathons</a>
       <a class="nav-link" href="learning.html">Learning</a>
       <a class="nav-link" href="#" onclick="filterCat('community',this);return false;">Community</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link" href="contact.html">Contact</a>
   </div>
 </nav>
 
 <header class="topbar">
-  <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <div class="topbar-left">
+    <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+    <button class="topbar-brand" type="button" onclick="filterCat('all')">TECH<span>HQ</span></button>
+  </div>
   <div class="topbar-actions">
     
     <div class="search-wrap">
@@ -1075,25 +1076,33 @@ footer {
           </div>
         </div>
 
-        <!-- Navigation shortcuts -->
-        <div style="display:grid;gap:.35rem;padding-top:.5rem;border-top:1px solid var(--line);">
-          <button class="menu-btn" onclick="filterCat('all')" title="Dashboard">🏠 Dashboard</button>
-          <button class="menu-btn" id="user-panel-my-posts" type="button" title="My posts">📰 My Posts</button>
-          <button class="menu-btn" onclick="window.location.href='scholarships.html'" title="Scholarships">🎓 Scholarships</button>
-          <button class="menu-btn" onclick="handlePostClick()" title="Upload a post">📤 Upload Post</button>
-          <button class="menu-btn" onclick="document.getElementById('user-panel-edit-name')?.focus()" title="Profile settings">⚙️ Profile</button>
+        <div class="user-panel-section">
+          <div class="user-panel-section-title">Navigation</div>
+          <div class="user-panel-shortcuts">
+            <button class="user-panel-action" type="button" onclick="filterCat('all')" title="Dashboard"><span>Home</span><small>Feed</small></button>
+            <button class="user-panel-action" id="user-panel-my-posts" type="button" title="My posts"><span>My Posts</span><small>Activity</small></button>
+            <button class="user-panel-action" type="button" onclick="window.location.href='scholarships.html'" title="Scholarships"><span>Scholarships</span><small>Funding</small></button>
+            <button class="user-panel-action" type="button" onclick="handlePostClick()" title="Upload a post"><span>Post</span><small>Publish</small></button>
+            <button class="user-panel-action" type="button" onclick="document.getElementById('user-panel-edit-name')?.focus()" title="Profile settings"><span>Profile</span><small>Edit</small></button>
+          </div>
         </div>
-        <!-- Notifications -->
-        <div style="display:flex;gap:.5rem;align-items:center;padding-top:.5rem;border-top:1px solid var(--line);">
-          <button class="btn-secondary" id="user-panel-notifications" title="View notifications">🔔 Notifications <span id="notif-count" style="margin-left:.5rem;color:var(--pink)">0</span></button>
-          <div style="font-size:.8rem;color:var(--muted);">Deadlines • Messages • System</div>
+
+        <div class="user-panel-section">
+          <div class="user-panel-section-title">Notifications</div>
+          <button class="user-panel-notice" id="user-panel-notifications" type="button" title="View notifications">
+            <span>Notifications</span>
+            <strong id="notif-count">0</strong>
+          </button>
         </div>
-        <!-- Quick actions -->
-        <div class="user-panel-actions" style="padding-top:.5rem;border-top:1px solid var(--line);">
-          <button class="btn-secondary" id="user-panel-upload" title="Upload file">📤 Upload</button>
-          <button class="btn-secondary" id="user-panel-apply" title="Apply for scholarship">📝 Apply</button>
-          <button class="btn-secondary" id="user-panel-save-bookmark" title="Saved opportunities">🔖 Saved</button>
-          <button class="btn-secondary" id="user-panel-change-pass" title="Change password">🔒 Change Password</button>
+
+        <div class="user-panel-section">
+          <div class="user-panel-section-title">Quick Actions</div>
+          <div class="user-panel-actions">
+            <button class="btn-secondary" id="user-panel-upload" type="button" title="Upload file">Upload</button>
+            <button class="btn-secondary" id="user-panel-apply" type="button" title="Apply for scholarship">Apply</button>
+            <button class="btn-secondary" id="user-panel-save-bookmark" type="button" title="Saved opportunities">Saved</button>
+            <button class="btn-secondary" id="user-panel-change-pass" type="button" title="Change password">Password</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1294,9 +1303,21 @@ footer {
 </footer>
 
 <script src="../js/config.js"></script>
+<script>
+  (function(){
+    const apiBase = (window.TechHQConfig && window.TechHQConfig.API_BASE)
+      ? String(window.TechHQConfig.API_BASE).replace(/\/api\/?$/,'')
+      : window.location.origin;
+    const imgPath = '/uploads/1781993727432-Hi%20tech%20background.jpg';
+    const url = apiBase.replace(/\/$/,'') + imgPath;
+    document.documentElement.style.setProperty('--hero-bg-image', `url("${url}")`);
+  })();
+</script>
 <script src="../js/dom.js"></script>
 <script src="../js/api.js"></script>
 <script>
+(function(){/* dev patches removed for production */})();
+
 // ===== AUTH STATE =====
 let currentUser = null;
 let isAuthenticated = false;
@@ -1554,7 +1575,7 @@ function renderFeed(){
       </div>
       ${p.image ? `
         <div class="post-image-container">
-          <img src="${p.image}" class="post-image" alt="${escapeHtml(p.title)}" onerror="this.style.display='none'">
+          <img src="${p.image}" class="post-image" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onerror="this.remove();">
         </div>
       ` : ''}
       <div class="card-title">${escapeHtml(p.icon)} ${escapeHtml(p.title)}</div>
@@ -1585,7 +1606,7 @@ function viewPost(id) {
 
   const html = `
     <div style="margin-bottom:1.5rem">
-      ${post.image ? `<img src="${post.image}" class="view-modal-image" alt="${escapeHtml(post.title)}">` : ''}
+      ${post.image ? `<img src="${post.image}" class="view-modal-image" alt="${escapeHtml(post.title)}" loading="lazy" decoding="async" onerror="this.remove();">` : ''}
     </div>
     <div style="margin-bottom:1rem">
       <span class="cat-badge ${catClass[post.category]||'badge-news'}">${escapeHtml(catLabel[post.category])}</span>
@@ -1723,7 +1744,7 @@ function toggleLike(id,e){
   }
   
   // Send like to backend
-  api.likePost(id).catch(err=>console.error('Like failed:',err));
+  api.likePost(id).catch(err=>console.warn('Like failed:',err));
 }
 
 function sharePost(title,e){
@@ -1782,8 +1803,17 @@ async function submitPost() {
       if (el) el.value = '';
     });
   } catch (error) {
-    console.error('Error creating post:', error);
-    showToast('✗ Failed to publish update');
+    console.warn('Error creating post:', error);
+    if (error && error.details) console.warn('Validation details:', error.details);
+    // Prefer showing the first validation message to the user when available
+    let userMsg = '✗ Failed to publish update';
+    if (error && Array.isArray(error.details) && error.details.length) {
+      const first = error.details[0];
+      userMsg = `${first.field || 'Error'}: ${first.message || first}`;
+    } else if (error && error.message) {
+      userMsg = error.message;
+    }
+    showToast(userMsg, '⚠️');
   }
 }
 
@@ -1799,11 +1829,23 @@ function cssUrl(value) {
   return `url("${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}")`;
 }
 
+function apiOrigin() {
+  return (window.TechHQConfig?.API_BASE || window.API_BASE || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
+}
+
+function resolveMediaUrl(value) {
+  const media = String(value || '').trim();
+  if (!media) return '';
+  if (/^https?:\/\//i.test(media) || media.startsWith('data:')) return media;
+  if (media.startsWith('/uploads/')) return `${apiOrigin()}${media}`;
+  return media;
+}
+
 async function applyHeroSettings() {
   try {
     const response = await api.getPublicSettings();
     const settings = response?.data?.settings || {};
-    const image = settings.heroBackgroundImage;
+    const image = resolveMediaUrl(settings.heroBackgroundImage);
     if (image) {
       document.documentElement.style.setProperty('--hero-bg-image', cssUrl(image));
     }
@@ -1912,7 +1954,7 @@ async function initApp(){
       ac:user.avatarColor || '#00e5ff'
     })));
   } catch(error){
-    console.error('Failed to load posts:',error);
+    console.warn('Failed to load posts:',error);
     showToast('⚠ Could not load posts from server');
   }
   
@@ -1965,7 +2007,7 @@ async function handleImageUpload(file) {
     currentUploadUrl = await api.uploadImage(new File([blob], file.name, { type: blob.type || file.type }));
     showToast('Image attached successfully', '✓');
   } catch (err) {
-    console.error(err);
+    console.warn(err);
     showToast('Image processing failed', '⚠️');
   }
 }
@@ -2070,8 +2112,40 @@ function initMenuToggle(){
   const toggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('navmenu');
   if(!toggle||!navMenu) return;
-  toggle.addEventListener('click', ()=>navMenu.classList.toggle('open'));
-  window.addEventListener('resize', ()=>{ if(window.innerWidth > 768) navMenu.classList.remove('open'); });
+  const desktopQuery = window.matchMedia('(min-width: 1001px)');
+
+  function applyDesktopState(collapsed) {
+    document.body.classList.toggle('sidebar-collapsed', collapsed);
+    navMenu.classList.toggle('sidebar-collapsed', collapsed);
+    navMenu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute('title', collapsed ? 'Open navigation' : 'Close navigation');
+  }
+
+  function syncMode() {
+    if (desktopQuery.matches) {
+      applyDesktopState(localStorage.getItem('techHQ-sidebar-collapsed') === 'true');
+    } else {
+      document.body.classList.remove('sidebar-collapsed');
+      navMenu.classList.remove('sidebar-collapsed', 'open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('title', 'Open navigation');
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    if (desktopQuery.matches) {
+      const collapsed = !document.body.classList.contains('sidebar-collapsed');
+      localStorage.setItem('techHQ-sidebar-collapsed', String(collapsed));
+      applyDesktopState(collapsed);
+      return;
+    }
+    const open = navMenu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  window.addEventListener('resize', syncMode);
+  syncMode();
 }
 
 // Load saved theme on start
@@ -2095,3 +2169,5 @@ initApp();
 </script>
 </body>
 </html>
+
+

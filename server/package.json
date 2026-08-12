@@ -43,6 +43,17 @@
     "nodemon": "^3.0.2",
     "supertest": "^6.3.3"
   },
+  "jest": {
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^node:async_hooks$": "<rootDir>/test-shims/async_hooks.js",
+      "^node:buffer$": "<rootDir>/test-shims/buffer.js",
+      "^node:crypto$": "<rootDir>/test-shims/crypto.js",
+      "^node:net$": "<rootDir>/test-shims/net.js",
+      "^node:process$": "<rootDir>/test-shims/process.js",
+      "^node:readline/promises$": "<rootDir>/test-shims/readline-promises.js"
+    }
+  },
   "engines": {
     "node": ">=14.0.0",
     "npm": ">=9.0.0"

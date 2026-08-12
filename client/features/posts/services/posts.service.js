@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Posts Service
  * Handles all post-related API calls
  * Location: client/features/posts/services/
@@ -124,3 +124,4 @@ class PostsService {
 }
 
 module.exports = PostsService;
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Users Service
  * Handles all user-related API calls
  * Location: client/features/users/services/
@@ -114,3 +114,4 @@ class UsersService {
 }
 
 module.exports = UsersService;
+

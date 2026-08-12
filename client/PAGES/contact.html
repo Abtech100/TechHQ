@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact TECHHQ for editorial submissions, partnerships, scholarship listings, hackathon promotion, support, and community requests.">
+<link rel="canonical" href="https://techhq.example/contact">
+<title>Contact TECHHQ - Editorial, Partnerships, Support, and Listings</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #03050a;
+  --panel: rgba(15, 23, 42, 0.6);
+  --panel-solid: #0f172a;
+  --sidebar: #05080f;
+  --line: rgba(255, 255, 255, 0.05);
+  --line-bright: rgba(0, 229, 255, 0.2);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --cyan: #00e5ff;
+  --pink: #ff2d78;
+  --green: #00ff88;
+  --amber: #f59e0b;
+  --violet: #8b5cf6;
+  --nav: 72px;
+  --sidebar-width: 280px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; line-height: 1.6; overflow-x: hidden; padding-left: var(--sidebar-width); padding-top: var(--nav); }
+nav { position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-width); background: var(--sidebar); border-right: 1px solid var(--line); z-index: 1000; display: flex; flex-direction: column; padding: 2rem 1.5rem; }
+.logo { font-family: 'Oxanium', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 3rem; color: var(--text); cursor: pointer; }
+.logo span { color: var(--pink); }
+.nav-link { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.2rem; border-radius: 14px; font-size: 1rem; font-weight: 600; color: var(--muted); text-decoration: none; cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav-link:hover, .nav-link.active { color: var(--cyan); background: rgba(0, 229, 255, 0.05); }
+.nav-link.active { border-left: 3px solid var(--cyan); background: linear-gradient(90deg, rgba(0, 229, 255, 0.1), transparent); }
+@media (max-width: 1000px) { body { padding-left: 0; } nav { transform: translateX(-100%); } nav.open { transform: translateX(0); } .topbar { left: 0; } }
+</style>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="content-page">
+<nav id="navmenu" aria-label="Primary navigation">
+  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span>HQ</span></div>
+  <div class="nav-links">
+    <a class="nav-link" href="TechHQ.html">Home Feed</a>
+    <a class="nav-link" href="scholarships.html">Scholarships</a>
+    <a class="nav-link" href="hackathons.html">Hackathons</a>
+    <a class="nav-link" href="learning.html">Learning</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link active" href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+    <div class="current-page">
+      <span class="page-icon">IN</span>
+      <h1 class="page-title">Contact</h1>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <a class="btn-secondary" href="about.html">About TECHHQ</a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">Dark</button>
+  </div>
+</header>
+
+<main class="content-main">
+  <header class="content-hero">
+    <p class="content-kicker">Contact TECHHQ</p>
+    <h1>Send the right message to the right desk.</h1>
+    <p>Use this form for editorial pitches, scholarship listings, hackathon promotion, partnership inquiries, platform support, or community feedback.</p>
+  </header>
+
+  <div class="contact-layout">
+    <section class="contact-card" aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title" class="page-title">Contact Form</h2>
+      <p class="contact-help">Fields marked required must be completed. Choose the request type that best matches your message so it can be routed correctly.</p>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field-grid">
+          <div class="form-field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" minlength="2" required>
+            <small>Use the name we should reply to.</small>
+          </div>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <small>We will only use this to respond to your request.</small>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-field">
+            <label for="request-type">Request type</label>
+            <select id="request-type" name="requestType" required>
+              <option value="">Select a topic</option>
+              <option value="editorial">Editorial pitch</option>
+              <option value="scholarship">Scholarship listing</option>
+              <option value="hackathon">Hackathon promotion</option>
+              <option value="partnership">Partnership</option>
+              <option value="support">Technical support</option>
+              <option value="feedback">Community feedback</option>
+            </select>
+            <small>This helps route your message faster.</small>
+          </div>
+          <div class="form-field">
+            <label for="organization">Organization</label>
+            <input id="organization" name="organization" type="text" placeholder="Optional">
+            <small>Useful for sponsors, schools, companies, or communities.</small>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="Short summary of your request" minlength="6" required>
+          <small>Keep it specific, for example: Submit AI fellowship listing.</small>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Share deadlines, links, requirements, context, and what you need from TECHHQ." minlength="20" required></textarea>
+          <small>Include relevant URLs, dates, eligibility details, or partnership goals.</small>
+        </div>
+
+        <label class="form-field" style="display:flex;grid-template-columns:auto 1fr;align-items:flex-start;gap:.6rem">
+          <input id="consent" name="consent" type="checkbox" required style="width:auto;margin-top:.35rem">
+          <span>
+            I agree that TECHHQ may use these details to respond to my message.
+            <small style="display:block">Required for contact follow-up.</small>
+          </span>
+        </label>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <button class="btn-post" type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <aside class="content-aside" aria-labelledby="contact-help-title">
+      <h2 id="contact-help-title">Before You Send</h2>
+      <div class="internal-links">
+        <a href="scholarships.html">List a scholarship <span>Funding</span></a>
+        <a href="hackathons.html">Promote a hackathon <span>Events</span></a>
+        <a href="learning.html">Suggest a resource <span>Learning</span></a>
+        <a href="about.html">Understand TECHHQ <span>About</span></a>
+      </div>
+      <div class="contact-methods">
+        <div class="contact-method"><strong>Editorial</strong><p class="contact-help">Pitches, corrections, source notes, and story leads.</p></div>
+        <div class="contact-method"><strong>Partnerships</strong><p class="contact-help">Sponsorships, community programs, and campaigns.</p></div>
+        <div class="contact-method"><strong>Support</strong><p class="contact-help">Account, login, upload, or platform issues.</p></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="../js/site-nav.js"></script>
+<script>
+const form = document.getElementById('contact-form');
+const statusEl = document.getElementById('form-status');
+
+function fieldLabel(field) {
+  const label = document.querySelector(`label[for="${field.id}"]`);
+  return label ? label.textContent.trim() : field.name || 'This field';
+}
+
+function validateContactForm() {
+  const invalid = Array.from(form.elements).find(field => field.willValidate && !field.validity.valid);
+  if (!invalid) return true;
+  invalid.focus();
+  statusEl.classList.add('error');
+  if (invalid.validity.valueMissing) {
+    statusEl.textContent = `${fieldLabel(invalid)} is required.`;
+  } else if (invalid.validity.typeMismatch) {
+    statusEl.textContent = `Enter a valid ${fieldLabel(invalid).toLowerCase()}.`;
+  } else if (invalid.validity.tooShort) {
+    statusEl.textContent = `${fieldLabel(invalid)} needs more detail.`;
+  } else {
+    statusEl.textContent = `Please check ${fieldLabel(invalid).toLowerCase()}.`;
+  }
+  return false;
+}
+
+form.addEventListener('input', function () {
+  if (statusEl.classList.contains('error')) {
+    statusEl.textContent = '';
+    statusEl.classList.remove('error');
+  }
+});
+
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (!validateContactForm()) return;
+  statusEl.classList.remove('error');
+  statusEl.textContent = 'Message ready to send. Connect this form to your backend contact endpoint when available.';
+  form.reset();
+});
+</script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
+const path = require('path');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
@@ -26,7 +27,9 @@ const learningRoutes = require('./features/Learning/learning.routes');
 const app = express();
 
 // ===== SECURITY MIDDLEWARE =====
-app.use(helmet()); // Secure HTTP headers
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' }
+})); // Secure HTTP headers
 app.use(compression()); // Gzip compression
 app.use(morgan('combined')); // Request logging
 
@@ -48,7 +51,8 @@ const authLimiter = rateLimit({
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ limit: '10kb', extended: true }));
 app.use(express.static('public'));
-app.use('/uploads', express.static(config.upload.dir));
+app.use('/uploads', express.static(path.resolve(process.cwd(), config.upload.dir)));
+app.use('/uploads', express.static(path.resolve(__dirname, config.upload.dir)));
 
 // ===== CORS CONFIGURATION =====
 const defaultAllowedOrigins = [

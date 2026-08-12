@@ -4,6 +4,19 @@ const Comment = require('../comments/comments.model');
 const Scholarship = require('../../models/Scholarship');
 const Hackathon = require('../../models/Hackathon');
 
+const pct = (part, total) => {
+  if (!total) return 0;
+  return Math.round((Number(part || 0) / Number(total || 0)) * 1000) / 10;
+};
+
+const sumField = async (Model, field, filter = {}) => {
+  const result = await Model.aggregate([
+    { $match: filter },
+    { $group: { _id: null, total: { $sum: `$${field}` } } }
+  ]);
+  return result[0]?.total || 0;
+};
+
 /**
  * Get unified dashboard analytics
  * GET /api/admin/stats
@@ -72,6 +85,112 @@ exports.getDashboardStats = async (req, res) => {
         },
         categoryDistribution: distribution,
         topPosts: await Post.find().sort({ views: -1 }).limit(5).select('title views category')
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: error.message });
+  }
+};
+
+/**
+ * Get traffic, clicks, content performance, and conversion analytics
+ * GET /api/admin/analytics
+ */
+exports.getAnalytics = async (req, res) => {
+  try {
+    const now = new Date();
+    const last7Days = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    const last30Days = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+    const [
+      totalUsers,
+      newUsers7d,
+      totalPosts,
+      posts7d,
+      totalComments,
+      comments7d,
+      totalViews,
+      postLikes,
+      scholarshipClicks,
+      hackathonClicks,
+      scholarships,
+      hackathons,
+      topPosts,
+      topScholarships,
+      topHackathons,
+      categoryPerformance
+    ] = await Promise.all([
+      User.countDocuments(),
+      User.countDocuments({ createdAt: { $gte: last7Days } }),
+      Post.countDocuments(),
+      Post.countDocuments({ createdAt: { $gte: last7Days } }),
+      Comment.countDocuments(),
+      Comment.countDocuments({ createdAt: { $gte: last7Days } }),
+      sumField(Post, 'views'),
+      sumField(Post, 'likesCount'),
+      sumField(Scholarship, 'clicks'),
+      sumField(Hackathon, 'clicks'),
+      Scholarship.countDocuments(),
+      Hackathon.countDocuments(),
+      Post.find().sort({ views: -1, likesCount: -1, commentsCount: -1 }).limit(8).select('title category views likesCount commentsCount createdAt').lean(),
+      Scholarship.find().sort({ clicks: -1 }).limit(6).select('title org clicks amount status deadline').lean(),
+      Hackathon.find().sort({ clicks: -1 }).limit(6).select('title org clicks prize status deadline').lean(),
+      Post.aggregate([
+        {
+          $group: {
+            _id: '$category',
+            posts: { $sum: 1 },
+            views: { $sum: '$views' },
+            likes: { $sum: '$likesCount' },
+            comments: { $sum: '$commentsCount' }
+          }
+        },
+        { $sort: { views: -1 } }
+      ])
+    ]);
+
+    const outboundClicks = scholarshipClicks + hackathonClicks;
+    const engagementActions = postLikes + totalComments;
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        traffic: {
+          totalViews,
+          totalUsers,
+          newUsers7d,
+          posts7d,
+          comments7d,
+          averageViewsPerPost: totalPosts ? Math.round(totalViews / totalPosts) : 0
+        },
+        clicks: {
+          outboundClicks,
+          scholarshipClicks,
+          hackathonClicks,
+          averageClicksPerListing: scholarships + hackathons ? Math.round(outboundClicks / (scholarships + hackathons)) : 0
+        },
+        contentPerformance: {
+          totalPosts,
+          totalComments,
+          postLikes,
+          engagementActions,
+          engagementRate: pct(engagementActions, totalViews),
+          topPosts,
+          categoryPerformance
+        },
+        conversions: {
+          outboundClickRate: pct(outboundClicks, totalViews),
+          scholarshipClickRate: pct(scholarshipClicks, totalViews),
+          hackathonClickRate: pct(hackathonClicks, totalViews),
+          listingInventory: scholarships + hackathons,
+          activeScholarships: await Scholarship.countDocuments({ status: { $in: ['open', 'closing'] } }),
+          activeHackathons: await Hackathon.countDocuments({ status: { $in: ['open', 'ongoing', 'upcoming'] } })
+        },
+        topListings: {
+          scholarships: topScholarships,
+          hackathons: topHackathons
+        },
+        generatedAt: now
       }
     });
   } catch (error) {

@@ -1,309 +1,309 @@
-# 🚀 TechHQ - Production-Ready Tech News Platform
+# TechHQ
 
-A modern, full-stack technical news and learning platform serving Africa's tech community. Built with Node.js, Express, MongoDB, and vanilla JavaScript.
+TechHQ is a full-stack tech community platform for news, scholarships, hackathons, learning resources, and community posts. The frontend is built with plain HTML, CSS, and JavaScript. The backend is an Express API backed by MongoDB.
 
-## ✨ Features
+## Current App
 
-### Core Functionality
-- 📰 **Breaking tech news** - Share and discover latest technology updates
-- 🎓 **Scholarship finder** - Curated scholarships for tech professionals
-- ⚡ **Hackathon tracker** - Find and track hackathon opportunities
-- 📚 **Learning resources** - Community-curated courses and tutorials
-- 💬 **Community discussions** - Connect with other tech enthusiasts
+The app is organized around five browser pages:
 
-### Technical Features
-- ✅ **Full-stack architecture** - Scalable Node.js + MongoDB backend
-- 🔐 **Secure authentication** - JWT-based user authentication with password hashing
-- 🎨 **Dark/Light theme** - Beautiful, responsive UI with instant theme switching
-- 📱 **Mobile responsive** - Works perfectly on all devices
-- 🔍 **Advanced filtering** - Search, category filters, and sorting
-- 💬 **Comments system** - Threaded discussions with nested replies
-- ❤️ **Social features** - Like posts, follow users, trending content
-- ⚙️ **Production-ready** - Security headers, rate limiting, input validation
+- `client/PAGES/TechHQ.html` - main feed and configurable homepage hero.
+- `client/PAGES/auth.html` - user login and registration.
+- `client/PAGES/admin.html` - admin dashboard for users, posts, listings, learning content, announcements, and settings.
+- `client/PAGES/scholarships.html` - scholarship and grant discovery.
+- `client/PAGES/hackathons.html` - hackathon discovery and registration links.
+- `client/PAGES/learning.html` - learning roadmaps, challenges, and resources.
 
-## 🏗️ Project Structure
+The API lives in `server/` and exposes feature-based routes under `/api`.
 
+## Features
+
+- User registration and login with JWT authentication.
+- Admin login with MFA support.
+- Posts, comments, likes, contributors, reports, and moderation tools.
+- Scholarships, hackathons, learning resources, roadmaps, and challenges.
+- Admin-editable homepage hero image, text, CTA labels, stats, and SEO defaults.
+- Image upload support through S3-compatible storage.
+- CORS configured for common local frontend dev servers.
+- Public settings and listing cache for faster read-heavy pages.
+- Input validation, security headers, rate limiting, and audit logging for settings changes.
+
+## Project Structure
+
+```text
+ATECH NEWS HUB/
+  client/
+    PAGES/
+      TechHQ.html
+      admin.html
+      auth.html
+      scholarships.html
+      hackathons.html
+      learning.html
+    css/
+      styles.css
+      responsive.css
+    js/
+      api.js
+      config.js
+      dom.js
+      state.js
+      ui.js
+      particles.js
+  server/
+    features/
+      auth/
+      posts/
+      comments/
+      users/
+      scholarships/
+      hackathons/
+      Learning/
+      announcements/
+      reports/
+      settings/
+      admin/
+    middleware/
+    models/
+    scripts/
+    services/
+    uploads/
+    server.js
+    package.json
+  docker-compose.yml
+  PROJECT_SUMMARY.md
+  README.md
 ```
-├── server/                  # Node.js/Express API backend
-│   ├── controllers/         # Business logic
-│   ├── models/              # MongoDB data models
-│   ├── routes/              # API endpoints
-│   ├── middleware/          # Auth, validation
-│   ├── server.js            # Entry point
-│   ├── package.json         # Dependencies
-│   ├── Dockerfile           # Docker configuration
-│   └── .env.example         # Environment template
-│
-├── client/                  # Frontend application
-│   ├── index.html           # Main entry point
-│   ├── css/                 # Stylesheets
-│   │   ├── styles.css       # Main styles
-│   │   └── responsive.css   # Mobile responsive
-│   └── js/                  # JavaScript modules
-│       ├── api.js           # API service layer
-│       ├── state.js         # State management
-│       ├── ui.js            # UI utilities
-│       ├── particles.js     # Canvas animations
-│       └── app.js           # Main application
-│
-├── docker-compose.yml       # Docker Compose setup
-├── SETUP_GUIDE.md          # Detailed setup instructions
-└── .gitignore              # Git ignore rules
-```
 
-## 🚀 Quick Start
+## Requirements
 
-### Prerequisites
-- Node.js 18+
-- MongoDB (local or cloud)
-- npm or yarn
+- Node.js 18+ recommended.
+- npm 9+.
+- MongoDB local, Docker, or MongoDB Atlas.
+- S3-compatible storage is optional in development. If `AWS_S3_BUCKET` is empty, uploads are saved locally under `server/uploads`.
 
-### Installation
+## Local Setup
 
-1. **Clone and navigate:**
-   ```bash
-   cd "ATECH NEWS HUB"
-   ```
-
-2. **Setup backend:**
-   ```bash
-   cd server
-   npm install
-   cp .env.example .env
-   # Edit .env with your MongoDB URI and JWT secret
-   npm run dev
-   ```
-
-   Required S3 upload settings:
-   ```env
-   AWS_S3_BUCKET=your-bucket-name
-   AWS_REGION=us-east-1
-   AWS_ACCESS_KEY_ID=your-access-key
-   AWS_SECRET_ACCESS_KEY=your-secret-key
-   AWS_S3_KEY_PREFIX=uploads
-   # Optional: CDN/custom domain, for example https://cdn.example.com
-   AWS_S3_PUBLIC_URL_BASE=
-   ```
-
-3. **Setup frontend:**
-   ```bash
-   cd ../client
-   # Serve using any local server (Python, Node, Live Server, etc)
-   python -m http.server 3000
-   ```
-
-4. **Access the app:**
-   ```
-   http://localhost:3000
-   ```
-
-For detailed setup instructions, see [SETUP_GUIDE.md](./SETUP_GUIDE.md)
-
-## 🐳 Docker Setup (Recommended)
-
-Quickest way to run with MongoDB included:
+Install backend dependencies:
 
 ```bash
-docker-compose up
+cd server
+npm install
 ```
 
-This starts:
-- MongoDB on `localhost:27017`
-- API server on `localhost:5000`
-- Frontend: Visit `localhost:3000` in your browser
+Create `server/.env`:
 
-## 📖 API Documentation
+```env
+NODE_ENV=development
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/techhq
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_EXPIRY=30d
+CLIENT_URL=http://127.0.0.1:5500
+ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500,http://localhost:3000
 
-### Authentication Endpoints
-- `POST /api/auth/register` - Create account
-- `POST /api/auth/login` - User login
-- `GET /api/auth/verify` - Verify token
+AWS_S3_BUCKET=
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_S3_ENDPOINT=
+AWS_S3_FORCE_PATH_STYLE=false
+AWS_S3_KEY_PREFIX=uploads
+```
 
-### Posts Endpoints
-- `GET /api/posts` - List posts with filters
-- `POST /api/posts` - Create post (authenticated)
-- `PUT /api/posts/:id` - Update post
-- `DELETE /api/posts/:id` - Delete post
-- `POST /api/posts/:id/like` - Like/unlike
+Start the backend:
 
-### Users Endpoints
-- `GET /api/users/:id` - Get user profile
-- `PUT /api/users/:id` - Update profile
-- `GET /api/users/top/contributors` - Top contributors
-- `POST /api/users/:id/follow` - Follow user
+```bash
+cd server
+npm run dev
+```
 
-### Comments Endpoints
-- `GET /api/comments/post/:postId` - Get post comments
-- `POST /api/comments` - Create comment
-- `PUT /api/comments/:id` - Update comment
-- `DELETE /api/comments/:id` - Delete comment
+Serve the frontend with Live Server or another static server. Common local URLs:
 
-Full API documentation available in [SETUP_GUIDE.md](./SETUP_GUIDE.md#-api-endpoints)
+```text
+http://127.0.0.1:5500/client/PAGES/TechHQ.html
+http://127.0.0.1:5500/client/PAGES/admin.html
+```
 
-## 🔐 Security
+The frontend API base defaults to:
 
-### Implemented
-- ✅ JWT authentication with secure token storage
-- ✅ Password hashing with bcryptjs (10 salt rounds)
-- ✅ Input validation and sanitization (express-validator)
-- ✅ CORS protection with configurable origins
-- ✅ Rate limiting (100 req/15min global, 5 req/15min for auth)
-- ✅ Security headers (Helmet)
-- ✅ Request logging and monitoring (Morgan)
-- ✅ Protected routes with role-based access
+```text
+http://localhost:5000/api
+```
 
-### Production Checklist
-- [ ] Set strong JWT_SECRET (32+ characters)
-- [ ] Use HTTPS in production
-- [ ] Configure CORS for production domain
-- [ ] Use MongoDB Atlas instead of local DB
-- [ ] Enable database backups
-- [ ] Set up error logging service
-- [ ] Use reverse proxy (Nginx) in front of Node
-- [ ] Keep dependencies updated
+You can override it in the browser console:
 
-## 🎨 UI/UX Features
+```js
+localStorage.setItem('techHQ_apiBase', 'http://localhost:5000/api');
+location.reload();
+```
 
-### Design System
-- Modern, minimalist tech aesthetic
-- Dual theme (dark/light) with system preference detection
-- Smooth animations and transitions
-- Accessible color contrast ratios
-- Responsive grid-based layout
+To clear a bad API override:
 
-### Navigation
-- Intuitive category filtering
-- Advanced search functionality
-- Trending section
-- Top contributors showcase
-- Related hackathons
+```js
+localStorage.removeItem('techHQ_apiBase');
+location.reload();
+```
 
-### Responsiveness
-- Desktop: 3-column layout (sidebar + feed + sidebar)
-- Tablet: 2-column layout (sidebar hidden)
-- Mobile: Single column layout
+## Admin Setup
 
-## 🚀 Deployment
+Create an admin account:
 
-### Backend Deployment
-- **Heroku**: `git push heroku main`
-- **Vercel**: `vercel`
-- **Railway**: Connect Git repo
-- **DigitalOcean**: Use Docker image
+```bash
+cd server
+npm run create-admin
+```
 
-### Frontend Deployment
-- **Vercel**: Drag & drop or `vercel --prod`
-- **Netlify**: Drag & drop
-- **GitHub Pages**: Push to `gh-pages`
-- **Any static host**: Serve the `client` folder
+Then open:
 
-See [SETUP_GUIDE.md](./SETUP_GUIDE.md#-deployment) for detailed deployment instructions.
+```text
+client/PAGES/admin.html
+```
 
-## 🛠️ Tech Stack
+Admin settings can update:
 
-### Backend
-- **Runtime**: Node.js 18+
-- **Framework**: Express.js 4.18
-- **Database**: MongoDB 7.0
-- **Authentication**: JWT + bcryptjs
-- **Validation**: express-validator
-- **Security**: Helmet, CORS, rate-limit
-- **Monitoring**: Morgan
+- Site name, tagline, and logo URL.
+- Homepage hero title, subtitle, background image, CTA labels, and CTA URL.
+- Homepage stat values.
+- Default SEO title and description.
+- Feature toggles.
 
-### Frontend
-- **HTML5** - Semantic markup
-- **CSS3** - Grid, Flexbox, CSS Variables
-- **JavaScript** - Vanilla (no frameworks)
-- **Canvas** - Animated particle effects
-- **Storage**: localStorage for auth tokens
+## Media And Uploads
 
-## 📊 Database Design
+The server exposes local development uploads at:
 
-### Models
-- **User** - Profiles, authentication, followers
-- **Post** - Articles, news, updates
-- **Comment** - Nested discussions
-- **Indexes** - Optimized queries for common searches
+```text
+http://localhost:5000/uploads/<file-name>
+```
 
-See [SETUP_GUIDE.md](./SETUP_GUIDE.md#-database-schema) for detailed schema.
+With no S3 bucket configured, admin uploads are stored locally and returned as `/uploads/...` keys.
 
-## 📝 Content Categories
+When the frontend is served from Live Server on port `5500`, do not use plain `/uploads/...` as a permanent image URL because that points to the frontend server. Use either:
 
-1. **Tech News** 📡 - Breaking technology updates
-2. **Scholarships** 🎓 - Educational opportunities
-3. **Hackathons** ⚡ - Competition events
-4. **Learning** 📚 - Tutorials and courses
-5. **Community** 💬 - User discussions
+```text
+http://localhost:5000/uploads/<file-name>
+```
 
-## 🎓 Learning & Development
+or upload/select the image from the admin settings panel so the app resolves it through the API.
 
-### For Frontend Development
-- No heavy framework dependencies
-- Clean, modular JavaScript structure
-- API service layer for all requests
-- State management system
-- Responsive CSS with mobile-first approach
+## API Overview
 
-### For Backend Development
-- RESTful API design patterns
-- Middleware architecture
-- MongoDB schema design
-- Authentication/authorization flows
-- Input validation patterns
+Base URL:
 
-## 🤝 Contributing
+```text
+http://localhost:5000/api
+```
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Important endpoints:
 
-## 📄 License
+- `POST /auth/register`
+- `POST /auth/login`
+- `POST /auth/admin/login`
+- `GET /auth/verify`
+- `GET /posts`
+- `POST /posts`
+- `GET /scholarships`
+- `POST /scholarships/:id/click`
+- `GET /hackathons`
+- `POST /hackathons/:id/click`
+- `GET /learning`
+- `GET /learning/roadmaps`
+- `GET /learning/challenges`
+- `GET /settings/public`
+- `POST /settings`
+- `GET /health`
 
-This project is licensed under the MIT License - see [LICENSE](./LICENSE) file for details.
+## CORS Notes
 
-## 🙏 Acknowledgments
+The backend allows common development origins including:
 
-- Inspired by tech communities across Africa
-- Built with modern web standards
-- Icons and emojis for visual clarity
-- Color scheme optimized for readability
+- `http://127.0.0.1:5500`
+- `http://localhost:5500`
+- `http://localhost:3000`
+- `http://127.0.0.1:3000`
+- `http://localhost:5000`
 
-## 📞 Support
+If login requests return `405 Method Not Allowed`, check that the browser is not posting to the static frontend server. In DevTools Network, the request URL should be:
 
-### Having Issues?
-1. Check [SETUP_GUIDE.md](./SETUP_GUIDE.md#-troubleshooting) for common issues
-2. Review server and browser console logs
-3. Verify your `.env` configuration
-4. Ensure MongoDB is running
+```text
+http://localhost:5000/api/auth/admin/login
+```
 
-### Need Help?
-- Browser DevTools Console - Check for client-side errors
-- Server Logs - Check terminal where server is running
-- Network Tab - Verify API calls and responses
+not:
 
-## 🗺️ Roadmap
+```text
+http://127.0.0.1:5500/api/auth/admin/login
+```
 
-- [ ] Mobile app (React Native)
-- [ ] Advanced email notifications
-- [ ] AI-powered post recommendations
-- [ ] Bookmark and reading list features
-- [ ] Direct messaging between users
-- [ ] Content moderation dashboard
-- [ ] Analytics and insights
-- [ ] Multi-language support
+## Testing
 
-## 📚 Additional Resources
+Run backend tests:
 
-- [Express.js Docs](https://expressjs.com/)
-- [MongoDB Guide](https://docs.mongodb.com/)
-- [JWT Explanation](https://jwt.io/)
-- [REST API Best Practices](https://restfulapi.net/)
+```bash
+cd server
+npm test -- --runInBand
+```
 
----
+Current coverage includes settings validation. More integration tests should be added for auth, posts, uploads, admin settings, and public listing endpoints.
 
-**Built with ❤️ for Africa's tech community**
+## Docker
 
-*TechHQ - Your Tech Headquarters, All in One Place*
-"# TechHQ" 
+Start MongoDB and the API:
+
+```bash
+docker-compose up --build
+```
+
+Services:
+
+- MongoDB: `localhost:27017`
+- API: `localhost:5000`
+
+The frontend is static and can be served separately from `client/`.
+
+## Production Checklist
+
+- Set a strong `JWT_SECRET`.
+- Use MongoDB Atlas or a managed MongoDB service.
+- Configure `ALLOWED_ORIGINS` to the production frontend domain only.
+- Enable HTTPS.
+- Configure S3 or another object storage provider for uploads.
+- Add monitoring and structured error logging.
+- Add database backups.
+- Move large inline page scripts into reusable modules.
+- Add CI for tests and linting.
+
+## Recommended Improvements
+
+- Convert the frontend to a component-based framework or a small build system to reduce duplicated inline code.
+- Add a shared design system for buttons, forms, cards, modals, badges, and tables.
+- Add server-side pagination controls to all admin tables.
+- Add image cropping, compression, and WebP conversion before upload.
+- Add public SEO routes or prerendered pages for scholarships, hackathons, and learning resources.
+- Add proper empty, loading, and error states across every page.
+- Add admin audit log views, not just audit log storage.
+- Add automated integration tests for login, admin login, uploads, settings, and listing CRUD.
+- Add role-based permissions for editors, moderators, and super admins.
+- Add sitemap, Open Graph images, canonical URLs, and structured metadata.
+
+## Troubleshooting
+
+Admin login returns 405:
+
+1. Hard refresh the browser.
+2. Run `localStorage.removeItem('techHQ_apiBase')` in DevTools.
+3. Confirm the request URL is `http://localhost:5000/api/auth/admin/login`.
+4. Restart the backend server.
+
+Hero image returns 404 from `127.0.0.1:5500/uploads/...`:
+
+Use `http://localhost:5000/uploads/...` or set the image through Admin > Settings > TechHQ Hero.
+
+API cannot connect:
+
+1. Confirm the backend is running on port `5000`.
+2. Visit `http://localhost:5000/api/health`.
+3. Confirm MongoDB is running and `MONGODB_URI` is correct.
+
+## License
+
+MIT.

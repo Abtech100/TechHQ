@@ -114,6 +114,8 @@ nav {
     <a class="nav-link" href="scholarships.html">Scholarships</a>
     <a class="nav-link" href="hackathons.html">Hackathons</a>
     <a class="nav-link active" href="learning.html">Learning</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="contact.html">Contact</a>
   </div>
 </nav>
 
@@ -489,8 +491,40 @@ function initMenuToggle(){
   const toggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('navmenu');
   if(!toggle||!navMenu) return;
-  toggle.addEventListener('click', ()=>navMenu.classList.toggle('open'));
-  window.addEventListener('resize', ()=>{ if(window.innerWidth > 768) navMenu.classList.remove('open'); });
+  const desktopQuery = window.matchMedia('(min-width: 1001px)');
+
+  function applyDesktopState(collapsed) {
+    document.body.classList.toggle('sidebar-collapsed', collapsed);
+    navMenu.classList.toggle('sidebar-collapsed', collapsed);
+    navMenu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.setAttribute('title', collapsed ? 'Open navigation' : 'Close navigation');
+  }
+
+  function syncMode() {
+    if (desktopQuery.matches) {
+      applyDesktopState(localStorage.getItem('techHQ-sidebar-collapsed') === 'true');
+    } else {
+      document.body.classList.remove('sidebar-collapsed');
+      navMenu.classList.remove('sidebar-collapsed', 'open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('title', 'Open navigation');
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    if (desktopQuery.matches) {
+      const collapsed = !document.body.classList.contains('sidebar-collapsed');
+      localStorage.setItem('techHQ-sidebar-collapsed', String(collapsed));
+      applyDesktopState(collapsed);
+      return;
+    }
+    const open = navMenu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  window.addEventListener('resize', syncMode);
+  syncMode();
 }
 
 // Restore saved preference

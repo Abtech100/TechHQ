@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -59,12 +59,23 @@
   <link rel="stylesheet" href="../css/styles.css">
   <base target="_blank">
 </head>
-<body>
+<body class="admin-page">
 
 <!-- ══════════════════════════════════════════════════════════
      LOGIN
 ══════════════════════════════════════════════════════════ -->
 <section id="login-view" class="login">
+  <header class="site-top-menu admin-auth-menu" aria-label="Primary site menu">
+    <a class="site-top-logo" href="TechHQ.html" target="_self">TECH<span>HQ</span></a>
+    <nav class="site-top-links" aria-label="Site sections">
+      <a href="TechHQ.html" target="_self">Home</a>
+      <a href="scholarships.html" target="_self">Scholarships</a>
+      <a href="hackathons.html" target="_self">Hackathons</a>
+      <a href="learning.html" target="_self">Learning</a>
+      <a href="about.html" target="_self">About</a>
+      <a href="contact.html" target="_self">Contact</a>
+    </nav>
+  </header>
   <div class="login-panel">
     <h1>TECH<span style="color:var(--red)">HQ</span> Admin</h1>
     <p>Sign in with an admin account and your authenticator code.</p>
@@ -88,6 +99,7 @@
     <div class="brand">TECH<span>HQ</span></div>
     <div class="nav">
       <button class="active" type="button" data-panel="overview-panel">Overview</button>
+      <button type="button" data-panel="analytics-panel">Analytics</button>
       <button type="button" data-panel="users-panel">Users</button>
       <button type="button" data-panel="posts-panel">Posts</button>
       <button type="button" data-panel="comments-panel">Comments</button>
@@ -131,6 +143,25 @@
       <div class="grid two">
         <div class="card"><div class="section-head"><h2>Most Viewed Right Now</h2></div><div class="list" id="top-posts-list"></div></div>
         <div class="card"><div class="section-head"><h2>Revenue</h2></div><div class="metric-value">$0</div><div class="sub">Paid plans and sponsorship tracking ready for future payment provider integration.</div></div>
+      </div>
+    </section>
+
+    <!-- ── ANALYTICS ── -->
+    <section id="analytics-panel" class="panel hidden">
+      <div class="section-head"><div><h2>Analytics Dashboard</h2><p>Traffic, clicks, content performance, and conversion signals from live platform data.</p></div><button class="btn" type="button" onclick="refreshAnalytics()">Refresh Analytics</button></div>
+      <div class="grid">
+        <div class="metric"><div class="metric-label">Total Views</div><div class="metric-value" id="analytics-views">0</div><div class="metric-change flat" id="analytics-avg-views">0 avg/post</div></div>
+        <div class="metric"><div class="metric-label">Outbound Clicks</div><div class="metric-value" id="analytics-clicks">0</div><div class="metric-change flat" id="analytics-click-rate">0% click rate</div></div>
+        <div class="metric"><div class="metric-label">Engagement Rate</div><div class="metric-value" id="analytics-engagement">0%</div><div class="metric-change flat" id="analytics-actions">0 actions</div></div>
+        <div class="metric"><div class="metric-label">Conversions</div><div class="metric-value" id="analytics-conversions">0%</div><div class="metric-change flat" id="analytics-inventory">0 active listings</div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="section-head"><h2>Top Content</h2></div><div class="list" id="analytics-top-posts"></div></div>
+        <div class="card"><div class="section-head"><h2>Category Performance</h2></div><div class="list" id="analytics-categories"></div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="section-head"><h2>Scholarship Clicks</h2></div><div class="list" id="analytics-scholarships"></div></div>
+        <div class="card"><div class="section-head"><h2>Hackathon Clicks</h2></div><div class="list" id="analytics-hackathons"></div></div>
       </div>
     </section>
 
@@ -351,6 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scholarships:[], hackathons:[],
     learning:[], roadmaps:[], challenges:[], userProgress:[],
     announcements:[], settings:{}, keywordFilters:[], pinnedTags:[],
+    analytics: null,
     userTotal: 0
   };
 
@@ -449,8 +481,17 @@ document.addEventListener('DOMContentLoaded', () => {
       loadScholarships(), loadHackathons(),
       loadLearning(), loadRoadmaps(), loadChallenges(), loadUserProgress(),
       loadReports(), loadAnnouncements(), loadSettings(),
+      loadAnalytics(),
     ]);
     renderEverything();
+  }
+
+  async function loadAnalytics() {
+    try {
+      const res = await api.request('/admin/analytics', { method:'GET' });
+      state.analytics = res.data || null;
+    } catch(e) { state.analytics = null; }
+    return state.analytics;
   }
 
   async function loadPosts() {
@@ -544,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderOverview(); renderUsers(); renderPosts(); renderComments();
     renderListings(); renderLearning(); renderRoadmaps(); renderChallenges();
     renderUserProgress(); renderTags(); renderReports(); renderAnnouncements();
-    populateSettings(); renderSettingsHelpers();
+    renderAnalytics(); populateSettings(); renderSettingsHelpers();
   }
 
   /* ── Overview ── */
@@ -570,6 +611,53 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#category-summary').innerHTML = catCounts.map(c => `<div><div class="list-item"><span>${c.cat}</span><strong>${fmt(c.count)}</strong></div><div class="bar"><span style="width:${(c.count/max)*100}%"></span></div></div>`).join('');
     $('#health-summary').innerHTML = `<div class="list-item"><span>Active users estimate</span><strong>${fmt(Math.max(1,Math.min(state.users.length,state.comments.length+state.posts.length)))}</strong></div><div class="list-item"><span>Published posts</span><strong>${fmt(state.posts.filter(p=>p.published!==false).length)}</strong></div><div class="list-item"><span>Archived posts</span><strong>${fmt(state.posts.filter(p=>p.published===false).length)}</strong></div>`;
     $('#top-posts-list').innerHTML = [...state.posts].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,6).map(p => `<div class="list-item"><div><div class="title">${esc(p.title)}</div><div class="sub">${esc(p.category)}</div></div><strong>${fmt(p.views)} views</strong></div>`).join('') || '<div class="sub">No posts yet.</div>';
+  }
+
+  function barItem(label, value, max, sub='') {
+    const width = max ? Math.max(4, (Number(value||0) / max) * 100) : 0;
+    return `<div><div class="list-item"><div><span>${esc(label)}</span>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div><strong>${fmt(value)}</strong></div><div class="bar"><span style="width:${width}%"></span></div></div>`;
+  }
+
+  function renderAnalytics() {
+    const a = state.analytics;
+    if (!a) {
+      ['analytics-top-posts','analytics-categories','analytics-scholarships','analytics-hackathons'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '<div class="sub">Analytics will appear after data loads.</div>';
+      });
+      return;
+    }
+
+    $('#analytics-views').textContent = fmt(a.traffic?.totalViews);
+    $('#analytics-avg-views').textContent = `${fmt(a.traffic?.averageViewsPerPost)} avg/post`;
+    $('#analytics-clicks').textContent = fmt(a.clicks?.outboundClicks);
+    $('#analytics-click-rate').textContent = `${a.conversions?.outboundClickRate || 0}% outbound click rate`;
+    $('#analytics-engagement').textContent = `${a.contentPerformance?.engagementRate || 0}%`;
+    $('#analytics-actions').textContent = `${fmt(a.contentPerformance?.engagementActions)} actions`;
+    $('#analytics-conversions').textContent = `${a.conversions?.outboundClickRate || 0}%`;
+    $('#analytics-inventory').textContent = `${fmt((a.conversions?.activeScholarships||0) + (a.conversions?.activeHackathons||0))} active listings`;
+
+    const topPosts = a.contentPerformance?.topPosts || [];
+    const maxViews = Math.max(1, ...topPosts.map(p => Number(p.views||0)));
+    $('#analytics-top-posts').innerHTML = topPosts.map(p => barItem(p.title, p.views, maxViews, `${p.category || 'post'} / ${fmt(p.likesCount)} likes / ${fmt(p.commentsCount)} comments`)).join('') || '<div class="sub">No post views yet.</div>';
+
+    const categories = a.contentPerformance?.categoryPerformance || [];
+    const maxCategoryViews = Math.max(1, ...categories.map(c => Number(c.views||0)));
+    $('#analytics-categories').innerHTML = categories.map(c => barItem(c._id || 'uncategorized', c.views, maxCategoryViews, `${fmt(c.posts)} posts / ${fmt(c.likes)} likes / ${fmt(c.comments)} comments`)).join('') || '<div class="sub">No category data yet.</div>';
+
+    const scholarships = a.topListings?.scholarships || [];
+    const maxScholarshipClicks = Math.max(1, ...scholarships.map(s => Number(s.clicks||0)));
+    $('#analytics-scholarships').innerHTML = scholarships.map(s => barItem(s.title, s.clicks, maxScholarshipClicks, `${s.org || 'Unknown org'} / ${s.status || 'status unknown'}`)).join('') || '<div class="sub">No scholarship clicks yet.</div>';
+
+    const hackathons = a.topListings?.hackathons || [];
+    const maxHackathonClicks = Math.max(1, ...hackathons.map(h => Number(h.clicks||0)));
+    $('#analytics-hackathons').innerHTML = hackathons.map(h => barItem(h.title, h.clicks, maxHackathonClicks, `${h.org || 'Unknown org'} / ${h.status || 'status unknown'}`)).join('') || '<div class="sub">No hackathon clicks yet.</div>';
+  }
+
+  async function refreshAnalytics() {
+    await loadAnalytics();
+    renderAnalytics();
+    toast('Analytics refreshed');
   }
 
   /* ── Users ── */
@@ -1306,7 +1394,7 @@ document.addEventListener('DOMContentLoaded', () => {
   saveAnnouncement, deleteAnnouncement, openAnnouncementEditor,
 
   // Settings
-  saveSettings, exportCsv,
+  saveSettings, exportCsv, refreshAnalytics,
 
   // Utilities
   backendTodo, closeModal, handleImageSelect, });
@@ -1315,3 +1403,4 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
+

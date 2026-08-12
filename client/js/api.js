@@ -1,4 +1,4 @@
-/**
+﻿/**
  * API Service Module
  * Centralized API calls for all frontend requests
  */
@@ -45,7 +45,11 @@ class ApiService {
 
       if (!response.ok) {
         const detail = data.message || data.error || response.statusText || 'Request failed';
-        throw new Error(`${detail}${response.status ? ` (${response.status})` : ''}`);
+        const err = new Error(`${detail}${response.status ? ` (${response.status})` : ''}`);
+        err.status = response.status;
+        // attach validation errors (if any) for callers to inspect
+        err.details = data.errors || data;
+        throw err;
       }
 
       return data;
@@ -95,7 +99,8 @@ class ApiService {
     const data = await response.json();
     if (!response.ok) throw new Error(data.message || data.error || 'Upload failed');
     this.lastUpload = data.file || data;
-    return data.key || data.url;
+    // Prefer returning a usable URL when available; fall back to key if not
+    return data.url || data.key || data;
   }
 
   async getSignedFileUrl(key) {
@@ -377,3 +382,6 @@ class ApiService {
 // Create global instance
 const api = new ApiService();
 window.api = api;
+
+
+

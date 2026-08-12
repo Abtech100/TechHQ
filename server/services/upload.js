@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const fs = require('fs/promises');
 const path = require('path');
 const multer = require('multer');
 const AWS = require('aws-sdk');
@@ -21,6 +22,7 @@ if (config.s3.endpoint) s3Config.endpoint = config.s3.endpoint;
 if (config.s3.forcePathStyle) s3Config.s3ForcePathStyle = true;
 
 const s3 = new AWS.S3(s3Config);
+const uploadRoot = path.resolve(process.cwd(), config.upload.dir || 'uploads');
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -44,6 +46,11 @@ function requireBucket() {
   }
 }
 
+function publicBaseUrl() {
+  const configured = config.apiUrl || `http://localhost:${config.port || 5000}/api`;
+  return String(configured).replace(/\/api\/?$/, '').replace(/\/+$/, '');
+}
+
 function sanitizeName(name = 'file') {
   const ext = path.extname(name).toLowerCase();
   const base = path.basename(name, ext)
@@ -60,6 +67,10 @@ function buildKey(file, folder = 'uploads') {
     .replace(/^\/+|\/+$/g, '');
   const id = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}`;
   return `${prefix}/${id}-${sanitizeName(file.originalname)}`;
+}
+
+function buildLocalName(file) {
+  return `${Date.now()}-${crypto.randomBytes(8).toString('hex')}-${sanitizeName(file.originalname)}`;
 }
 
 function isProbablyUrl(value) {
@@ -82,6 +93,12 @@ function normalizeKey(value) {
 }
 
 function getSignedReadUrl(key, expiresIn = Number(process.env.S3_SIGNED_URL_TTL_SECONDS) || 900) {
+  if (String(key || '').startsWith('/uploads/')) {
+    return `${publicBaseUrl()}${key}`;
+  }
+  if (!config.s3.bucket) {
+    return `${publicBaseUrl()}/uploads/${encodeURIComponent(path.basename(String(key || ''))).replace(/%2F/gi, '/')}`;
+  }
   requireBucket();
   const normalizedKey = normalizeKey(key);
   if (!normalizedKey) return '';
@@ -92,19 +109,46 @@ function getSignedReadUrl(key, expiresIn = Number(process.env.S3_SIGNED_URL_TTL_
   });
 }
 
+async function uploadFileLocally(buffer, filename, mimetype, folder = 'images') {
+  const file = { originalname: filename, mimetype };
+  const localName = buildLocalName(file);
+  const dir = path.join(uploadRoot, folder);
+  await fs.mkdir(dir, { recursive: true });
+  await fs.writeFile(path.join(dir, localName), buffer);
+
+  const key = `/uploads/${folder}/${localName}`;
+  return {
+    key,
+    url: `${publicBaseUrl()}${key}`,
+    bucket: 'local',
+    originalName: filename,
+    mimetype,
+    storage: 'local'
+  };
+}
+
 async function uploadFileToS3(buffer, filename, mimetype, folder = 'uploads') {
+  if (!config.s3.bucket) {
+    return uploadFileLocally(buffer, filename, mimetype, folder);
+  }
   requireBucket();
   const file = { originalname: filename, mimetype };
   const key = buildKey(file, folder);
 
-  await s3.putObject({
+  const putReq = s3.putObject({
     Bucket: config.s3.bucket,
     Key: key,
     Body: buffer,
     ContentType: mimetype,
     CacheControl: 'public, max-age=31536000, immutable',
     ServerSideEncryption: process.env.AWS_S3_SSE || undefined
-  }).promise();
+  });
+  // Support both AWS SDK v2 (request.promise()) and v3 / promise-returning APIs
+  if (typeof putReq.promise === 'function') {
+    await putReq.promise();
+  } else {
+    await putReq;
+  }
 
   return {
     key,
@@ -122,6 +166,11 @@ function signFileFields(doc, fields = ['image', 'coverImage', 'fileUrl']) {
   fields.forEach(field => {
     const value = target[field];
     if (!value) return;
+    if (String(value).startsWith('/uploads/')) {
+      target[`${field}Key`] = value;
+      target[field] = `${publicBaseUrl()}${value}`;
+      return;
+    }
     target[`${field}Key`] = isProbablyUrl(value) ? normalizeKey(value) || target[`${field}Key`] : value;
     target[field] = isProbablyUrl(value) ? value : getSignedReadUrl(value);
   });
