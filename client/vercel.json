@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/PAGES/TechHQ.html", "permanent": false },
+    { "source": "/about", "destination": "/PAGES/about.html", "permanent": false },
+    { "source": "/contact", "destination": "/PAGES/contact.html", "permanent": false },
+    { "source": "/scholarships", "destination": "/PAGES/scholarships.html", "permanent": false },
+    { "source": "/hackathons", "destination": "/PAGES/hackathons.html", "permanent": false },
+    { "source": "/learning", "destination": "/PAGES/learning.html", "permanent": false },
+    { "source": "/auth", "destination": "/PAGES/auth.html", "permanent": false },
+    { "source": "/admin", "destination": "/PAGES/admin.html", "permanent": false }
+  ]
+}
