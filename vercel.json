@@ -22,5 +22,11 @@
     { "source": "/learning", "destination": "/client/PAGES/learning.html", "permanent": false },
     { "source": "/auth", "destination": "/client/PAGES/auth.html", "permanent": false },
     { "source": "/admin", "destination": "/client/PAGES/admin.html", "permanent": false }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://techhq.onrender.com/api/:path*"
+    }
   ]
 }
