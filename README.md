@@ -1,312 +1,174 @@
 # TechHQ
 
-TechHQ is a full-stack tech community platform for news, scholarships, hackathons, learning resources, and community posts. The frontend is built with plain HTML, CSS, and JavaScript. The backend is an Express API backed by MongoDB.
+TechHQ is a full-stack technology community platform that helps users discover and share technology news, scholarships, hackathons, and learning opportunities.
 
-## Current App
+Users can create profiles, publish posts, comment, like content, follow contributors, report issues, and track learning progress. Administrators manage platform content, users, announcements, homepage settings, analytics, and moderation.
 
-The app is organized around five browser pages:
+## Key capabilities
 
-- `client/PAGES/TechHQ.html` - main feed and configurable homepage hero.
-- `client/PAGES/auth.html` - user login and registration.
-- `client/PAGES/admin.html` - admin dashboard for users, posts, listings, learning content, announcements, and settings.
-- `client/PAGES/scholarships.html` - scholarship and grant discovery.
-- `client/PAGES/hackathons.html` - hackathon discovery and registration links.
-- `client/PAGES/learning.html` - learning roadmaps, challenges, and resources.
+- Community posts with categories, tags, images, likes, views, comments, reports, and a 15-minute editing window.
+- Scholarship, grant, and hackathon discovery with deadlines, rewards, filters, and click tracking.
+- Learning resources, roadmaps, challenges, and user progress tracking.
+- User authentication with JWT sessions and protected profile operations.
+- MFA-protected administrator access and content management.
+- Homepage hero, calls to action, statistics, and SEO settings managed from the admin dashboard.
+- Secure image and document uploads with local development storage or Cloudflare R2 production storage.
+- Responsive, accessible frontend pages for desktop, tablet, and mobile layouts.
 
-The API lives in `server/` and exposes feature-based routes under `/api`.
+## Technology stack
 
-## Features
+### Frontend
 
-- User registration and login with JWT authentication.
-- Admin login with MFA support.
-- Posts, comments, likes, contributors, reports, and moderation tools.
-- Scholarships, hackathons, learning resources, roadmaps, and challenges.
-- Admin-editable homepage hero image, text, CTA labels, stats, and SEO defaults.
-- Image upload support through S3-compatible storage using AWS SDK for JavaScript v3.
-- CORS configured for common local frontend dev servers.
-- Public settings and listing cache for faster read-heavy pages.
-- Input validation, security headers, rate limiting, and audit logging for settings changes.
+- HTML5, CSS3, and browser JavaScript.
+- Feature-based client services and state modules.
+- Responsive shared navigation, accessibility helpers, and API integration.
 
-## Project Structure
+### Backend
+
+- Node.js and Express.
+- MongoDB with Mongoose.
+- JWT authentication and administrator MFA.
+- Express Validator, Helmet, CORS, compression, Morgan, and rate limiting.
+- AWS SDK for JavaScript v3 for Cloudflare R2 and S3-compatible storage.
+- Nodemailer for email workflows.
+
+## Project structure
 
 ```text
-ATECH NEWS HUB/
-  client/
-    PAGES/
-      TechHQ.html
-      admin.html
-      auth.html
-      scholarships.html
-      hackathons.html
-      learning.html
-    css/
-      styles.css
-      responsive.css
-    js/
-      api.js
-      config.js
-      dom.js
-      state.js
-      ui.js
-      particles.js
-  server/
-    features/
-      auth/
-      posts/
-      comments/
-      users/
-      scholarships/
-      hackathons/
-      Learning/
-      announcements/
-      reports/
-      settings/
-      admin/
-    middleware/
-    models/
-    scripts/
-    services/
-    uploads/
-    server.js
-    package.json
-  docker-compose.yml
-  PROJECT_SUMMARY.md
-  README.md
+.
+├── client/
+│   ├── PAGES/                 Website pages
+│   ├── css/                  Shared and responsive styles
+│   ├── js/                   API, navigation, UI, and accessibility code
+│   └── features/             Frontend feature services and state
+├── server/
+│   ├── features/             API routes and controllers
+│   ├── models/               Mongoose models
+│   ├── middleware/           Authentication and validation
+│   ├── services/             Uploads, email, caching, and configuration
+│   ├── scripts/              Operational scripts
+│   └── server.js             Express application entry point
+├── docker-compose.yml         Local MongoDB and API stack
+├── vercel.json                Static deployment configuration
+└── README.md
 ```
 
-## Requirements
+## Main pages
 
-- Node.js 20+ recommended (the production image uses Node.js 22).
-- npm 9+.
-- MongoDB local, Docker, or MongoDB Atlas.
-- Cloudflare R2 storage is optional in development and recommended for production. The API uses AWS SDK v3's S3-compatible client for uploads and signed read URLs. If `R2_BUCKET` is empty, uploads are saved locally under `server/uploads`.
+| Page | Location |
+| --- | --- |
+| Home feed | `client/PAGES/TechHQ.html` |
+| Authentication | `client/PAGES/auth.html` |
+| Admin dashboard | `client/PAGES/admin.html` |
+| Scholarships | `client/PAGES/scholarships.html` |
+| Hackathons | `client/PAGES/hackathons.html` |
+| Learning | `client/PAGES/learning.html` |
+| About | `client/PAGES/about.html` |
+| Contact | `client/PAGES/contact.html` |
 
-## Local Setup
+## Local development
 
-Install backend dependencies:
+Requirements: Node.js 20+, npm 9+, and MongoDB 7+ or MongoDB Atlas.
+
+Install and start the API:
 
 ```bash
 cd server
 npm install
+npm run dev
 ```
 
-For direct API development, copy `server/.env.example` to `server/.env`:
+Create `server/.env` with the required values:
 
 ```env
 NODE_ENV=development
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/techhq
-JWT_SECRET=replace-with-a-long-random-secret
-JWT_EXPIRY=30d
-CLIENT_URL=http://127.0.0.1:5500
-ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500,http://localhost:3000
-PASSWORD_RESET_URL=http://127.0.0.1:5500/client/PAGES/auth.html
+JWT_SECRET=use-a-long-random-secret
+CLIENT_URL=http://localhost:5500
+ALLOWED_ORIGINS=http://localhost:5500
+```
 
+Serve the frontend from `client/` using VS Code Live Server or another static server, then open:
+
+```text
+http://localhost:5500/PAGES/TechHQ.html
+```
+
+The API runs at `http://localhost:5000/api` during local development.
+
+## Storage and media
+
+Development uploads can be stored locally under `server/uploads`. Production deployments should use Cloudflare R2 or another private S3-compatible bucket.
+
+R2 configuration uses:
+
+```env
 STORAGE_PROVIDER=r2
-R2_BUCKET=
+R2_BUCKET=your-bucket-name
 R2_REGION=auto
-R2_ACCESS_KEY_ID=
-R2_SECRET_ACCESS_KEY=
+R2_ACCESS_KEY_ID=your-access-key
+R2_SECRET_ACCESS_KEY=your-secret-key
 R2_ENDPOINT=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
-R2_FORCE_PATH_STYLE=false
-R2_PUBLIC_URL_BASE=
-R2_KEY_PREFIX=uploads
 ```
 
-For R2, create an API token with Object Read & Write access limited to this bucket. Copy the complete access key and secret, set the endpoint to `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`, and keep the region as `auto`. Never expose these credentials in frontend code. The legacy `AWS_*` variables remain supported for other S3-compatible providers.
+The API uses signed read URLs for private objects. Storage credentials must remain server-side and must never be included in frontend code.
 
-Start the backend:
+## Administration
+
+Create an administrator from the `server/` directory:
 
 ```bash
-cd server
-npm run dev
-```
-
-Serve the frontend with Live Server or another static server. Common local URLs:
-
-```text
-http://127.0.0.1:5500/client/PAGES/TechHQ.html
-http://127.0.0.1:5500/client/PAGES/admin.html
-```
-
-The frontend API base defaults to:
-
-```text
-http://localhost:5000/api
-```
-
-You can override it in the browser console:
-
-```js
-localStorage.setItem('techHQ_apiBase', 'http://localhost:5000/api');
-location.reload();
-```
-
-To clear a bad API override:
-
-```js
-localStorage.removeItem('techHQ_apiBase');
-location.reload();
-```
-
-## Admin Setup
-
-Create an admin account:
-
-```bash
-cd server
 npm run create-admin
 ```
 
-Then open:
+The setup process enables MFA and prints the authenticator setup secret. Administrators use `client/PAGES/admin.html` to manage users, posts, listings, learning content, announcements, reports, analytics, uploads, and site settings.
 
-```text
-client/PAGES/admin.html
-```
+## API overview
 
-Admin settings can update:
+The backend exposes feature-based routes under `/api`:
 
-- Site name, tagline, and logo URL.
-- Homepage hero title, subtitle, background image, CTA labels, and CTA URL.
-- Homepage stat values.
-- Default SEO title and description.
-- Feature toggles.
+- `/auth` — registration, login, password recovery, and verification.
+- `/posts` — community posts, views, likes, and editing.
+- `/comments` — post comments and comment likes.
+- `/users` — profiles, contributors, follows, and administration.
+- `/scholarships` and `/hackathons` — listings and click tracking.
+- `/learning` — resources, roadmaps, challenges, and progress.
+- `/settings`, `/announcements`, `/reports`, `/contact`, and `/admin` — platform management features.
+- `/upload` and `/file` — authenticated media operations.
 
-## Media And Uploads
-
-The server exposes local development uploads at:
-
-```text
-http://localhost:5000/uploads/<file-name>
-```
-
-With no S3 bucket configured, admin uploads are stored locally and returned as `/uploads/...` keys.
-
-When the frontend is served from Live Server on port `5500`, do not use plain `/uploads/...` as a permanent image URL because that points to the frontend server. Use either:
-
-```text
-http://localhost:5000/uploads/<file-name>
-```
-
-or upload/select the image from the admin settings panel so the app resolves it through the API.
-
-## API Overview
-
-Base URL:
-
-```text
-http://localhost:5000/api
-```
-
-Important endpoints:
-
-- `POST /auth/register`
-- `POST /auth/login`
-- `POST /auth/admin/login`
-- `POST /auth/forgot-password`
-- `POST /auth/reset-password`
-- `POST /auth/change-password`
-- `GET /auth/verify`
-- `GET /posts`
-- `POST /posts`
-- `POST /comments`
-- `GET /comments/post/:postId`
-- `GET /scholarships`
-- `POST /scholarships/:id/click`
-- `GET /hackathons`
-- `POST /hackathons/:id/click`
-- `GET /learning`
-- `GET /learning/roadmaps`
-- `GET /learning/challenges`
-- `GET /settings/public`
-- `POST /settings`
-- `GET /health`
-- `GET /health/ready`
-
-## CORS Notes
-
-The backend allows common development origins including:
-
-- `http://127.0.0.1:5500`
-- `http://localhost:5500`
-- `http://localhost:3000`
-- `http://127.0.0.1:3000`
-- `http://localhost:5000`
-
-If login requests return `405 Method Not Allowed`, check that the browser is not posting to the static frontend server. In DevTools Network, the request URL should be:
-
-```text
-http://localhost:5000/api/auth/admin/login
-```
-
-not:
-
-```text
-http://127.0.0.1:5500/api/auth/admin/login
-```
+Health endpoints are available at `/api/health` and `/api/health/ready`.
 
 ## Testing
 
-Run backend tests:
+Run backend tests from `server/`:
 
 ```bash
-cd server
 npm test -- --runInBand
 ```
 
-Current coverage includes settings validation. More integration tests should be added for auth, posts, uploads, admin settings, and public listing endpoints.
+Database-dependent tests use `TEST_MONGODB_URI` and should run against a disposable test database.
 
-## Docker
+## Deployment
 
-Copy the root `.env.example` to `.env`, replace every placeholder, and keep that file out of version control. Compose uses the root environment file for MongoDB credentials and API configuration; do not use it as a replacement for `server/.env` when running the API directly.
+The frontend is a static site and can be hosted on Vercel or another static hosting provider. The API should be deployed separately on a Node.js-compatible platform or with `server/Dockerfile`.
 
-Start MongoDB and the API:
+Production requires:
+
+- Managed MongoDB with backups.
+- HTTPS and restricted `ALLOWED_ORIGINS`.
+- A strong `JWT_SECRET`.
+- Cloudflare R2 or durable object storage for uploads.
+- Production `CLIENT_URL`, `API_URL`, and `PASSWORD_RESET_URL` values.
+- SMTP configuration for password recovery and notification emails.
+- Monitoring, logging, rate-limit review, and credential rotation.
+
+Docker Compose can start MongoDB and the API together for local environments:
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
-
-Services:
-
-- MongoDB: `localhost:27017`
-- API: `localhost:5000`
-
-The frontend is static and can be served separately from `client/`.
-
-## Launch Checklist
-
-- Set a strong `JWT_SECRET`.
-- Use MongoDB Atlas or a managed MongoDB service.
-- Configure `ALLOWED_ORIGINS` to the production frontend domain only.
-- Enable HTTPS.
-- Configure S3 or another object storage provider for uploads.
-- Add monitoring, structured error logging, and alerting.
-- Add database backups.
-- Configure `PASSWORD_RESET_URL` to the deployed auth route.
-- Configure SMTP before enabling password recovery and contact notifications.
-- Configure S3-compatible storage for multi-instance deployments; local uploads are for development only.
-- Run the test suite with a disposable MongoDB instance and add CI coverage thresholds.
-- Replace placeholder branding, metadata, and domain values before publishing.
-
-## Troubleshooting
-
-Admin login returns 405:
-
-1. Hard refresh the browser.
-2. Run `localStorage.removeItem('techHQ_apiBase')` in DevTools.
-3. Confirm the request URL is `http://localhost:5000/api/auth/admin/login`.
-4. Restart the backend server.
-
-Hero image returns 404 from `127.0.0.1:5500/uploads/...`:
-
-Use `http://localhost:5000/uploads/...` or set the image through Admin > Settings > TechHQ Hero.
-
-API cannot connect:
-
-1. Confirm the backend is running on port `5000`.
-2. Visit `http://localhost:5000/api/health`.
-3. Confirm MongoDB is running and `MONGODB_URI` is correct.
 
 ## License
 
-MIT.
+This project is licensed under the MIT License.
