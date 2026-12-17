@@ -1977,6 +1977,8 @@ async function recordPostView(postId) {
     if (sourcePost) sourcePost.views = views;
     if (visiblePost && visiblePost !== sourcePost) visiblePost.views = views;
     renderFeed();
+    rebuildTrending();
+    renderTrending();
   } catch (error) {
     console.warn('Post view could not be recorded:', error);
   }
@@ -2132,6 +2134,17 @@ function renderCounts(){
     const el = document.getElementById('cnt-'+c);
     if(el) el.textContent = c==='all'?posts.length:posts.filter(p=>p.category===c).length;
   });
+}
+
+function pluralize(count, word){
+  return `${Number(count || 0).toLocaleString()} ${word}${Number(count) === 1 ? '' : 's'}`;
+}
+
+function rebuildTrending(){
+  TRENDING.splice(0, TRENDING.length, ...[...allPosts]
+    .sort((a,b)=>(Number(b.views||0) + Number(b.likes||0))-(Number(a.views||0) + Number(a.likes||0)))
+    .slice(0,5)
+    .map(p=>({title:p.title,meta:`${pluralize(p.views,'view')} • ${pluralize(p.likes,'like')}`})));
 }
 
 function renderTrending(){
@@ -2489,10 +2502,7 @@ async function initApp(){
       allPosts = fetchedPosts.map(normalizePost);
       posts=[...allPosts];
 
-      TRENDING.splice(0, TRENDING.length, ...[...allPosts]
-        .sort((a,b)=>(b.views + b.likes)-(a.views + a.likes))
-        .slice(0,5)
-        .map(p=>({title:p.title,meta:`${p.views.toLocaleString()} views • ${p.likes} likes`})));
+      rebuildTrending();
 
       TAGS.splice(0, TAGS.length, ...Array.from(new Set(allPosts.flatMap(p=>p.tags||[])))
         .slice(0,12)
