@@ -22,10 +22,10 @@
     "create-admin": "node scripts/create-admin.js"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1073.0",
-    "aws-sdk": "^1.18.0",
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "@aws-sdk/s3-request-presigner": "^3.1192.0",
     "bcryptjs": "^2.4.3",
-    "compression": "^1.7.4",
+    "compression": "^1.8.2",
     "cors": "^2.8.6",
     "dotenv": "^16.6.1",
     "express": "^4.18.2",
@@ -33,15 +33,21 @@
     "express-validator": "^7.0.0",
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.0",
-    "mongodb": "^7.2.0",
-    "mongoose": "^8.0.0",
-    "morgan": "^1.10.0",
-    "multer": "^2.2.0"
+    "mongoose": "^9.13.6",
+    "morgan": "^1.12.1",
+    "nodemailer": "^10.6.7",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "jest": "^25.0.0",
     "nodemon": "^3.0.2",
     "supertest": "^6.3.3"
+  },
+  "overrides": {
+    "body-parser": "1.20.9",
+    "proxy-addr": "2.0.8",
+    "qs": "6.17.2",
+    "semver": "7.8.6"
   },
   "jest": {
     "testEnvironment": "node",
@@ -55,7 +61,7 @@
     }
   },
   "engines": {
-    "node": ">=14.0.0",
+    "node": ">=20.0.0",
     "npm": ">=9.0.0"
   }
 }

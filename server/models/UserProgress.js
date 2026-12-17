@@ -10,4 +10,7 @@ const userProgressSchema = new mongoose.Schema({
   xpEarned: { type: Number, default: 0 }
 }, { timestamps: true });
 
+userProgressSchema.index({ user: 1, roadmapId: 1 }, { unique: true, sparse: true });
+userProgressSchema.index({ user: 1, challengeId: 1 }, { unique: true, sparse: true });
+
 module.exports = mongoose.model('UserProgress', userProgressSchema);

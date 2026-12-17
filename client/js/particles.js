@@ -10,6 +10,25 @@ class ParticleSystem {
 
     this.ctx = this.canvas.getContext('2d');
     this.particles = [];
+    this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.frameId = null;
+
+    const handleMotionChange = event => {
+      this.canvas.hidden = event.matches;
+      if (event.matches) {
+        if (this.frameId) cancelAnimationFrame(this.frameId);
+        this.frameId = null;
+      } else {
+        this.resizeCanvas();
+        this.initParticles();
+        this.animate();
+      }
+    };
+    if (this.motionQuery.addEventListener) this.motionQuery.addEventListener('change', handleMotionChange);
+    if (this.motionQuery.matches) {
+      this.canvas.hidden = true;
+      return;
+    }
 
     this.resizeCanvas();
     this.initParticles();
@@ -80,7 +99,7 @@ class ParticleSystem {
       if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
     });
 
-    requestAnimationFrame(this.animate);
+    this.frameId = requestAnimationFrame(this.animate);
   };
 }
 

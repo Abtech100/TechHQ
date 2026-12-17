@@ -22,7 +22,7 @@ The API lives in `server/` and exposes feature-based routes under `/api`.
 - Posts, comments, likes, contributors, reports, and moderation tools.
 - Scholarships, hackathons, learning resources, roadmaps, and challenges.
 - Admin-editable homepage hero image, text, CTA labels, stats, and SEO defaults.
-- Image upload support through S3-compatible storage.
+- Image upload support through S3-compatible storage using AWS SDK for JavaScript v3.
 - CORS configured for common local frontend dev servers.
 - Public settings and listing cache for faster read-heavy pages.
 - Input validation, security headers, rate limiting, and audit logging for settings changes.
@@ -76,10 +76,10 @@ ATECH NEWS HUB/
 
 ## Requirements
 
-- Node.js 18+ recommended.
+- Node.js 20+ recommended (the production image uses Node.js 22).
 - npm 9+.
 - MongoDB local, Docker, or MongoDB Atlas.
-- S3-compatible storage is optional in development. If `AWS_S3_BUCKET` is empty, uploads are saved locally under `server/uploads`.
+- Cloudflare R2 storage is optional in development and recommended for production. The API uses AWS SDK v3's S3-compatible client for uploads and signed read URLs. If `R2_BUCKET` is empty, uploads are saved locally under `server/uploads`.
 
 ## Local Setup
 
@@ -90,7 +90,7 @@ cd server
 npm install
 ```
 
-Create `server/.env`:
+For direct API development, copy `server/.env.example` to `server/.env`:
 
 ```env
 NODE_ENV=development
@@ -100,15 +100,20 @@ JWT_SECRET=replace-with-a-long-random-secret
 JWT_EXPIRY=30d
 CLIENT_URL=http://127.0.0.1:5500
 ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500,http://localhost:3000
+PASSWORD_RESET_URL=http://127.0.0.1:5500/client/PAGES/auth.html
 
-AWS_S3_BUCKET=
-AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_S3_ENDPOINT=
-AWS_S3_FORCE_PATH_STYLE=false
-AWS_S3_KEY_PREFIX=uploads
+STORAGE_PROVIDER=r2
+R2_BUCKET=
+R2_REGION=auto
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+R2_ENDPOINT=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+R2_FORCE_PATH_STYLE=false
+R2_PUBLIC_URL_BASE=
+R2_KEY_PREFIX=uploads
 ```
+
+For R2, create an API token with Object Read & Write access limited to this bucket. Copy the complete access key and secret, set the endpoint to `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`, and keep the region as `auto`. Never expose these credentials in frontend code. The legacy `AWS_*` variables remain supported for other S3-compatible providers.
 
 Start the backend:
 
@@ -198,9 +203,14 @@ Important endpoints:
 - `POST /auth/register`
 - `POST /auth/login`
 - `POST /auth/admin/login`
+- `POST /auth/forgot-password`
+- `POST /auth/reset-password`
+- `POST /auth/change-password`
 - `GET /auth/verify`
 - `GET /posts`
 - `POST /posts`
+- `POST /comments`
+- `GET /comments/post/:postId`
 - `GET /scholarships`
 - `POST /scholarships/:id/click`
 - `GET /hackathons`
@@ -211,6 +221,7 @@ Important endpoints:
 - `GET /settings/public`
 - `POST /settings`
 - `GET /health`
+- `GET /health/ready`
 
 ## CORS Notes
 
@@ -247,6 +258,8 @@ Current coverage includes settings validation. More integration tests should be 
 
 ## Docker
 
+Copy the root `.env.example` to `.env`, replace every placeholder, and keep that file out of version control. Compose uses the root environment file for MongoDB credentials and API configuration; do not use it as a replacement for `server/.env` when running the API directly.
+
 Start MongoDB and the API:
 
 ```bash
@@ -260,30 +273,20 @@ Services:
 
 The frontend is static and can be served separately from `client/`.
 
-## Production Checklist
+## Launch Checklist
 
 - Set a strong `JWT_SECRET`.
 - Use MongoDB Atlas or a managed MongoDB service.
 - Configure `ALLOWED_ORIGINS` to the production frontend domain only.
 - Enable HTTPS.
 - Configure S3 or another object storage provider for uploads.
-- Add monitoring and structured error logging.
+- Add monitoring, structured error logging, and alerting.
 - Add database backups.
-- Move large inline page scripts into reusable modules.
-- Add CI for tests and linting.
-
-## Recommended Improvements
-
-- Convert the frontend to a component-based framework or a small build system to reduce duplicated inline code.
-- Add a shared design system for buttons, forms, cards, modals, badges, and tables.
-- Add server-side pagination controls to all admin tables.
-- Add image cropping, compression, and WebP conversion before upload.
-- Add public SEO routes or prerendered pages for scholarships, hackathons, and learning resources.
-- Add proper empty, loading, and error states across every page.
-- Add admin audit log views, not just audit log storage.
-- Add automated integration tests for login, admin login, uploads, settings, and listing CRUD.
-- Add role-based permissions for editors, moderators, and super admins.
-- Add sitemap, Open Graph images, canonical URLs, and structured metadata.
+- Configure `PASSWORD_RESET_URL` to the deployed auth route.
+- Configure SMTP before enabling password recovery and contact notifications.
+- Configure S3-compatible storage for multi-instance deployments; local uploads are for development only.
+- Run the test suite with a disposable MongoDB instance and add CI coverage thresholds.
+- Replace placeholder branding, metadata, and domain values before publishing.
 
 ## Troubleshooting
 

@@ -1,4 +1,5 @@
 const store = new Map();
+const MAX_ENTRIES = 500;
 
 function get(key) {
   const item = store.get(key);
@@ -11,6 +12,9 @@ function get(key) {
 }
 
 function set(key, value, ttlMs = 60000) {
+  if (store.size >= MAX_ENTRIES && !store.has(key)) {
+    store.delete(store.keys().next().value);
+  }
   store.set(key, { value, expiresAt: Date.now() + ttlMs });
 }
 

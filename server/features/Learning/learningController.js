@@ -4,8 +4,26 @@ require('../../models/Challenge');
 const UserProgress = require('../../models/UserProgress');
 const mongoose = require('mongoose');
 const { signFileFields, signFileList } = require('../../services/upload');
+const { parsePagination, escapeRegex } = require('../../middleware/validation');
+const { publicErrorMessage } = require('../../utils/errors');
 
 const isObjectId = id => mongoose.Types.ObjectId.isValid(id);
+const editableFields = [
+  'title', 'description', 'provider', 'link', 'type', 'level', 'difficulty',
+  'category', 'estimatedWeeks', 'steps', 'xpReward', 'instructions', 'status',
+  'featured', 'tags', 'image'
+];
+
+function pickEditableFields(source = {}) {
+  return editableFields.reduce((result, field) => {
+    if (Object.prototype.hasOwnProperty.call(source, field)) result[field] = source[field];
+    return result;
+  }, {});
+}
+
+function publishedOrRequested(query, req, status) {
+  query.status = req.user?.role === 'admin' && status ? status : 'published';
+}
 
 exports.getResources = async (req, res) => {
   try {
@@ -14,31 +32,30 @@ exports.getResources = async (req, res) => {
 
     if (search) {
       query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } },
-        { provider: { $regex: search, $options: 'i' } }
+        { title: { $regex: escapeRegex(search), $options: 'i' } },
+        { description: { $regex: escapeRegex(search), $options: 'i' } },
+        { provider: { $regex: escapeRegex(search), $options: 'i' } }
       ];
     }
     if (type) query.type = type;
     else query.type = { $nin: ['roadmap', 'challenge'] };
     if (level) query.level = level;
-    if (status) query.status = status;
-    else query.status = 'published';
+    publishedOrRequested(query, req, status);
 
-    const skip = (page - 1) * limit;
+    const pagination = parsePagination({ page, limit });
     const resources = await Learning.find(query)
-      .skip(skip)
-      .limit(Number(limit))
+      .skip(pagination.skip)
+      .limit(pagination.limit)
       .sort({ featured: -1, createdAt: -1 });
 
     const total = await Learning.countDocuments(query);
 
     res.json({
-      data: { resources: signFileList(resources, ['image']) },
-      pagination: { page: Number(page), limit: Number(limit), total }
+      data: { resources: await signFileList(resources, ['image']) },
+      pagination: { page: pagination.page, limit: pagination.limit, total }
     });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -47,13 +64,16 @@ exports.getResource = async (req, res) => {
     if (!isObjectId(req.params.id)) {
       return res.status(400).json({ error: 'Invalid resource id' });
     }
-    const resource = await Learning.findById(req.params.id);
+    const resource = await Learning.findOne({
+      _id: req.params.id,
+      ...(req.user?.role === 'admin' ? {} : { status: 'published' })
+    });
     if (!resource) return res.status(404).json({ error: 'Not found' });
     resource.clicks += 1;
     await resource.save();
-    res.json({ data: signFileFields(resource, ['image']) });
+    res.json({ data: await signFileFields(resource, ['image']) });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -64,33 +84,32 @@ exports.getRoadmaps = async (req, res) => {
 
     if (search) {
       query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } }
+        { title: { $regex: escapeRegex(search), $options: 'i' } },
+        { description: { $regex: escapeRegex(search), $options: 'i' } }
       ];
     }
     if (difficulty) query.difficulty = difficulty;
-    if (status) query.status = status;
-    else query.status = 'published';
+    publishedOrRequested(query, req, status);
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const pagination = parsePagination({ page, limit }, { defaultLimit: 100 });
     const roadmaps = await Learning.find(query)
       .sort({ featured: -1, createdAt: -1 })
-      .skip(skip)
-      .limit(Number(limit));
+      .skip(pagination.skip)
+      .limit(pagination.limit);
 
     const total = await Learning.countDocuments(query);
-    res.json({ data: { roadmaps: signFileList(roadmaps, ['image']) }, pagination: { page: Number(page), limit: Number(limit), total } });
+    res.json({ data: { roadmaps: await signFileList(roadmaps, ['image']) }, pagination: { page: pagination.page, limit: pagination.limit, total } });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
 exports.createRoadmap = async (req, res) => {
   try {
-    const roadmap = await Learning.create({ ...req.body, type: 'roadmap', level: req.body.difficulty || 'beginner' });
-    res.status(201).json({ data: { roadmap: signFileFields(roadmap, ['image']) } });
+    const roadmap = await Learning.create({ ...pickEditableFields(req.body), type: 'roadmap', level: req.body.difficulty || 'beginner' });
+    res.status(201).json({ data: { roadmap: await signFileFields(roadmap, ['image']) } });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -99,13 +118,13 @@ exports.updateRoadmap = async (req, res) => {
     if (!isObjectId(req.params.id)) return res.status(400).json({ error: 'Invalid roadmap id' });
     const roadmap = await Learning.findOneAndUpdate(
       { _id: req.params.id, type: 'roadmap' },
-      { ...req.body, type: 'roadmap', updatedAt: new Date() },
+      { ...pickEditableFields(req.body), type: 'roadmap', updatedAt: new Date() },
       { new: true, runValidators: true }
     );
     if (!roadmap) return res.status(404).json({ error: 'Roadmap not found' });
-    res.json({ data: { roadmap: signFileFields(roadmap, ['image']) } });
+    res.json({ data: { roadmap: await signFileFields(roadmap, ['image']) } });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -116,7 +135,7 @@ exports.deleteRoadmap = async (req, res) => {
     if (!roadmap) return res.status(404).json({ error: 'Roadmap not found' });
     res.json({ message: 'Roadmap deleted' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -127,34 +146,33 @@ exports.getChallenges = async (req, res) => {
 
     if (search) {
       query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } }
+        { title: { $regex: escapeRegex(search), $options: 'i' } },
+        { description: { $regex: escapeRegex(search), $options: 'i' } }
       ];
     }
     if (difficulty) query.difficulty = difficulty;
     if (category) query.category = category;
-    if (status) query.status = status;
-    else query.status = 'published';
+    publishedOrRequested(query, req, status);
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const pagination = parsePagination({ page, limit }, { defaultLimit: 100 });
     const challenges = await Learning.find(query)
       .sort({ featured: -1, createdAt: -1 })
-      .skip(skip)
-      .limit(Number(limit));
+      .skip(pagination.skip)
+      .limit(pagination.limit);
 
     const total = await Learning.countDocuments(query);
-    res.json({ data: { challenges: signFileList(challenges, ['image']) }, pagination: { page: Number(page), limit: Number(limit), total } });
+    res.json({ data: { challenges: await signFileList(challenges, ['image']) }, pagination: { page: pagination.page, limit: pagination.limit, total } });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
 exports.createChallenge = async (req, res) => {
   try {
-    const challenge = await Learning.create({ ...req.body, type: 'challenge', level: req.body.difficulty || 'beginner' });
-    res.status(201).json({ data: { challenge: signFileFields(challenge, ['image']) } });
+    const challenge = await Learning.create({ ...pickEditableFields(req.body), type: 'challenge', level: req.body.difficulty || 'beginner' });
+    res.status(201).json({ data: { challenge: await signFileFields(challenge, ['image']) } });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -163,13 +181,13 @@ exports.updateChallenge = async (req, res) => {
     if (!isObjectId(req.params.id)) return res.status(400).json({ error: 'Invalid challenge id' });
     const challenge = await Learning.findOneAndUpdate(
       { _id: req.params.id, type: 'challenge' },
-      { ...req.body, type: 'challenge', updatedAt: new Date() },
+      { ...pickEditableFields(req.body), type: 'challenge', updatedAt: new Date() },
       { new: true, runValidators: true }
     );
     if (!challenge) return res.status(404).json({ error: 'Challenge not found' });
-    res.json({ data: { challenge: signFileFields(challenge, ['image']) } });
+    res.json({ data: { challenge: await signFileFields(challenge, ['image']) } });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -180,7 +198,7 @@ exports.deleteChallenge = async (req, res) => {
     if (!challenge) return res.status(404).json({ error: 'Challenge not found' });
     res.json({ message: 'Challenge deleted' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -192,14 +210,14 @@ exports.getUserProgress = async (req, res) => {
     if (contentType === 'roadmap') filter.roadmapId = { $ne: null };
     if (contentType === 'challenge') filter.challengeId = { $ne: null };
 
-    const skip = (Number(page) - 1) * Number(limit);
+    const pagination = parsePagination({ page, limit }, { defaultLimit: 100 });
     const rows = await UserProgress.find(filter)
       .populate('user', 'name username displayName email')
       .populate('roadmapId', 'title desc description topics steps')
       .populate('challengeId', 'title desc description testCases')
       .sort({ lastUpdated: -1, updatedAt: -1 })
-      .skip(skip)
-      .limit(Number(limit))
+      .skip(pagination.skip)
+      .limit(pagination.limit)
       .lean();
 
     const normalized = rows.map(row => {
@@ -240,19 +258,24 @@ exports.getUserProgress = async (req, res) => {
 
     res.json({
       data: { progress: normalized },
-      pagination: { page: Number(page), limit: Number(limit), total: normalized.length }
+      pagination: { page: pagination.page, limit: pagination.limit, total: normalized.length }
     });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
 exports.updateProgress = async (req, res) => {
   try {
     const { roadmapId, challengeId, progress = 0 } = req.body;
-    if (!roadmapId && !challengeId) {
-      return res.status(400).json({ error: 'roadmapId or challengeId is required' });
+    if ((roadmapId && challengeId) || (!roadmapId && !challengeId)) {
+      return res.status(400).json({ error: 'Exactly one roadmapId or challengeId is required' });
     }
+
+    const contentId = roadmapId || challengeId;
+    if (!isObjectId(contentId)) return res.status(400).json({ error: 'Invalid content id' });
+    const content = await Learning.findOne({ _id: contentId, type: roadmapId ? 'roadmap' : 'challenge', status: 'published' }).select('_id');
+    if (!content) return res.status(404).json({ error: 'Learning content not found' });
 
     const value = Math.max(0, Math.min(100, Number(progress) || 0));
     const filter = {
@@ -268,7 +291,7 @@ exports.updateProgress = async (req, res) => {
 
     res.json({ data: { progress: updated } });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -282,17 +305,17 @@ exports.deleteProgress = async (req, res) => {
     if (!deleted) return res.status(404).json({ error: 'Progress not found' });
     res.json({ message: 'Progress reset' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
 exports.createResource = async (req, res) => {
   try {
-    const resource = new Learning(req.body);
+    const resource = new Learning(pickEditableFields(req.body));
     await resource.save();
-    res.status(201).json({ data: signFileFields(resource, ['image']) });
+    res.status(201).json({ data: await signFileFields(resource, ['image']) });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -300,13 +323,13 @@ exports.updateResource = async (req, res) => {
   try {
     const resource = await Learning.findByIdAndUpdate(
       req.params.id,
-      { ...req.body, updatedAt: new Date() },
+      { ...pickEditableFields(req.body), updatedAt: new Date() },
       { new: true, runValidators: true }
     );
     if (!resource) return res.status(404).json({ error: 'Not found' });
-    res.json({ data: signFileFields(resource, ['image']) });
+    res.json({ data: await signFileFields(resource, ['image']) });
   } catch (error) {
-    res.status(400).json({ error: error.message });
+    res.status(400).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };
 
@@ -316,6 +339,6 @@ exports.deleteResource = async (req, res) => {
     if (!resource) return res.status(404).json({ error: 'Not found' });
     res.json({ message: 'Deleted' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: publicErrorMessage(error, 'Learning request failed') });
   }
 };

@@ -1,13 +1,25 @@
-/**
- * Authentication Controller
- * User registration, login, and token management
- * Location: server/features/auth/
- */
 const User = require('./auth.model');
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 const Admin = require("../../models/admin");
 const { AVATAR_COLORS, TOKEN_EXPIRY } = require('../shared/constants/constants');
 const { verifyTotp } = require('../../utils/mfa');
+const { signFileFields } = require('../../services/upload');
+const { sendPasswordReset } = require('../../services/email');
+const { publicErrorMessage } = require('../../utils/errors');
+
+async function publicUserProfile(user) {
+  return signFileFields(user.getPublicProfile(), ['avatar']);
+}
+
+async function privateUserProfile(user) {
+  return signFileFields(user.getPrivateProfile(), ['avatar']);
+}
+
+function getJwtSecret() {
+  if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET must be configured');
+  return process.env.JWT_SECRET;
+}
 
 // Generate JWT token
 const generateToken = (userId, role) => {
@@ -15,7 +27,7 @@ const generateToken = (userId, role) => {
     id: userId,
     role: role || 'user'
   };
-  return jwt.sign(payload, process.env.JWT_SECRET || 'your-secret-key', {
+  return jwt.sign(payload, getJwtSecret(), {
     expiresIn: process.env.JWT_EXPIRY || TOKEN_EXPIRY
   });
 };
@@ -26,43 +38,21 @@ exports.loginAdmin = async (req, res) => {
 
     const admin = await Admin.findOne({ email }).select('+password +mfaSecret');
 
-    if (!admin) {
-      return res.status(404).json({
-        message: "Admin not found"
-      });
-    }
+    if (!admin) return res.status(401).json({ status: 'error', message: 'Invalid credentials' });
 
-    let validPassword = await admin.matchPassword(password);
-
-    if (!validPassword && password === admin.password) {
-      if (!admin.mfaSecret) {
-        return res.status(403).json({
-          message: "MFA is not configured for this admin. Run npm run create-admin again."
-        });
-      }
-
-      validPassword = true;
-      admin.password = password;
-      await admin.save();
-    }
+    const validPassword = await admin.matchPassword(password);
 
     if (!validPassword) {
-      return res.status(400).json({
-        message: "Invalid credentials"
-      });
+      return res.status(401).json({ status: 'error', message: 'Invalid credentials' });
     }
 
     if (admin.mfaEnabled) {
       if (!admin.mfaSecret) {
-        return res.status(403).json({
-          message: "MFA is not configured for this admin. Run npm run create-admin again."
-        });
+        return res.status(401).json({ status: 'error', message: 'Invalid credentials' });
       }
 
       if (!verifyTotp(admin.mfaSecret, mfaCode)) {
-        return res.status(401).json({
-          message: "Invalid MFA code"
-        });
+        return res.status(401).json({ status: 'error', message: 'Invalid credentials' });
       }
     }
 
@@ -71,7 +61,7 @@ exports.loginAdmin = async (req, res) => {
         id: admin._id,
         role: admin.role
       },
-      process.env.JWT_SECRET || 'your-secret-key',
+      getJwtSecret(),
       { expiresIn: "7d" }
     );
 
@@ -90,7 +80,7 @@ exports.loginAdmin = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Admin login failed'
+      message: publicErrorMessage(error, 'Admin login failed')
     });
   }
 };
@@ -141,14 +131,14 @@ exports.register = async (req, res) => {
       status: 'success',
       message: 'User registered successfully',
       data: {
-        user: user.getPublicProfile(),
+        user: await privateUserProfile(user),
         token
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Registration failed'
+      message: publicErrorMessage(error, 'Registration failed')
     });
   }
 };
@@ -169,6 +159,10 @@ exports.login = async (req, res) => {
         status: 'error',
         message: 'Invalid email or password'
       });
+    }
+
+    if (user.status !== 'active') {
+      return res.status(401).json({ status: 'error', message: 'Invalid email or password' });
     }
 
     // Check password
@@ -199,14 +193,14 @@ exports.login = async (req, res) => {
       status: 'success',
       message: 'Login successful',
       data: {
-        user: user.getPublicProfile(),
+        user: await privateUserProfile(user),
         token
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Login failed'
+      message: publicErrorMessage(error, 'Login failed')
     });
   }
 };
@@ -229,13 +223,13 @@ exports.verifyToken = async (req, res) => {
     res.status(200).json({
       status: 'success',
       data: {
-        user: user.getPublicProfile()
+        user: await privateUserProfile(user)
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Verification failed'
+      message: publicErrorMessage(error, 'Verification failed')
     });
   }
 };
@@ -247,29 +241,61 @@ exports.verifyToken = async (req, res) => {
 exports.forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
-
     const user = await User.findOne({ email });
-
-    if (!user) {
-      return res.status(404).json({
-        status: 'error',
-        message: 'User not found'
-      });
+    if (user) {
+      const token = crypto.randomBytes(32).toString('hex');
+      user.passwordResetTokenHash = crypto.createHash('sha256').update(token).digest('hex');
+      user.passwordResetExpires = new Date(Date.now() + 60 * 60 * 1000);
+      await user.save();
+      try {
+        await sendPasswordReset(user.email, token);
+      } catch (emailError) {
+        console.error('Password reset email failed:', emailError.message);
+      }
     }
 
-    // In a real application, you would:
-    // 1. Generate a reset token
-    // 2. Send it via email
-    // 3. Save token hash to database with expiry
-
-    res.status(200).json({
+    res.status(202).json({
       status: 'success',
-      message: 'Password reset link sent to your email (feature in development)'
+      message: 'If an account exists for that email, a reset link will be sent shortly.'
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Password reset failed'
+      message: publicErrorMessage(error, 'Password reset failed')
     });
+  }
+};
+
+exports.resetPassword = async (req, res) => {
+  try {
+    const tokenHash = crypto.createHash('sha256').update(req.body.token).digest('hex');
+    const user = await User.findOne({
+      passwordResetTokenHash: tokenHash,
+      passwordResetExpires: { $gt: new Date() }
+    }).select('+password +passwordResetTokenHash +passwordResetExpires');
+
+    if (!user) return res.status(400).json({ status: 'error', message: 'Reset link is invalid or expired' });
+
+    user.password = req.body.password;
+    user.passwordResetTokenHash = undefined;
+    user.passwordResetExpires = undefined;
+    await user.save();
+    res.status(200).json({ status: 'success', message: 'Password reset successfully' });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: publicErrorMessage(error, 'Password reset failed') });
+  }
+};
+
+exports.changePassword = async (req, res) => {
+  try {
+    const user = await User.findById(req.userId).select('+password');
+    if (!user || !(await user.matchPassword(req.body.currentPassword))) {
+      return res.status(400).json({ status: 'error', message: 'Current password is incorrect' });
+    }
+    user.password = req.body.password;
+    await user.save();
+    res.status(200).json({ status: 'success', message: 'Password changed successfully' });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: publicErrorMessage(error, 'Password change failed') });
   }
 };

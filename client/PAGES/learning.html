@@ -71,7 +71,7 @@ nav {
 .tab-btn.active { background: var(--amber); color: #000; }
 
 /* CARDS */
-.roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr)); gap: 2rem; min-width: 0; }
 .roadmap-card {
   background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 28px;
   padding: 2.5rem; transition: 0.4s ease; cursor: pointer;
@@ -107,8 +107,9 @@ nav {
 </head>
 <body>
 
-<nav id="navmenu">
-  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span>HQ</span></div>
+<nav id="navmenu" aria-label="Primary navigation">
+  <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="Close navigation menu" aria-controls="navmenu" aria-expanded="false">☰</button>
+  <a class="logo" href="TechHQ.html" aria-label="TECHHQ home">TECH<span>HQ</span></a>
   <div class="nav-links">
     <a class="nav-link" href="TechHQ.html">Home Feed</a>
     <a class="nav-link" href="scholarships.html">Scholarships</a>
@@ -121,7 +122,7 @@ nav {
 
 <header class="topbar">
   <div class="topbar-left">
-    <button class="menu-btn" id="menu-toggle">☰</button>
+    <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu">☰</button>
     <div class="current-page">
       <span class="page-icon">📚</span>
       <h1 class="page-title">Learning</h1>
@@ -134,9 +135,10 @@ nav {
         <circle cx="11" cy="11" r="8"/>
         <path d="m21 21-4.35-4.35"/>
       </svg>
-      <input class="search-input" type="text" placeholder="Search learning paths..." oninput="filterLearning(this.value)">
+      <label class="sr-only" for="learning-search">Search learning paths</label>
+      <input class="search-input" id="learning-search" type="search" placeholder="Search learning paths..." oninput="filterLearning(this.value)" autocomplete="off">
     </div>
-    <button class="theme-btn" id="theme-btn">🌙</button>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -188,6 +190,8 @@ nav {
 // ==================== DATA & STATE ====================
 let ROADMAPS = [], CHALLENGES = [], RESOURCES = [];
 let userProgress = {};
+let learningQuery = '';
+let currentResourceFilter = 'all';
 
 // ==================== MONGODB INTEGRATION ====================
 async function initApp() {
@@ -218,33 +222,51 @@ async function loadLearningData() {
 
 function loadUserProgress() {
   const saved = localStorage.getItem('techHQ_user_progress');
-  userProgress = saved ? JSON.parse(saved) : {};
+  try {
+    userProgress = saved ? JSON.parse(saved) : {};
+  } catch (error) {
+    localStorage.removeItem('techHQ_user_progress');
+    userProgress = {};
+  }
+}
+
+function openExternal(url) {
+  const target = window.TechHQDom?.safeExternalUrl(url, '');
+  if (!target) {
+    showToast('This resource link is unavailable');
+    return;
+  }
+  window.open(target, '_blank', 'noopener,noreferrer');
 }
 
 function saveProgress(id, progress) {
   userProgress[id] = Math.min(100, progress);
   localStorage.setItem('techHQ_user_progress', JSON.stringify(userProgress));
   
-  // Optional backend sync
-  api.updateLearningProgress?.(id, progress).catch(() => {});
+  if (api.token) {
+    api.updateLearningProgress(id, progress).catch(() => {
+      showToast('Progress saved locally; sync will retry next time.', 'ℹ️');
+    });
+  }
 }
 
 // ==================== RENDER FUNCTIONS ====================
 function renderRoadmaps() {
   const container = document.getElementById('tab-roadmaps');
-  container.innerHTML = ROADMAPS.map(r => {
+  const filtered = ROADMAPS.filter(r => `${r.title || ''} ${r.desc || r.description || ''}`.toLowerCase().includes(learningQuery));
+  container.innerHTML = filtered.map(r => {
     const progress = userProgress[r._id || r.id] || r.progress || 0;
     return `
-      <div class="roadmap-card" onclick="updateRoadmapProgress('${r._id || r.id}')">
+      <div class="roadmap-card" data-roadmap-id="${esc(r._id || r.id)}">
         <div class="rm-icon">${r.icon || '📍'}</div>
         <div class="rm-title">${esc(r.title)}</div>
         <div class="rm-desc">${esc(r.desc || r.description)}</div>
         <div style="display:flex;justify-content:space-between;margin:1rem 0;font-size:0.85rem">
-          <span>${r.difficulty}</span><span>${r.weeks} weeks</span>
+          <span>${esc(r.difficulty || r.level || 'Beginner')}</span><span>${esc(r.weeks || r.estimatedWeeks || 0)} weeks</span>
         </div>
         <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${progress}%"></div></div>
         <div style="text-align:right;font-size:0.8rem;color:var(--amber)">${progress}% COMPLETE</div>
-        <button class="btn-start">${progress >= 100 ? '✅ MASTERED' : 'CONTINUE PATH'}</button>
+        <button class="btn-start" type="button">${progress >= 100 ? '✅ MASTERED' : 'CONTINUE PATH'}</button>
       </div>
     `;
   }).join('');
@@ -252,31 +274,39 @@ function renderRoadmaps() {
 
 function renderChallenges() {
   const container = document.getElementById('tab-challenges');
-  container.innerHTML = CHALLENGES.map(c => `
-    <div class="roadmap-card" onclick="startChallenge('${c._id || c.id}')">
+  const filtered = CHALLENGES.filter(c => `${c.title || ''} ${c.desc || c.description || ''}`.toLowerCase().includes(learningQuery));
+  container.innerHTML = filtered.map(c => `
+    <div class="roadmap-card" data-challenge-id="${esc(c._id || c.id)}">
       <div class="rm-icon">${c.solved ? '✅' : '⚔️'}</div>
       <div class="rm-title">${esc(c.title)}</div>
-      <div class="rm-desc">${esc(c.desc)}</div>
+      <div class="rm-desc">${esc(c.desc || c.description)}</div>
       <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center">
-        <span style="color:var(--green)">+${c.xp} XP</span>
-        <button class="btn-start" style="width:auto;padding:0.6rem 1.2rem">${c.solved ? 'SOLVED' : 'START CHALLENGE'}</button>
+        <span style="color:var(--green)">+${c.xp || c.xpReward || 0} XP</span>
+        <button class="btn-start" type="button" style="width:auto;padding:0.6rem 1.2rem">${c.solved ? 'SOLVED' : 'START CHALLENGE'}</button>
       </div>
     </div>
   `).join('');
 }
 
-function renderResources(filter = 'all') {
-  const filtered = filter === 'all' ? RESOURCES : RESOURCES.filter(r => r.type === filter);
+function renderResources(filter = currentResourceFilter) {
+  currentResourceFilter = filter;
+  const filtered = (filter === 'all' ? RESOURCES : RESOURCES.filter(r => r.type === filter))
+    .filter(r => `${r.title || ''} ${r.description || ''}`.toLowerCase().includes(learningQuery));
   const container = document.getElementById('res-cards-grid');
-  
-  container.innerHTML = filtered.map(r => `
-    <div class="res-card" onclick="window.open('${r.url}', '_blank')">
-      ${r.image || r.thumbnail ? `<img src="${r.image || r.thumbnail}" class="res-image" onerror="this.style.display='none'">` : ''}
+  const resourceMarkup = filtered.map(r => {
+    const imageUrl = window.TechHQDom?.safeMediaUrl(r.image || r.thumbnail, '');
+    return `
+    <div class="res-card" data-url="${esc(r.link || r.url || '')}">
+      ${imageUrl ? `<img src="${esc(imageUrl)}" class="res-image" alt="${esc(r.title)}" onerror="this.style.display='none'">` : ''}
       <div style="font-family:'Oxanium';font-size:1.25rem;font-weight:700;margin:1rem 0">${esc(r.title)}</div>
       <div style="color:var(--muted)">${r.duration || ''}</div>
-      <button class="btn-start" style="margin-top:1.5rem">START LESSON →</button>
+      <button class="btn-start" type="button" style="margin-top:1.5rem">START LESSON</button>
     </div>
-  `).join('');
+  `;
+  }).join('');
+
+  container.innerHTML = resourceMarkup;
+  container.querySelectorAll('[data-url]').forEach(card => card.addEventListener('click', () => openExternal(card.dataset.url)));
 }
 
 function renderAll() {
@@ -298,11 +328,14 @@ function startChallenge(id) {
   const challenge = CHALLENGES.find(c => (c._id || c.id) === id);
   if (!challenge || challenge.solved) return showToast('Challenge already solved!', '🏆');
   
-  const solution = prompt(`Challenge: ${challenge.title}\n\nSubmit your solution (or type anything to complete for demo):`);
+  if (!api.token) return showToast('Sign in to track challenge progress', 'ℹ️');
+  const solution = prompt(`Challenge: ${challenge.title}\n\nEnter a short note about your solution:`);
   if (solution) {
+    api.updateLearningProgress(null, 100, challenge._id || challenge.id).then(() => {
     challenge.solved = true;
-    showToast(`+${challenge.xp} XP Awarded!`, '🎉');
+    showToast(`+${challenge.xp || challenge.xpReward || 0} XP recorded!`, '🎉');
     renderChallenges();
+    }).catch(() => showToast('Your solution could not be saved. Please try again.', '⚠️'));
   }
 }
 
@@ -321,13 +354,37 @@ function switchTab(tab, el) {
 }
 
 function setResFilter(f, el) {
+  currentResourceFilter = f;
   document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   renderResources(f);
 }
 
 function filterLearning(query) {
-  console.log('Search query:', query); // Can be expanded later
+  learningQuery = String(query || '').trim().toLowerCase();
+  renderRoadmaps();
+  renderChallenges();
+  renderResources(currentResourceFilter);
+}
+
+function initLearningInteractions() {
+  document.getElementById('menu-toggle')?.setAttribute('aria-label', 'Toggle navigation menu');
+  document.getElementById('theme-btn')?.setAttribute('aria-label', 'Toggle theme');
+  document.getElementById('tab-roadmaps').addEventListener('click', event => {
+    const card = event.target.closest('[data-roadmap-id]');
+    if (card) updateRoadmapProgress(card.dataset.roadmapId);
+  });
+  document.getElementById('tab-challenges').addEventListener('click', event => {
+    const card = event.target.closest('[data-challenge-id]');
+    if (card) startChallenge(card.dataset.challengeId);
+  });
+  document.getElementById('res-cards-grid').addEventListener('keydown', event => {
+    if (!['Enter', ' '].includes(event.key)) return;
+    const card = event.target.closest('[data-url]');
+    if (!card) return;
+    event.preventDefault();
+    openExternal(card.dataset.url);
+  });
 }
 
 function showToast(msg, icon = '✅') {
@@ -465,85 +522,23 @@ async function submitNewLearningPost() {
   }
 }
 
-// ===== THEME TOGGLE =====
-function toggleTheme(){
-  const root=document.documentElement;
-  const isLight=root.getAttribute('data-theme')==='light';
-  root.setAttribute('data-theme',isLight?'dark':'light');
-  document.getElementById('theme-btn').textContent=isLight?'🌙':'☀️';
-  localStorage.setItem('techHQ-theme',isLight?'dark':'light');
-}
-window.toggleTheme = toggleTheme;
-
 function initTopbarActions(){
-  const themeBtn = document.getElementById('theme-btn');
   const postBtn = document.getElementById('post-btn');
   const searchInput = document.querySelector('.search-input');
   const logoutBtn = document.getElementById('logout-btn');
 
-  if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
   if(postBtn) postBtn.addEventListener('click', handlePostClick);
   if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
   if(logoutBtn) logoutBtn.addEventListener('click', logout);
 }
 
-function initMenuToggle(){
-  const toggle = document.getElementById('menu-toggle');
-  const navMenu = document.getElementById('navmenu');
-  if(!toggle||!navMenu) return;
-  const desktopQuery = window.matchMedia('(min-width: 1001px)');
-
-  function applyDesktopState(collapsed) {
-    document.body.classList.toggle('sidebar-collapsed', collapsed);
-    navMenu.classList.toggle('sidebar-collapsed', collapsed);
-    navMenu.classList.remove('open');
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-    toggle.setAttribute('title', collapsed ? 'Open navigation' : 'Close navigation');
-  }
-
-  function syncMode() {
-    if (desktopQuery.matches) {
-      applyDesktopState(localStorage.getItem('techHQ-sidebar-collapsed') === 'true');
-    } else {
-      document.body.classList.remove('sidebar-collapsed');
-      navMenu.classList.remove('sidebar-collapsed', 'open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('title', 'Open navigation');
-    }
-  }
-
-  toggle.addEventListener('click', () => {
-    if (desktopQuery.matches) {
-      const collapsed = !document.body.classList.contains('sidebar-collapsed');
-      localStorage.setItem('techHQ-sidebar-collapsed', String(collapsed));
-      applyDesktopState(collapsed);
-      return;
-    }
-    const open = navMenu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
-  window.addEventListener('resize', syncMode);
-  syncMode();
-}
-
-// Restore saved preference
-function loadSavedTheme() {
-  const savedTheme = localStorage.getItem('techHQ-theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  
-  const themeBtn = document.getElementById('theme-btn');
-  if (themeBtn) {
-    themeBtn.textContent = savedTheme === 'light' ? '☀️' : '🌙';
-  }
-}
-
 initTopbarActions();
-initMenuToggle();
-loadSavedTheme();
 initImageUpload();
 initViewModal();       
+initLearningInteractions();
 initApp();
 </script>
+<script src="../js/site-nav.js"></script>
+<script src="../js/accessibility.js"></script>
 </body>
 </html>

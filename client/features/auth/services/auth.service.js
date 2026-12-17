@@ -10,7 +10,7 @@ const { STORAGE_KEYS } = require('../../shared/constants/constants');
 class AuthService {
   constructor() {
     this.baseURL = API_CONFIG.baseURL;
-    this.token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+    this.token = sessionStorage.getItem(STORAGE_KEYS.TOKEN);
   }
 
   /**
@@ -64,13 +64,22 @@ class AuthService {
     });
   }
 
+  async resetPassword(token, password) {
+    return this._request('POST', API_CONFIG.endpoints.auth.resetPassword, { token, password });
+  }
+
+  async changePassword(currentPassword, password) {
+    return this._request('POST', API_CONFIG.endpoints.auth.changePassword, { currentPassword, password });
+  }
+
   /**
    * Set authentication token
    * @param {string} token - JWT token
    */
   setToken(token) {
     this.token = token;
-    localStorage.setItem(STORAGE_KEYS.TOKEN, token);
+    sessionStorage.setItem(STORAGE_KEYS.TOKEN, token);
+    localStorage.removeItem(STORAGE_KEYS.TOKEN);
   }
 
   /**
@@ -78,6 +87,7 @@ class AuthService {
    */
   clearToken() {
     this.token = null;
+    sessionStorage.removeItem(STORAGE_KEYS.TOKEN);
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
   }
 

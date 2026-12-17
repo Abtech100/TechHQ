@@ -95,7 +95,7 @@ nav {
 .filter-pill.active { color: var(--pink); border-color: rgba(255, 45, 120, 0.15); background: rgba(255, 45, 120, 0.03); }
 
 /* CARDS */
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 2rem; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 2rem; min-width: 0; }
 .hack-card {
   background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 28px;
   transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; position: relative; overflow: hidden; animation: fadeUp 0.6s ease both;
@@ -133,12 +133,12 @@ nav {
 }
 </style>
 <link rel="stylesheet" href="../css/styles.css">
-<base target="_parent">
 </head>
 <body>
 
-<nav id="navmenu">
-  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span>HQ</span></div>
+<nav id="navmenu" aria-label="Primary navigation">
+  <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="Close navigation menu" aria-controls="navmenu" aria-expanded="false">☰</button>
+  <a class="logo" href="TechHQ.html" aria-label="TECHHQ home">TECH<span>HQ</span></a>
   <div class="nav-links">
     <a class="nav-link" href="TechHQ.html">Home Feed</a>
     <a class="nav-link" href="scholarships.html">Scholarships</a>
@@ -152,7 +152,7 @@ nav {
 <header class="topbar">
   <!-- Left side: Page title + mobile menu -->
   <div class="topbar-left">
-    <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu">☰</button>
     <div class="current-page">
       <span class="page-icon">⚡</span>
       <h1 class="page-title">Hackathons</h1>
@@ -166,9 +166,10 @@ nav {
         <circle cx="11" cy="11" r="8"/>
         <path d="m21 21-4.35-4.35"/>
       </svg>
-      <input class="search-input" type="text" placeholder="Search hackathons, tracks...">
+      <label class="sr-only" for="hackathon-search">Search hackathons and tracks</label>
+      <input class="search-input" id="hackathon-search" type="search" placeholder="Search hackathons, tracks..." autocomplete="off">
     </div>
-    <button class="theme-btn" id="theme-btn" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
+    <button class="theme-btn" id="theme-btn" type="button" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -177,7 +178,7 @@ nav {
     <h1>Build, Compete, <span>Get Noticed</span></h1>
     <p>Explore online, hybrid, and in-person hackathons with clear deadlines, prize pools, tracks, and registration links.</p>
     <div class="hero-stats-row">
-      <div class="hstat"><div class="hstat-num pink" id="stat-active">0</div><div class="hstat-label">Active Ops</div></div>
+      <div class="hstat"><div class="hstat-num pink" id="stat-active">0</div><div class="hstat-label">Active events</div></div>
       <div class="hstat"><div class="hstat-num amber">$2.4M+</div><div class="hstat-label">Total Prizes</div></div>
       <div class="hstat"><div class="hstat-num green" id="stat-closing">0</div><div class="hstat-label">Ending Soon</div></div>
     </div>
@@ -210,8 +211,8 @@ nav {
     <div class="s-card">
       <div class="s-head">Participation Mode</div>
       <button class="filter-pill active" onclick="setMode('all',this)">All Modes</button>
-      <button class="filter-pill" onclick="setMode('online',this)">Online Ops</button>
-      <button class="filter-pill" onclick="setMode('in-person',this)">On-Site Ops</button>
+      <button class="filter-pill" type="button" onclick="setMode('online',this)">Online</button>
+      <button class="filter-pill" type="button" onclick="setMode('in-person',this)">In person</button>
     </div>
     <div class="s-card">
       <div class="s-head">Target Track</div>
@@ -250,7 +251,7 @@ nav {
         <input type="file" id="hackathon-image" accept="image/*" hidden>
         <div class="upload-area" id="upload-area">
           <span>📸 Drag & drop or click to upload banner (optional)</span>
-          <img id="image-preview" style="max-height: 200px; margin-top: 12px; border-radius: 12px; display: none; width: 100%; object-fit: cover;">
+          <img id="image-preview" alt="Selected hackathon image preview" style="max-height: 200px; margin-top: 12px; border-radius: 12px; display: none; width: 100%; object-fit: cover;">
         </div>
       </div>
 
@@ -267,6 +268,12 @@ nav {
         Submit Hackathon
       </button>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="hackathon-modal-title" aria-hidden="true">
+  <div class="modal-inner" tabindex="-1">
+    <div id="modal-content"></div>
   </div>
 </div>
 
@@ -311,10 +318,11 @@ function renderCards() {
     const deadline = new Date(h.deadline);
     const today = new Date();
     const daysLeft = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+    const imageUrl = window.TechHQDom?.safeMediaUrl(h.image, '');
 
     return `
-      <div class="hack-card ${h.featured ? 'featured' : ''}" style="animation-delay: ${i * 0.06}s" onclick="openModal('${h._id}')">
-        <div class="card-banner" style="background: ${h.image ? `url('${esc(h.image)}') center/cover` : (h.color || 'var(--panel-solid)')}">
+      <article class="hack-card ${h.featured ? 'featured' : ''}" style="animation-delay: ${i * 0.06}s" data-card-id="${esc(h._id)}">
+        <div class="card-banner" style="background: ${imageUrl ? `url('${esc(imageUrl)}') center/cover` : (h.color || 'var(--panel-solid)')}">
           ${h.image ? '' : (h.emoji || '⚡')}
         </div>
         <div class="card-body">
@@ -342,9 +350,10 @@ function renderCards() {
             <div class="progress-track"><div class="progress-fill" style="width: ${Math.max(10, Math.min(100, (daysLeft/30)*100))}%"></div></div>
           </div>
 
-          <button class="btn-register" onclick="event.stopPropagation(); registerNow('${h._id}', '${h.link}')">Register</button>
+          <button class="btn-register" type="button" onclick="event.stopPropagation(); registerNow('${h._id}')">Register</button>
+          <button class="cta-secondary" type="button" data-view-card="${esc(h._id)}">View details</button>
         </div>
-      </div>
+      </article>
     `;
   }).join('');
 }
@@ -412,7 +421,7 @@ function openModal(id) {
   $('#modal-content').innerHTML = `
     <div style="padding: 3rem">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem">
-        <h2 style="font-family:'Oxanium'; font-size: 2.2rem; margin: 0">${esc(h.title)}</h2>
+        <h2 id="hackathon-modal-title" style="font-family:'Oxanium'; font-size: 2.2rem; margin: 0">${esc(h.title)}</h2>
         <button onclick="closeModal()" style="background: none; border: none; color: var(--muted); font-size: 2.5rem; cursor: pointer;">×</button>
       </div>
       <div style="display: grid; gap: 2rem">
@@ -438,20 +447,52 @@ function openModal(id) {
         </div>
       </div>
       <div style="margin-top: 4rem; display: flex; gap: 1.5rem">
-        <button class="btn-register" style="flex: 2" onclick="registerNow('${h._id}', '${h.link}')">Open Registration</button>
-        <button class="cta-secondary" style="flex: 1; border-radius: 14px" onclick="closeModal()">Close</button>
+        <button class="btn-register" type="button" style="flex: 2" onclick="registerNow('${h._id}')">Open Registration</button>
+        <button class="cta-secondary" type="button" style="flex: 1; border-radius: 14px" onclick="closeModal()">Close</button>
       </div>
     </div>
   `;
   $('#modal-overlay').classList.add('open');
+  $('#modal-overlay').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  $('#modal-content').closest('.modal-inner')?.focus();
 }
 
-function closeModal() { $('#modal-overlay').classList.remove('open'); }
+function closeModal() {
+  $('#modal-overlay').classList.remove('open');
+  $('#modal-overlay').setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
 
-function registerNow(id, link) {
+function registerNow(id) {
+  const hackathon = allHackathons.find(item => item._id === id);
+  const target = window.TechHQDom?.safeExternalUrl(hackathon?.link, '');
   api.trackHackathonClick(id);
-  window.open(link, '_blank');
+  if (!target) {
+    showToast('Registration link is not available yet');
+    return;
+  }
+  window.open(target, '_blank', 'noopener,noreferrer');
   showToast('Opening registration page');
+}
+
+function initCardInteractions() {
+  const grid = $('#cards-grid');
+  grid.addEventListener('click', event => {
+    const viewButton = event.target.closest('[data-view-card]');
+    if (viewButton) {
+      openModal(viewButton.dataset.viewCard);
+      return;
+    }
+    const card = event.target.closest('[data-card-id]');
+    if (card && !event.target.closest('button, a')) openModal(card.dataset.cardId);
+  });
+  $('#modal-overlay').addEventListener('click', event => {
+    if (event.target === event.currentTarget) closeModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && $('#modal-overlay').classList.contains('open')) closeModal();
+  });
 }
 
 function showToast(msg, icon='⚡') {
@@ -581,84 +622,22 @@ async function submitNewHackathon() {
   }
 }
 
-// ===== THEME TOGGLE =====
-function toggleTheme(){
-  const root=document.documentElement;
-  const isLight=root.getAttribute('data-theme')==='light';
-  root.setAttribute('data-theme',isLight?'dark':'light');
-  document.getElementById('theme-btn').textContent=isLight?'🌙':'☀️';
-  localStorage.setItem('techHQ-theme',isLight?'dark':'light');
-}
-window.toggleTheme = toggleTheme;
-
 function initTopbarActions(){
-  const themeBtn = document.getElementById('theme-btn');
   const postBtn = document.getElementById('post-btn');
   const searchInput = document.querySelector('.search-input');
   const logoutBtn = document.getElementById('logout-btn');
 
-  if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
   if(postBtn) postBtn.addEventListener('click', handlePostClick);
   if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
   if(logoutBtn) logoutBtn.addEventListener('click', logout);
 }
 
-function initMenuToggle(){
-  const toggle = document.getElementById('menu-toggle');
-  const navMenu = document.getElementById('navmenu');
-  if(!toggle||!navMenu) return;
-  const desktopQuery = window.matchMedia('(min-width: 1001px)');
-
-  function applyDesktopState(collapsed) {
-    document.body.classList.toggle('sidebar-collapsed', collapsed);
-    navMenu.classList.toggle('sidebar-collapsed', collapsed);
-    navMenu.classList.remove('open');
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-    toggle.setAttribute('title', collapsed ? 'Open navigation' : 'Close navigation');
-  }
-
-  function syncMode() {
-    if (desktopQuery.matches) {
-      applyDesktopState(localStorage.getItem('techHQ-sidebar-collapsed') === 'true');
-    } else {
-      document.body.classList.remove('sidebar-collapsed');
-      navMenu.classList.remove('sidebar-collapsed', 'open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('title', 'Open navigation');
-    }
-  }
-
-  toggle.addEventListener('click', () => {
-    if (desktopQuery.matches) {
-      const collapsed = !document.body.classList.contains('sidebar-collapsed');
-      localStorage.setItem('techHQ-sidebar-collapsed', String(collapsed));
-      applyDesktopState(collapsed);
-      return;
-    }
-    const open = navMenu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
-  window.addEventListener('resize', syncMode);
-  syncMode();
-}
-
-// Restore saved preference
-function loadSavedTheme() {
-  const savedTheme = localStorage.getItem('techHQ-theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  
-  const themeBtn = document.getElementById('theme-btn');
-  if (themeBtn) {
-    themeBtn.textContent = savedTheme === 'light' ? '☀️' : '🌙';
-  }
-}
-
 initTopbarActions();
 initImageUpload();
-initMenuToggle();
-loadSavedTheme();
+initCardInteractions();
 initApp();
 </script>
+<script src="../js/site-nav.js"></script>
+<script src="../js/accessibility.js"></script>
 </body>
 </html>

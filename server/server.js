@@ -7,8 +7,20 @@ const morgan = require('morgan');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET must be configured in production');
+}
 const config = require('./services/config.js');
 const uploadRoutes = require('./services/upload.js');
+
+const isProduction = process.env.NODE_ENV === 'production';
+if (isProduction) {
+  const required = ['JWT_SECRET', 'MONGODB_URI', 'CLIENT_URL', 'ALLOWED_ORIGINS'];
+  const missing = required.filter(key => !process.env[key]?.trim());
+  if (missing.length) {
+    throw new Error(`Missing required production configuration: ${missing.join(', ')}`);
+  }
+}
 
 // routes
 const authRoutes = require('./features/auth/auth.routes');
@@ -22,53 +34,82 @@ const announcementRoutes = require('./features/announcements/announcements.route
 const settingRoutes = require('./features/settings/settings.routes');
 const adminRoutes = require('./features/admin/admin.routes');
 const learningRoutes = require('./features/Learning/learning.routes');  
+const contactRoutes = require('./features/contact/contact.routes');
 
 // Initialize app
 const app = express();
+app.set('trust proxy', isProduction ? 1 : false);
+app.disable('x-powered-by');
+app.locals.databaseReady = false;
 
 // ===== SECURITY MIDDLEWARE =====
 app.use(helmet({
-  crossOriginResourcePolicy: { policy: 'cross-origin' }
-})); // Secure HTTP headers
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  hsts: isProduction ? undefined : false
+}));
 app.use(compression()); // Gzip compression
-app.use(morgan('combined')); // Request logging
+app.use(morgan(isProduction ? 'combined' : 'dev'));
 
 // ===== RATE LIMITING =====
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit each IP to 100 requests per windowMs
+  windowMs: config.rateLimitWindowMs,
+  max: config.rateLimitMax,
   skip: req => req.method === 'OPTIONS',
-  message: 'Too many requests from this IP, please try again later.'
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { status: 'error', message: 'Too many requests from this IP, please try again later.' }
 });
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5, // Stricter limit for auth endpoints
   skipSuccessfulRequests: true,
+  skip: req => req.method === 'OPTIONS',
+  standardHeaders: true,
+  legacyHeaders: false
+});
+const actionLimiter = rateLimit({
+  windowMs: config.rateLimitWindowMs,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
   skip: req => req.method === 'OPTIONS'
+});
+const uploadLimiter = rateLimit({
+  windowMs: config.rateLimitWindowMs,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: req => req.method === 'OPTIONS',
+  message: { status: 'error', message: 'Too many uploads from this IP, please try again later.' }
 });
 
 // ===== BODY PARSING =====
-app.use(express.json({ limit: '10kb' }));
-app.use(express.urlencoded({ limit: '10kb', extended: true }));
+app.use(express.json({ limit: '10kb', strict: true }));
+app.use(express.urlencoded({ limit: '10kb', extended: false, parameterLimit: 50 }));
 app.use(express.static('public'));
-app.use('/uploads', express.static(path.resolve(process.cwd(), config.upload.dir)));
-app.use('/uploads', express.static(path.resolve(__dirname, config.upload.dir)));
+app.use('/uploads/images', express.static(path.resolve(process.cwd(), config.upload.dir, 'images')));
+app.use('/uploads/images', express.static(path.resolve(__dirname, config.upload.dir, 'images')));
+app.use('/uploads/hackathons', express.static(path.resolve(process.cwd(), config.upload.dir, 'hackathons')));
+app.use('/uploads/hackathons', express.static(path.resolve(__dirname, config.upload.dir, 'hackathons')));
 
 // ===== CORS CONFIGURATION =====
-const defaultAllowedOrigins = [
+const localOrigins = [
   'http://localhost:3000',
   'http://localhost:5000',
   'http://localhost:5500',
   'http://127.0.0.1:3000',
   'http://127.0.0.1:5000',
   'http://127.0.0.1:5500',
-  process.env.CLIENT_URL
-].filter(Boolean);
-const allowedOrigins = Array.from(new Set([...(config.allowedOrigins || []), ...defaultAllowedOrigins]));
+];
+const allowedOrigins = Array.from(new Set(isProduction
+  ? config.allowedOrigins
+  : [...config.allowedOrigins, ...localOrigins, process.env.CLIENT_URL].filter(Boolean)));
 const corsOptions = {
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    return callback(new Error(`CORS blocked origin: ${origin}`));
+    const error = new Error('Origin is not allowed by CORS policy');
+    error.status = 403;
+    return callback(error);
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
@@ -82,16 +123,26 @@ app.options('*', cors(corsOptions));
 
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
+app.use('/api/auth/admin/login', authLimiter);
+app.use('/api/auth/forgot-password', authLimiter);
 app.use('/api/', limiter);
+app.use('/api/upload', uploadLimiter);
+app.use('/api/file', uploadLimiter);
+app.use('/api/hackathons/upload', uploadLimiter);
+app.use('/api/comments', actionLimiter);
+app.use('/api/reports', actionLimiter);
+app.use('/api/contact', actionLimiter);
 
 // ===== DATABASE CONNECTION =====
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/techhq', {
+    const conn = await mongoose.connect(config.mongoUri, {
       retryWrites: true,
-      w: 'majority'
+      w: 'majority',
+      serverSelectionTimeoutMS: isProduction ? 10000 : 5000
     });
+    app.locals.databaseReady = true;
     console.log(`✓ MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`✗ Database connection failed: ${error.message}`);
@@ -117,6 +168,7 @@ app.use('/api/announcements', announcementRoutes);
 app.use('/api/settings', settingRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/learning', learningRoutes); 
+app.use('/api/contact', contactRoutes);
 
 // ===== HEALTH CHECK =====
 app.get('/api/health', (req, res) => {
@@ -124,14 +176,24 @@ app.get('/api/health', (req, res) => {
     status: 'OK',
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
-    environment: process.env.NODE_ENV || 'development'
+    ...(isProduction ? {} : { environment: process.env.NODE_ENV || 'development' })
+  });
+});
+
+app.get('/api/health/ready', (req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({
+    status: ready ? 'ready' : 'not_ready',
+    database: ready ? 'connected' : 'disconnected'
   });
 });
 
 // ===== ERROR HANDLING =====
 app.use((err, req, res, next) => {
   const status = err.status || err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
+  const message = process.env.NODE_ENV === 'production'
+    ? 'Internal Server Error'
+    : err.message || 'Internal Server Error';
   
   console.error(`Error: ${status} - ${message}`, err);
   

@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
   <title>Admin - Tech HQ</title>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{--bg:#080a10;--panel:#111722;--panel2:#151d2b;--line:#263346;--text:#e7edf7;--muted:#91a1b6;--low:#5d6b7e;--cyan:#00d7ff;--green:#00d084;--red:#ff476f;--amber:#ffb020;--violet:#9a7cff}
     body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Rajdhani,system-ui,sans-serif;line-height:1.45}
+    body.admin-page{padding:0}
     button,input,select,textarea{font:inherit}button{cursor:pointer}
     .hidden{display:none!important}.muted{color:var(--muted)}.mono{font-family:"IBM Plex Mono",monospace}.right{text-align:right}
-    .login{min-height:100vh;display:grid;place-items:center;padding:1rem}.login-panel{width:min(430px,100%);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:1.4rem}.login-panel h1{font-family:Oxanium,sans-serif;color:var(--cyan);margin-bottom:.25rem}.login-panel p{color:var(--muted);margin-bottom:1rem}
+    .login{min-height:100vh;display:grid;place-items:center;padding:1rem}.login-panel{width:min(430px,100%);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:1.4rem;box-shadow:0 24px 70px rgba(0,0,0,.28)}.login-panel h1{font-family:Oxanium,sans-serif;color:var(--cyan);margin-bottom:.25rem}.login-panel p{color:var(--muted);margin-bottom:1rem}.login-label{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
     .shell{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
     .side{border-right:1px solid var(--line);background:#0b1018;padding:1.1rem;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-family:Oxanium,sans-serif;font-size:1.35rem;font-weight:800;color:var(--cyan);letter-spacing:.05em;margin-bottom:1rem}.brand span{color:var(--red)}
     .nav{display:grid;gap:.35rem}.nav button,.link-btn{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;border-radius:8px;padding:.58rem .7rem;text-decoration:none}.nav button.active,.nav button:hover,.link-btn:hover{border-color:var(--line);background:var(--panel);color:var(--text)}
@@ -53,37 +55,29 @@
     .step-row{display:flex;gap:.4rem;align-items:center}
     .step-row input{flex:1}
     .step-row button{flex-shrink:0;padding:.42rem .6rem}
-    @media(max-width:1080px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto}.grid,.grid.three{grid-template-columns:repeat(2,1fr)}.toolbar{align-items:flex-start}.top{position:static}.input{min-width:180px}}
-    @media(max-width:640px){.main{padding:1rem}.top{margin:-1rem -1rem 1rem;padding:0 1rem;align-items:flex-start;flex-direction:column;justify-content:center}.grid,.grid.two,.grid.three{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.input,.select,.btn{width:100%;min-width:100%}.filters{width:100%}.actions{justify-content:flex-start}.list-item{flex-direction:column}.toast{left:.75rem;right:.75rem}}
+    body.admin-page #login-view.admin-login{padding-top:1rem}
+    @media(max-width:1080px){.shell{display:block}.side{position:sticky;top:0;z-index:20;height:auto;display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;border-right:none;border-bottom:1px solid var(--line);overflow-x:auto}.brand{margin:0;flex:0 0 auto}.nav{display:flex;gap:.35rem;flex:1;min-width:0;overflow-x:auto}.nav button{white-space:nowrap;flex:0 0 auto}.side-bottom{display:flex;gap:.45rem;margin:0 0 0 auto;flex:0 0 auto;white-space:nowrap}.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:flex-start}.top{position:static}.input{min-width:180px}}
+    @media(max-width:640px){.main{padding:1rem}.side{display:grid;gap:.7rem}.brand{width:100%}.nav{width:100%;flex-wrap:wrap;overflow:visible}.nav button{flex:1 1 auto}.side-bottom{width:100%;margin:0;display:grid;grid-template-columns:1fr 1fr}.top{margin:-1rem -1rem 1rem;padding:0 1rem;align-items:flex-start;flex-direction:column;justify-content:center}.grid,.grid.two,.grid.three{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.input,.select,.btn{width:100%;min-width:100%}.filters{width:100%}.actions{justify-content:flex-start}.list-item{flex-direction:column}.toast{left:.75rem;right:.75rem}}
   </style>
   <link rel="stylesheet" href="../css/styles.css">
-  <base target="_blank">
 </head>
 <body class="admin-page">
 
 <!-- ══════════════════════════════════════════════════════════
      LOGIN
 ══════════════════════════════════════════════════════════ -->
-<section id="login-view" class="login">
-  <header class="site-top-menu admin-auth-menu" aria-label="Primary site menu">
-    <a class="site-top-logo" href="TechHQ.html" target="_self">TECH<span>HQ</span></a>
-    <nav class="site-top-links" aria-label="Site sections">
-      <a href="TechHQ.html" target="_self">Home</a>
-      <a href="scholarships.html" target="_self">Scholarships</a>
-      <a href="hackathons.html" target="_self">Hackathons</a>
-      <a href="learning.html" target="_self">Learning</a>
-      <a href="about.html" target="_self">About</a>
-      <a href="contact.html" target="_self">Contact</a>
-    </nav>
-  </header>
+<section id="login-view" class="login admin-login">
   <div class="login-panel">
     <h1>TECH<span style="color:var(--red)">HQ</span> Admin</h1>
     <p>Sign in with an admin account and your authenticator code.</p>
-    <form id="admin-login" class="form">
-      <input class="input" id="admin-email" type="email" placeholder="admin@email.com" autocomplete="email" required>
-      <input class="input" id="admin-password" type="password" placeholder="Password" autocomplete="current-password" required>
-      <input class="input" id="admin-mfa-code" type="text" placeholder="6-digit MFA code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
-      <div class="msg" id="login-msg"></div>
+    <form id="admin-login" class="form" autocomplete="on">
+      <label class="login-label" for="admin-email">Email address</label>
+      <input class="input" id="admin-email" name="email" type="email" placeholder="admin@email.com" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+      <label class="login-label" for="admin-password">Password</label>
+      <input class="input" id="admin-password" name="password" type="password" placeholder="Password" autocomplete="current-password" maxlength="128" required>
+      <label class="login-label" for="admin-mfa-code">Authenticator code <span class="muted">(if enabled)</span></label>
+      <input class="input" id="admin-mfa-code" name="mfaCode" type="text" placeholder="6-digit MFA code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6">
+      <div class="msg" id="login-msg" role="alert" aria-live="polite"></div>
       <button class="btn primary" id="login-btn" type="submit">Sign In</button>
       <a class="link-btn" href="TechHQ.html">Back to site</a>
     </form>
@@ -200,7 +194,7 @@
       <div class="toolbar"><div class="filters"><input class="input" id="comment-search" type="search" placeholder="Search comments"><select class="select" id="comment-status"><option value="">Any status</option><option value="true">Approved</option><option value="false">Hidden</option></select></div><button class="btn" id="refresh-comments" type="button">Refresh Comments</button></div>
       <div class="grid two">
         <div class="table-wrap"><table><thead><tr><th>Comment</th><th>Post</th><th>Status</th><th class="right">Actions</th></tr></thead><tbody id="comments-body"></tbody></table></div>
-        <div class="card"><h2>Automatic Keyword Filters</h2><p class="sub">Comments containing these words can be auto-hidden after the backend filter worker is added.</p><div class="form" style="margin-top:.8rem"><textarea class="textarea" id="keyword-filters" placeholder="spamword, abusive phrase"></textarea><button class="btn primary" type="button" onclick="saveKeywordFilters()">Save Filters</button></div></div>
+        <div class="card"><h2>Automatic Keyword Filters</h2><p class="sub">New comments containing these terms are held for moderator review.</p><div class="form" style="margin-top:.8rem"><textarea class="textarea" id="keyword-filters" placeholder="spamword, abusive phrase"></textarea><button class="btn primary" type="button" onclick="saveKeywordFilters()">Save Filters</button></div></div>
       </div>
     </section>
 
@@ -300,7 +294,7 @@
 
     <!-- ── REPORTS ── -->
     <section id="reports-panel" class="panel hidden">
-      <div class="section-head"><div><h2>Reports & Flags Queue</h2><p>Action reported posts and comments, track repeat offenders, warn authors, or delete content.</p></div><button class="btn" type="button" onclick="createDemoReport()">Add Demo Report</button></div>
+      <div class="section-head"><div><h2>Reports & Flags Queue</h2><p>Review reported posts and comments, then dismiss or remove confirmed violations.</p></div></div>
       <div class="table-wrap"><table><thead><tr><th>Reported Content</th><th>Reason</th><th>Reporter</th><th>Offender</th><th class="right">Actions</th></tr></thead><tbody id="reports-body"></tbody></table></div>
     </section>
 
@@ -327,7 +321,7 @@
             <button class="btn primary" type="button" onclick="saveAnnouncement()">Schedule / Publish</button>
           </div>
         </div>
-        <div class="card"><h2>Newsletter Segment</h2><div class="form" style="margin-top:.8rem"><select class="select" id="newsletter-segment"><option>All users</option><option>Scholarship subscribers</option><option>Hackathon followers</option><option>Moderators only</option></select><textarea class="textarea" id="newsletter-copy" placeholder="Newsletter copy"></textarea><button class="btn warn" type="button" onclick="backendTodo('Email provider integration is required before sending newsletters.')">Prepare Newsletter</button></div></div>
+        <div class="card"><h2>Email newsletters</h2><p class="sub" style="margin-top:.8rem">Newsletter delivery is disabled until a production email provider and subscriber-consent workflow are configured. Password recovery and contact notifications use the server SMTP settings.</p><span class="badge warn" style="display:inline-flex;margin-top:1rem">Not configured</span></div>
       </div>
       <div class="table-wrap"><table><thead><tr><th>Announcement</th><th>Schedule</th><th>Status</th><th class="right">Actions</th></tr></thead><tbody id="announcements-body"></tbody></table></div>
     </section>
@@ -375,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const adminTokenKey = 'techHQ_admin_token';
   const adminUserKey  = 'techHQ_admin_user';
   // Set your backend base URL here (or in window.__TECHHQ_API__ before this script runs)
-  const API_BASE = window.__TECHHQ_API__ || window.TechHQConfig?.API_BASE || 'http://localhost:5000/api';
+  const API_BASE = window.__TECHHQ_API__ || window.TechHQConfig?.API_BASE || (/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ? 'http://localhost:5000/api' : '/api');
 
   const state = {
     posts:[], users:[], comments:[], reports:[],
@@ -393,7 +387,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const money = n => '$' + Number(n||0).toLocaleString();
   const toDate = v => v ? new Date(v).toLocaleDateString() : 'Unknown';
   const esc = v => String(v??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-  const uid = () => `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+  function getAdminSession(key) {
+    const activeValue = sessionStorage.getItem(key);
+    if (activeValue) return activeValue;
+    const legacyValue = localStorage.getItem(key);
+    if (legacyValue) {
+      sessionStorage.setItem(key, legacyValue);
+      localStorage.removeItem(key);
+    }
+    return legacyValue;
+  }
+
+  function setAdminSession(key, value) {
+    sessionStorage.setItem(key, value);
+    localStorage.removeItem(key);
+  }
+
+  function clearAdminSession() {
+    sessionStorage.removeItem(adminTokenKey);
+    sessionStorage.removeItem(adminUserKey);
+    localStorage.removeItem(adminTokenKey);
+    localStorage.removeItem(adminUserKey);
+  }
 
 
   const pendingUploads = {}; // fieldId → File object
@@ -439,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!file) return null;
     const formData = new FormData();
     formData.append('image', file);
-    const token = localStorage.getItem(adminTokenKey);
+    const token = getAdminSession(adminTokenKey);
     const res   = await fetch(`${API_BASE}/upload`, {
       method: 'POST',
       headers: token ? { 'Authorization': `Bearer ${token}` } : {},
@@ -456,18 +472,18 @@ document.addEventListener('DOMContentLoaded', () => {
   ══════════════════════════════════════════════════════════ */
   function saveLocal(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
   function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2600); }
-  function backendTodo(msg = 'This control is ready. Add the matching backend endpoint before enabling in production.') { toast(msg); }
   function setBusy(button, busy, label) { button.disabled = busy; button.textContent = busy ? 'Working…' : label; }
 
   /* ══════════════════════════════════════════════════════════
      AUTH / SESSION
   ══════════════════════════════════════════════════════════ */
   function showDashboard() {
-    const admin = JSON.parse(localStorage.getItem(adminUserKey) || '{}');
+    let admin = {};
+    try { admin = JSON.parse(getAdminSession(adminUserKey) || '{}'); } catch (error) { admin = {}; }
     $('#login-view').classList.add('hidden');
     $('#dashboard-view').classList.remove('hidden');
     $('#admin-meta').textContent = admin.email ? `${admin.name || 'Admin'} / ${admin.email}` : 'Admin session';
-    api.setToken(localStorage.getItem(adminTokenKey));
+    api.setToken(getAdminSession(adminTokenKey));
     loadAll();
   }
   function showLogin() { $('#login-view').classList.remove('hidden'); $('#dashboard-view').classList.add('hidden'); }
@@ -699,7 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!state.posts.length) { body.innerHTML = '<tr><td colspan="6">No posts found.</td></tr>'; return; }
     body.innerHTML = state.posts.map(p => {
       const a = typeof p.author === 'object' ? (p.author?.displayName||p.author?.name||'Unknown') : 'Unknown';
-      const cover = p.coverImage || p.image ? `<img src="${esc(p.coverImage||p.image)}" style="width:48px;height:34px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.75rem">No image</span>';
+      const cover = p.coverImage || p.image ? `<img src="${esc(p.coverImage||p.image)}" alt="${esc(p.title)} cover" style="width:48px;height:34px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.75rem">No image</span>';
       return `<tr>
         <td><input class="post-select" type="checkbox" value="${p._id}"></td>
         <td>${cover}<div class="title" style="margin-top:.3rem">${esc(p.title)}</div><div class="sub">${esc(a)} / ${toDate(p.createdAt)}</div></td>
@@ -719,7 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function postPayload(p, extra={}) { return {title:p.title,content:p.content||p.excerpt||p.title,category:p.category,tags:p.tags||[],featured:!!p.featured,published:p.published!==false,...extra}; }
   async function savePost(id, data) {
     if (id) { const p = state.posts.find(x=>x._id===id); await api.updatePost(id, postPayload(p, data)); }
-    else    { backendTodo('Editorial post creation needs an admin-author mapping endpoint.'); return; }
+    else { await api.createPost(postPayload(data, data)); }
     await loadPosts(); renderPosts(); renderOverview();
   }
   async function toggleFeatured(id)       { const p = state.posts.find(x=>x._id===id); try { await savePost(id,{featured:!p.featured}); toast('Featured updated'); } catch(e) { toast(e.message); } }
@@ -781,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderScholarships() {
     $('#scholarships-body').innerHTML = state.scholarships.map(s => {
-      const cover = s.image ? `<img src="${esc(s.image)}" style="width:52px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.72rem">—</span>';
+      const cover = s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)} image" style="width:52px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.72rem">—</span>';
       return `<tr>
         <td><div class="title">${esc(s.title)}</div><div class="sub">${esc(s.org||'')}</div></td>
         <td>${cover}</td>
@@ -800,7 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderHackathons() {
     $('#hackathons-body').innerHTML = state.hackathons.map(h => {
-      const cover = h.image ? `<img src="${esc(h.image)}" style="width:52px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.72rem">—</span>';
+      const cover = h.image ? `<img src="${esc(h.image)}" alt="${esc(h.title)} image" style="width:52px;height:36px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">` : '<span style="color:var(--low);font-size:.72rem">—</span>';
       return `<tr>
         <td><div class="title">${esc(h.title)}</div></td>
         <td>${cover}</td>
@@ -1153,34 +1169,16 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ══════════════════════════════════════════════════════════
      REPORTS
   ══════════════════════════════════════════════════════════ */
-  function renderReports() { $('#reports-body').innerHTML = state.reports.map(r => `<tr><td><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.type)} / ${esc(r.contentId)}</div></td><td>${esc(r.reason)}</td><td>${esc(r.reporter?.name||r.reporter?.displayName||'Unknown')}</td><td>${esc(r.offender?.name||r.offender?.displayName||'Author')}</td><td><div class="actions"><button class="btn good" onclick="dismissReport('${r._id}')">Dismiss</button><button class="btn warn" onclick="warnAuthor('${r._id}')">Warn</button><button class="btn danger" onclick="deleteReported('${r._id}')">Delete Content</button></div></td></tr>`).join('') || '<tr><td colspan="5">No reports in queue.</td></tr>'; }
+  function renderReports() { $('#reports-body').innerHTML = state.reports.map(r => `<tr><td><div class="title">${esc(r.title)}</div><div class="sub">${esc(r.type)} / ${esc(r.contentId)}</div></td><td>${esc(r.reason)}</td><td>${esc(r.reporter?.name||r.reporter?.displayName||'Unknown')}</td><td>${esc(r.offender?.name||r.offender?.displayName||'Author')}</td><td><div class="actions"><button class="btn good" onclick="dismissReport('${r._id}')">Dismiss</button><button class="btn danger" onclick="deleteReported('${r._id}')">Delete Content</button></div></td></tr>`).join('') || '<tr><td colspan="5">No reports in queue.</td></tr>'; }
   async function dismissReport(id)  { try { await api.updateReport(id,{status:'dismissed'}); await loadReports(); renderReports(); toast('Report dismissed'); } catch(e) { toast(e.message); } }
-  async function warnAuthor(id)     { toast('Author warning queued. Email service required to send.'); await dismissReport(id); }
   async function deleteReported(id) { const r = state.reports.find(x=>x._id===id); try { if (r.type==='post') await api.deletePost(r.contentId); if (r.type==='comment') await api.deleteComment(r.contentId); await api.deleteReport(id); await loadAll(); toast('Content deleted and report closed'); } catch(e) { toast(e.message); } }
-
-  /* ── createDemoReport (previously missing) ── */
-  function createDemoReport() {
-    state.reports.unshift({
-      _id:       uid(),
-      title:     'Demo: Suspicious post flagged for review',
-      type:      'post',
-      contentId: 'demo-id-' + uid(),
-      reason:    'Flagged as potential spam or misinformation',
-      status:    'pending',
-      reporter:  { name: 'Demo Reporter' },
-      offender:  { name: 'Demo Author'   },
-      createdAt: new Date().toISOString(),
-    });
-    renderReports();
-    toast('Demo report added to queue');
-  }
 
   /* ══════════════════════════════════════════════════════════
      ANNOUNCEMENTS
   ══════════════════════════════════════════════════════════ */
   function renderAnnouncements() {
     $('#announcements-body').innerHTML = state.announcements.map(a => `<tr>
-      <td><div class="title">${esc(a.title)}</div><div class="sub">${esc(a.body)}</div>${a.image?`<img src="${esc(a.image)}" style="width:80px;height:32px;object-fit:cover;border-radius:4px;margin-top:.35rem;border:1px solid var(--line)">`:''}</td>
+      <td><div class="title">${esc(a.title)}</div><div class="sub">${esc(a.body)}</div>${a.image?`<img src="${esc(a.image)}" alt="${esc(a.title)} image" style="width:80px;height:32px;object-fit:cover;border-radius:4px;margin-top:.35rem;border:1px solid var(--line)">`:''}</td>
       <td>${a.schedule ? new Date(a.schedule).toLocaleString() : 'Now'}</td>
       <td><span class="badge ${a.status==='published'?'good':a.status==='scheduled'?'warn':'muted'}">${esc(a.status)}</span></td>
       <td><div class="actions">
@@ -1295,7 +1293,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch(e) { toast(e.message); }
   }
   function renderSettingsHelpers() {
-    $('#server-log-list').innerHTML = ['API: ' + API_BASE, 'Database: MongoDB Atlas', 'Email provider: Mock (SendGrid ready)', 'Cloudinary: Configured in server/.env'].map(x => `<div class="list-item"><span>${esc(x)}</span></div>`).join('');
+    $('#server-log-list').innerHTML = ['API: ' + API_BASE, 'Database: Server-managed MongoDB', 'Email: Configure SMTP in server/.env', 'Uploads: Local storage or S3-compatible provider'].map(x => `<div class="list-item"><span>${esc(x)}</span></div>`).join('');
   }
   function exportCsv(type) { const rows = type==='users'?state.users:state.posts; const csv = rows.map(r => Object.values(r).map(v => `"${String(typeof v==='object'?JSON.stringify(v):v??'').replace(/"/g,'""')}"`).join(',')).join('\n'); const blob = new Blob([csv],{type:'text/csv'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `techhq-${type}.csv`; a.click(); URL.revokeObjectURL(a.href); }
 
@@ -1309,13 +1307,27 @@ document.addEventListener('DOMContentLoaded', () => {
      EVENT LISTENERS
   ══════════════════════════════════════════════════════════ */
   $('#admin-login').addEventListener('submit', async e => {
-    e.preventDefault(); const b = $('#login-btn'); $('#login-msg').textContent = ''; setBusy(b,true,'Sign In');
-    try { const res = await api.adminLogin($('#admin-email').value.trim(), $('#admin-password').value, $('#admin-mfa-code').value.trim()); localStorage.setItem(adminTokenKey, res.data.token); localStorage.setItem(adminUserKey, JSON.stringify(res.data.admin)); showDashboard(); }
-    catch(err) { $('#login-msg').textContent = err.message || 'Admin login failed'; }
+    e.preventDefault();
+    if (!e.currentTarget.reportValidity()) return;
+    const b = $('#login-btn'); $('#login-msg').textContent = ''; setBusy(b,true,'Sign In');
+    try {
+      const res = await api.adminLogin($('#admin-email').value.trim(), $('#admin-password').value, $('#admin-mfa-code').value.trim());
+      if (!res?.data?.token) throw new Error('Admin sign-in did not return a valid session.');
+      setAdminSession(adminTokenKey, res.data.token);
+      setAdminSession(adminUserKey, JSON.stringify(res.data.admin || {}));
+      showDashboard();
+    } catch(err) {
+      $('#admin-password').value = '';
+      $('#admin-mfa-code').value = '';
+      $('#login-msg').textContent = err.status === 429
+        ? 'Too many attempts. Please wait and try again later.'
+        : 'Admin sign-in failed. Check your credentials and authenticator code.';
+    }
     finally    { setBusy(b,false,'Sign In'); }
   });
 
-  $('#logout-btn').addEventListener('click', () => { localStorage.removeItem(adminTokenKey); localStorage.removeItem(adminUserKey); api.clearToken(); showLogin(); });
+  $('#logout-btn').addEventListener('click', () => { clearAdminSession(); api.clearToken(); showLogin(); });
+  window.addEventListener('techHQ:unauthorized', () => { clearAdminSession(); showLogin(); });
 
   $$('[data-panel]').forEach(btn => btn.addEventListener('click', () => {
     $$('[data-panel]').forEach(b => b.classList.remove('active')); btn.classList.add('active');
@@ -1354,8 +1366,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('ann-img-file')?.addEventListener('change', () => handleImageSelect('ann-img'));
 
   /* ── Boot ── */
-  if (localStorage.getItem(adminTokenKey)) showDashboard(); else showLogin();
-  // Paste this at the very bottom of DOMContentLoaded, just before the closing });
+  if (getAdminSession(adminTokenKey)) showDashboard(); else showLogin();
 
 // ── Expose all onclick-called functions to global scope ──────
   Object.assign(window, {
@@ -1388,7 +1399,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renameTagAcrossPosts, pinTag, deleteTag,
 
   // Reports
-  dismissReport, warnAuthor, deleteReported, createDemoReport,
+  dismissReport, deleteReported,
 
   // Announcements
   saveAnnouncement, deleteAnnouncement, openAnnouncementEditor,
@@ -1397,10 +1408,11 @@ document.addEventListener('DOMContentLoaded', () => {
   saveSettings, exportCsv, refreshAnalytics,
 
   // Utilities
-  backendTodo, closeModal, handleImageSelect, });
+  closeModal, handleImageSelect, });
 
 }); // end DOMContentLoaded
 </script>
+<script src="../js/accessibility.js"></script>
 </body>
 </html>
 

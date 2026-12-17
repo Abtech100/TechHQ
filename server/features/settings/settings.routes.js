@@ -4,7 +4,7 @@ const controller = require('./settings.controller');
 const { verifyToken, requireAdmin } = require('../../middleware/auth');
 
 router.get('/public', controller.getPublicSettings);
-router.get('/:key', controller.getSetting);
+router.get('/:key', verifyToken, requireAdmin, controller.getSetting);
 
 // Admin only routes
 router.get('/', verifyToken, requireAdmin, controller.getAllSettings);

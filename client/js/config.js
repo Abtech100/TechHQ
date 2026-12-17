@@ -1,19 +1,24 @@
 (function () {
-  // Default to local backend for development. Can be overridden by setting
-  // window.API_BASE before this script or storing 'techHQ_apiBase' in localStorage.
-  const DEFAULT_API_BASE = 'http://localhost:5000/api';
-  const storedApiBase = localStorage.getItem('techHQ_apiBase') || '';
-  const safeStoredApiBase = /:(3000|5173|5500)\/api\/?$/i.test(storedApiBase)
-    ? ''
-    : storedApiBase;
+  const isLocalDevelopment = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+  const DEFAULT_API_BASE = isLocalDevelopment ? 'http://localhost:5000/api' : '/api';
+  let storedBase = '';
+  try {
+    storedBase = isLocalDevelopment ? (localStorage.getItem('techHQ_apiBase') || '') : '';
+  } catch (error) {
+    storedBase = '';
+  }
+  const configuredBase = typeof window.API_BASE === 'string' ? window.API_BASE.trim() : storedBase.trim();
+  const normalizeBase = value => value.replace(/\/$/, '');
 
   window.TechHQConfig = {
-    API_BASE: window.API_BASE || safeStoredApiBase || DEFAULT_API_BASE,
+    API_BASE: normalizeBase(configuredBase || DEFAULT_API_BASE),
+    DEBUG: typeof window.TECHHQ_DEBUG === 'boolean' ? window.TECHHQ_DEBUG : isLocalDevelopment,
     FEATURES: {
       signedMediaUrls: true,
       s3PrivateUploads: true,
       userControlPanel: true
     },
+    CONTACT_EMAIL: typeof window.CONTACT_EMAIL === 'string' ? window.CONTACT_EMAIL.trim() : '',
     MEDIA_URL_TTL_SECONDS: 900
   };
 

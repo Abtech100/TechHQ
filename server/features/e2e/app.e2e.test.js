@@ -8,11 +8,16 @@ process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret-for-e2e';
 process.env.AWS_S3_BUCKET = process.env.AWS_S3_BUCKET || 'techhq-test-bucket';
 process.env.AWS_REGION = process.env.AWS_REGION || 'us-east-1';
 
-jest.mock('aws-sdk', () => ({
-  S3: jest.fn().mockImplementation(() => ({
-    putObject: jest.fn(() => ({ promise: jest.fn().mockResolvedValue({}) })),
-    getSignedUrl: jest.fn((operation, params) => `https://cdn.test/${params.Key}`)
-  }))
+jest.mock('@aws-sdk/client-s3', () => ({
+  S3Client: jest.fn().mockImplementation(() => ({
+    send: jest.fn().mockResolvedValue({})
+  })),
+  GetObjectCommand: jest.fn().mockImplementation(input => input),
+  PutObjectCommand: jest.fn().mockImplementation(input => input)
+}));
+
+jest.mock('@aws-sdk/s3-request-presigner', () => ({
+  getSignedUrl: jest.fn(async (client, command) => `https://cdn.test/${command.Key}`)
 }));
 
 const mongoose = require('mongoose');
@@ -135,13 +140,18 @@ describe('TechHQ end-to-end API flows', () => {
     const upload = await request(app)
       .post('/api/upload')
       .set('Authorization', `Bearer ${adminToken}`)
-      .attach('image', Buffer.from('fake image bytes'), {
-        filename: 'hero.webp',
-        contentType: 'image/webp'
+      .attach('image', Buffer.from([
+        0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+        0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+        0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+        0x08, 0x06, 0x00, 0x00, 0x00
+      ]), {
+        filename: 'hero.png',
+        contentType: 'image/png'
       })
       .expect(200);
 
-    expect(upload.body.key).toMatch(/images\/.*hero\.webp$/);
+    expect(upload.body.key).toMatch(/images\/.*hero\.png$/);
 
     await request(app)
       .post('/api/settings')
@@ -181,6 +191,29 @@ describe('TechHQ end-to-end API flows', () => {
 
     postId = createdPost.body.data.post._id;
 
+    const initialViews = createdPost.body.data.post.views || 0;
+    const viewedPost = await request(app)
+      .get(`/api/posts/${postId}`)
+      .expect(200);
+
+    expect(viewedPost.body.data.post.views).toBe(initialViews + 1);
+
+    const likedPost = await request(app)
+      .post(`/api/posts/${postId}/like`)
+      .set('Authorization', `Bearer ${userToken}`)
+      .expect(200);
+
+    expect(likedPost.body.data.liked).toBe(true);
+    expect(likedPost.body.data.likesCount).toBe(1);
+
+    const unlikedPost = await request(app)
+      .post(`/api/posts/${postId}/like`)
+      .set('Authorization', `Bearer ${userToken}`)
+      .expect(200);
+
+    expect(unlikedPost.body.data.liked).toBe(false);
+    expect(unlikedPost.body.data.likesCount).toBe(0);
+
     await request(app)
       .put(`/api/posts/${postId}`)
       .set('Authorization', `Bearer ${userToken}`)
@@ -199,6 +232,27 @@ describe('TechHQ end-to-end API flows', () => {
       .expect(201);
 
     expect(comment.body.data.comment.post).toBe(postId);
+
+    const publicComments = await request(app)
+      .get(`/api/comments/post/${postId}`)
+      .expect(200);
+
+    expect(publicComments.body.data.comments).toHaveLength(1);
+
+    const expiredPost = await Post.findById(postId);
+    expiredPost.createdAt = new Date(Date.now() - (15 * 60 * 1000) - 1000);
+    await expiredPost.save({ timestamps: false });
+
+    await request(app)
+      .put(`/api/posts/${postId}`)
+      .set('Authorization', `Bearer ${userToken}`)
+      .send({
+        title: 'Expired Edit Attempt',
+        content: 'This edit should be rejected after the allowed window.',
+        category: 'news',
+        tags: ['e2e']
+      })
+      .expect(403);
 
     const scholarship = await request(app)
       .post('/api/scholarships')

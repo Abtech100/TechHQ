@@ -9,6 +9,10 @@ const User = require('../auth/auth.model');
 const Comment = require('../comments/comments.model');
 const { signFileFields, signFileList } = require('../../services/upload');
 const cache = require('../../services/cache');
+const { parsePagination } = require('../../middleware/validation');
+const { publicErrorMessage } = require('../../utils/errors');
+
+const POST_EDIT_WINDOW_MS = 15 * 60 * 1000;
 
 function clearPostsCache() {
   cache.del('posts:public:');
@@ -23,7 +27,7 @@ exports.createPost = async (req, res) => {
     const { title, content, category, tags, sourceUrl, image, coverImage } = req.body;
     const excerpt = `${content.substring(0, 497).trim()}...`;
 
-    const post = new Post({
+  const post = new Post({
       title,
       content,
       excerpt,
@@ -44,18 +48,18 @@ exports.createPost = async (req, res) => {
     // Populate author details
     await post.populate({
       path: 'author',
-      select: 'name email avatar initials avatarColor isVerified'
+      select: 'name avatar initials avatarColor isVerified'
     });
 
     res.status(201).json({
       status: 'success',
       message: 'Post created successfully',
-      data: { post: signFileFields(post, ['image', 'coverImage']) }
+      data: { post: await signFileFields(post, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to create post'
+      message: publicErrorMessage(error, 'Failed to create post')
     });
   }
 };
@@ -92,28 +96,28 @@ exports.getPosts = async (req, res) => {
     if (sortBy === 'trending') sort = { views: -1, createdAt: -1 };
 
     // Pagination
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const pagination = parsePagination({ page, limit }, { defaultLimit: 10 });
 
     const posts = await Post.find(filter)
       .populate({
         path: 'author',
-        select: 'name email avatar initials avatarColor isVerified'
+        select: 'name avatar initials avatarColor isVerified'
       })
       .sort(sort)
-      .skip(skip)
-      .limit(parseInt(limit));
+      .skip(pagination.skip)
+      .limit(pagination.limit);
 
     const total = await Post.countDocuments(filter);
 
     const payload = {
       status: 'success',
       data: {
-        posts: signFileList(posts, ['image', 'coverImage']),
+        posts: await signFileList(posts, ['image', 'coverImage']),
         pagination: {
           total,
-          page: parseInt(page),
-          limit: parseInt(limit),
-          pages: Math.ceil(total / parseInt(limit))
+          page: pagination.page,
+          limit: pagination.limit,
+          pages: Math.ceil(total / pagination.limit)
         }
       }
     };
@@ -122,7 +126,7 @@ exports.getPosts = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch posts'
+      message: publicErrorMessage(error, 'Failed to fetch posts')
     });
   }
 };
@@ -136,11 +140,11 @@ exports.getPost = async (req, res) => {
     const post = await Post.findById(req.params.id)
       .populate({
         path: 'author',
-        select: 'name email avatar initials avatarColor isVerified'
+        select: 'name avatar initials avatarColor isVerified'
       })
       .populate({
         path: 'likes',
-        select: 'name email'
+        select: 'name'
       });
 
     if (!post) {
@@ -150,17 +154,34 @@ exports.getPost = async (req, res) => {
       });
     }
 
-    // Increment view count
-    await Post.findByIdAndUpdate(req.params.id, { $inc: { views: 1 } });
+    if (!post.published && req.user?.role !== 'admin') {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Post not found'
+      });
+    }
+
+    // Increment view count and return the updated document so clients can refresh immediately.
+    const updatedPost = await Post.findByIdAndUpdate(
+      req.params.id,
+      { $inc: { views: 1 } },
+      { new: true }
+    ).populate({
+      path: 'author',
+      select: 'name avatar initials avatarColor isVerified'
+    }).populate({
+      path: 'likes',
+      select: 'name'
+    });
 
     res.status(200).json({
       status: 'success',
-      data: { post: signFileFields(post, ['image', 'coverImage']) }
+      data: { post: await signFileFields(updatedPost, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch post'
+      message: publicErrorMessage(error, 'Failed to fetch post')
     });
   }
 };
@@ -180,16 +201,26 @@ exports.updatePost = async (req, res) => {
       });
     }
 
+    const isAdmin = req.user?.role === 'admin';
+    const isOwner = post.author.toString() === String(req.userId);
+
     // Check authorization
-    if (post.author.toString() !== req.userId && req.user.role !== 'admin') {
+    if (!isOwner && !isAdmin) {
       return res.status(403).json({
         status: 'error',
         message: 'Not authorized to update this post'
       });
     }
 
+    if (isOwner && !isAdmin && Date.now() - new Date(post.createdAt).getTime() >= POST_EDIT_WINDOW_MS) {
+      return res.status(403).json({
+        status: 'error',
+        message: 'Posts can only be edited within 15 minutes of publishing'
+      });
+    }
+
     // Update only allowed fields
-    const { title, content, category, tags, featured, published, image, coverImage } = req.body;
+    const { title, content, category, tags, sourceUrl, featured, published, image, coverImage } = req.body;
     if (title) post.title = title;
     if (content) {
       post.content = content;
@@ -197,6 +228,7 @@ exports.updatePost = async (req, res) => {
     }
     if (category) post.category = category;
     if (tags) post.tags = tags;
+    if (sourceUrl !== undefined) post.sourceUrl = sourceUrl || '';
     if (image !== undefined || coverImage !== undefined) {
       post.image = image || coverImage || '';
       post.coverImage = coverImage || image || '';
@@ -210,16 +242,20 @@ exports.updatePost = async (req, res) => {
 
     await post.save();
     clearPostsCache();
+    await post.populate({
+      path: 'author',
+      select: 'name avatar initials avatarColor isVerified'
+    });
 
     res.status(200).json({
       status: 'success',
       message: 'Post updated successfully',
-      data: { post: signFileFields(post, ['image', 'coverImage']) }
+      data: { post: await signFileFields(post, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to update post'
+      message: publicErrorMessage(error, 'Failed to update post')
     });
   }
 };
@@ -261,7 +297,7 @@ exports.deletePost = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to delete post'
+      message: publicErrorMessage(error, 'Failed to delete post')
     });
   }
 };
@@ -272,41 +308,39 @@ exports.deletePost = async (req, res) => {
  */
 exports.likePost = async (req, res) => {
   try {
-    const post = await Post.findById(req.params.id);
-
+    const existingPost = await Post.findById(req.params.id).select('published');
+    if (!existingPost || (!existingPost.published && req.user?.role !== 'admin')) {
+      return res.status(404).json({ status: 'error', message: 'Post not found' });
+    }
+    let post = await Post.findOneAndUpdate(
+      { _id: req.params.id, likes: req.userId },
+      { $pull: { likes: req.userId }, $inc: { likesCount: -1 } },
+      { new: true }
+    );
+    const userLiked = Boolean(post);
     if (!post) {
-      return res.status(404).json({
-        status: 'error',
-        message: 'Post not found'
-      });
+      post = await Post.findOneAndUpdate(
+        { _id: req.params.id, likes: { $ne: req.userId } },
+        { $addToSet: { likes: req.userId }, $inc: { likesCount: 1 } },
+        { new: true }
+      );
     }
+    if (!post) return res.status(404).json({ status: 'error', message: 'Post not found' });
 
-    const userLiked = post.likes.includes(req.userId);
-
-    if (userLiked) {
-      // Unlike
-      post.likes = post.likes.filter(id => id.toString() !== req.userId);
-      post.likesCount = Math.max(0, post.likesCount - 1);
-    } else {
-      // Like
-      post.likes.push(req.userId);
-      post.likesCount++;
-    }
-
-    await post.save();
+    clearPostsCache();
 
     res.status(200).json({
       status: 'success',
       message: userLiked ? 'Post unliked' : 'Post liked',
       data: {
-        likesCount: post.likesCount,
+        likesCount: Math.max(0, post.likesCount),
         liked: !userLiked
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to like post'
+      message: publicErrorMessage(error, 'Failed to like post')
     });
   }
 };
@@ -320,19 +354,19 @@ exports.getTrendingPosts = async (req, res) => {
     const posts = await Post.find({ published: true })
       .populate({
         path: 'author',
-        select: 'name email avatar initials avatarColor isVerified'
+        select: 'name avatar initials avatarColor isVerified'
       })
       .sort({ views: -1, likesCount: -1 })
       .limit(10);
 
     res.status(200).json({
       status: 'success',
-      data: { posts: signFileList(posts, ['image', 'coverImage']) }
+      data: { posts: await signFileList(posts, ['image', 'coverImage']) }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch trending posts'
+      message: publicErrorMessage(error, 'Failed to fetch trending posts')
     });
   }
 };

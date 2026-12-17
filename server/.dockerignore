@@ -1,0 +1,11 @@
+node_modules
+coverage
+uploads
+.env
+.env.*
+*.log
+test-shims
+features/e2e
+.git
+.gitignore
+Dockerfile

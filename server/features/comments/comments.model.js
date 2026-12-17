@@ -66,7 +66,7 @@ commentSchema.statics.getWithReplies = async function(postId) {
   })
     .populate({
       path: 'author',
-      select: 'name email avatar initials avatarColor isVerified'
+      select: 'name avatar initials avatarColor isVerified'
     })
     .populate({
       path: 'likes',
@@ -76,7 +76,7 @@ commentSchema.statics.getWithReplies = async function(postId) {
       path: 'parentComment',
       populate: {
         path: 'author',
-        select: 'name email avatar initials avatarColor'
+        select: 'name avatar initials avatarColor'
       }
     })
     .sort({ createdAt: -1 });

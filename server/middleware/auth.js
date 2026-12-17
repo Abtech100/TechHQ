@@ -3,12 +3,24 @@
  * JWT verification and user authorization
  */
 const jwt = require('jsonwebtoken');
+const User = require('../features/auth/auth.model');
+const Admin = require('../models/admin');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
+function getJwtSecret() {
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET must be configured');
+  }
+  return process.env.JWT_SECRET;
+}
+
+function extractBearerToken(req) {
+  const [scheme, token] = (req.headers.authorization || '').split(' ');
+  return scheme === 'Bearer' && token ? token : null;
+}
 
 // Verify JWT token
-const verifyToken = (req, res, next) => {
-  const token = req.headers.authorization?.split(' ')[1];
+const verifyToken = async (req, res, next) => {
+  const token = extractBearerToken(req);
   
   if (!token) {
     return res.status(401).json({
@@ -18,9 +30,19 @@ const verifyToken = (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, getJwtSecret());
+    const user = await User.findById(decoded.id).select('role status');
+    const admin = user ? null : await Admin.findById(decoded.id).select('role');
+
+    if (!user && !admin) {
+      return res.status(401).json({ status: 'error', message: 'Account no longer exists' });
+    }
+    if (user && user.status !== 'active') {
+      return res.status(403).json({ status: 'error', message: 'Account is not active' });
+    }
+
     req.userId = decoded.id;
-    req.user = decoded;
+    req.user = { id: decoded.id, role: user?.role || admin.role };
     next();
   } catch (error) {
     if (error.name === 'TokenExpiredError') {
@@ -37,14 +59,18 @@ const verifyToken = (req, res, next) => {
 };
 
 // Optional authentication - doesn't fail if no token
-const optionalAuth = (req, res, next) => {
-  const token = req.headers.authorization?.split(' ')[1];
+const optionalAuth = async (req, res, next) => {
+  const token = extractBearerToken(req);
   
   if (token) {
     try {
-      const decoded = jwt.verify(token, JWT_SECRET);
-      req.userId = decoded.id;
-      req.user = decoded;
+      const decoded = jwt.verify(token, getJwtSecret());
+      const user = await User.findById(decoded.id).select('role status');
+      const admin = user ? null : await Admin.findById(decoded.id).select('role');
+      if (user?.status === 'active' || admin) {
+        req.userId = decoded.id;
+        req.user = { id: decoded.id, role: user?.role || admin.role };
+      }
     } catch (error) {
       // Continue without auth if token is invalid
     }

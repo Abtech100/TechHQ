@@ -94,7 +94,7 @@ nav {
 .range-val { color: var(--green); font-family: 'IBM Plex Mono'; font-weight: 700; }
 
 /* CARDS GRID */
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 2rem; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 2rem; min-width: 0; }
 .sch-card {
   background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 28px;
   padding: 2rem; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; position: relative;
@@ -147,8 +147,9 @@ nav {
 </head>
 <body>
 
-<nav id="navmenu">
-  <div class="logo" onclick="location.href='TechHQ.html'">TECH<span>HQ</span></div>
+<nav id="navmenu" aria-label="Primary navigation">
+  <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="Close navigation menu" aria-controls="navmenu" aria-expanded="false">☰</button>
+  <a class="logo" href="TechHQ.html" aria-label="TECHHQ home">TECH<span>HQ</span></a>
   <div class="nav-links">
     <a class="nav-link" href="TechHQ.html">Home Feed</a>
     <a class="nav-link active" href="scholarships.html">Scholarships</a>
@@ -162,7 +163,7 @@ nav {
 <header class="topbar">
   <!-- Left side: Page title + mobile menu -->
   <div class="topbar-left">
-    <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+    <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu">☰</button>
     <div class="current-page">
       <span class="page-icon">👨‍🎓</span>
       <h1 class="page-title">Scholarships</h1>
@@ -171,8 +172,8 @@ nav {
 
   <!-- Right side: Actions -->
   <div class="topbar-actions">
-    <button class="btn-post" onclick="showToast('Alerts synced with your neural link','🔔')">🔔 GET ALERTS</button>
-    <button class="theme-btn" id="theme-btn" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
+    <button class="btn-post" type="button" onclick="showToast('Opportunity alerts are now enabled for this session','🔔')">🔔 GET ALERTS</button>
+    <button class="theme-btn" id="theme-btn" type="button" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -207,7 +208,8 @@ nav {
     <div class="s-card">
       <div class="s-head">Min Award</div>
       <div style="font-size:0.8rem; color:var(--muted)">THRESHOLD: <span class="range-val" id="range-display">$0</span></div>
-      <input class="range-input" type="range" min="0" max="50000" step="1000" value="0" oninput="setAmount(this.value)">
+      <label class="sr-only" for="amount-range">Minimum award amount</label>
+      <input class="range-input" id="amount-range" type="range" min="0" max="50000" step="1000" value="0" oninput="setAmount(this.value)">
     </div>
   </aside>
 
@@ -215,7 +217,8 @@ nav {
     <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
       <h2 style="font-family:'Oxanium'; font-size:1.8rem">Scholarship Opportunities</h2>
       <div class="search-wrap" style="width: 300px;">
-        <input class="input" type="text" placeholder="Search scholarships..." oninput="doSearch(this.value)" style="width: 100%; padding: 0.6rem 1rem;">
+        <label class="sr-only" for="scholarship-search">Search scholarships</label>
+        <input class="input" id="scholarship-search" type="search" placeholder="Search scholarships..." oninput="doSearch(this.value)" autocomplete="off" style="width: 100%; padding: 0.6rem 1rem;">
       </div>
     </div>
     <div class="cards-grid" id="cards-grid"></div>
@@ -223,8 +226,8 @@ nav {
 </div>
 
 <!-- MODAL -->
-<div class="modal-overlay" id="modal-overlay">
-  <div class="modal-inner">
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="scholarship-modal-title" aria-hidden="true">
+  <div class="modal-inner" tabindex="-1">
     <div id="modal-content"></div>
   </div>
 </div>
@@ -270,10 +273,11 @@ function renderCards() {
     const totalDays = 30; // Assuming 30 days for progress bar logic
     const daysLeft = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
     const progress = Math.max(0, Math.min(100, (daysLeft / totalDays) * 100));
+    const imageUrl = window.TechHQDom?.safeMediaUrl(s.image, '');
 
     return `
-      <div class="sch-card ${s.featured ? 'featured' : ''}" style="animation-delay: ${i * 0.05}s" onclick="openModal('${s._id}')">
-        ${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" style="width:100%;height:150px;object-fit:cover;border-radius:18px;margin-bottom:1.25rem;border:1px solid var(--line)" onerror="this.style.display='none'">` : ''}
+      <article class="sch-card ${s.featured ? 'featured' : ''}" style="animation-delay: ${i * 0.05}s" data-card-id="${esc(s._id)}">
+        ${imageUrl ? `<img src="${esc(imageUrl)}" alt="${esc(s.title)}" style="width:100%;height:150px;object-fit:cover;border-radius:18px;margin-bottom:1.25rem;border:1px solid var(--line)" onerror="this.style.display='none'">` : ''}
         <div class="card-top">
           <div class="org-logo">${s.logo || '🎓'}</div>
           <div style="display: flex; gap: 0.5rem">
@@ -303,9 +307,10 @@ function renderCards() {
           </div>
         </div>
         <div style="display: flex; gap: 1rem">
-          <button class="btn-apply" onclick="event.stopPropagation(); applyNow('${s._id}', '${s.link}')">Apply Now</button>
+          <button class="btn-apply" type="button" onclick="event.stopPropagation(); applyNow('${s._id}')">Apply Now</button>
+          <button class="cta-secondary" type="button" data-view-card="${esc(s._id)}">View details</button>
         </div>
-      </div>
+      </article>
     `;
   }).join('');
 }
@@ -350,7 +355,7 @@ function openModal(id) {
   $('#modal-content').innerHTML = `
     <div style="padding: 2.5rem">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem">
-        <h2 class="sch-title" style="font-size: 2rem; margin: 0">${esc(s.title)}</h2>
+        <h2 id="scholarship-modal-title" class="sch-title" style="font-size: 2rem; margin: 0">${esc(s.title)}</h2>
         <button onclick="closeModal()" style="background: none; border: none; color: var(--muted); font-size: 2rem; cursor: pointer;">×</button>
       </div>
       <div style="display: grid; gap: 1.5rem">
@@ -370,20 +375,52 @@ function openModal(id) {
         </div>
       </div>
       <div style="margin-top: 3rem; display: flex; gap: 1.5rem">
-        <button class="btn-apply" style="padding: 1.2rem" onclick="applyNow('${s._id}', '${s.link}')">Open Application Portal</button>
-        <button class="cta-secondary" style="border-radius: 12px" onclick="closeModal()">CLOSE</button>
+        <button class="btn-apply" type="button" style="padding: 1.2rem" onclick="applyNow('${s._id}')">Open Application Portal</button>
+        <button class="cta-secondary" type="button" style="border-radius: 12px" onclick="closeModal()">CLOSE</button>
       </div>
     </div>
   `;
   $('#modal-overlay').classList.add('open');
+  $('#modal-overlay').setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  $('#modal-content').closest('.modal-inner')?.focus();
 }
 
-function closeModal() { $('#modal-overlay').classList.remove('open'); }
+function closeModal() {
+  $('#modal-overlay').classList.remove('open');
+  $('#modal-overlay').setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+}
 
-function applyNow(id, link) {
+function applyNow(id) {
+  const scholarship = allScholarships.find(item => item._id === id);
+  const target = window.TechHQDom?.safeExternalUrl(scholarship?.link, '');
   api.trackScholarshipClick(id);
-  window.open(link, '_blank');
+  if (!target) {
+    showToast('Application link is not available yet');
+    return;
+  }
+  window.open(target, '_blank', 'noopener,noreferrer');
   showToast('Opening application portal');
+}
+
+function initCardInteractions() {
+  const grid = $('#cards-grid');
+  grid.addEventListener('click', event => {
+    const viewButton = event.target.closest('[data-view-card]');
+    if (viewButton) {
+      openModal(viewButton.dataset.viewCard);
+      return;
+    }
+    const card = event.target.closest('[data-card-id]');
+    if (card && !event.target.closest('button, a')) openModal(card.dataset.cardId);
+  });
+  $('#modal-overlay').addEventListener('click', event => {
+    if (event.target === event.currentTarget) closeModal();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && $('#modal-overlay').classList.contains('open')) closeModal();
+  });
 }
 
 function showToast(msg) {
@@ -510,83 +547,21 @@ async function submitNewScholarship() {
   }
 }
 
-// ===== THEME TOGGLE =====
-function toggleTheme(){
-  const root=document.documentElement;
-  const isLight=root.getAttribute('data-theme')==='light';
-  root.setAttribute('data-theme',isLight?'dark':'light');
-  document.getElementById('theme-btn').textContent=isLight?'🌙':'☀️';
-  localStorage.setItem('techHQ-theme',isLight?'dark':'light');
-}
-window.toggleTheme = toggleTheme;
-
 function initTopbarActions(){
-  const themeBtn = document.getElementById('theme-btn');
   const postBtn = document.getElementById('post-btn');
   const searchInput = document.querySelector('.search-input');
   const logoutBtn = document.getElementById('logout-btn');
 
-  if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
   if(postBtn) postBtn.addEventListener('click', handlePostClick);
   if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
   if(logoutBtn) logoutBtn.addEventListener('click', logout);
 }
 
-function initMenuToggle(){
-  const toggle = document.getElementById('menu-toggle');
-  const navMenu = document.getElementById('navmenu');
-  if(!toggle||!navMenu) return;
-  const desktopQuery = window.matchMedia('(min-width: 1001px)');
-
-  function applyDesktopState(collapsed) {
-    document.body.classList.toggle('sidebar-collapsed', collapsed);
-    navMenu.classList.toggle('sidebar-collapsed', collapsed);
-    navMenu.classList.remove('open');
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-    toggle.setAttribute('title', collapsed ? 'Open navigation' : 'Close navigation');
-  }
-
-  function syncMode() {
-    if (desktopQuery.matches) {
-      applyDesktopState(localStorage.getItem('techHQ-sidebar-collapsed') === 'true');
-    } else {
-      document.body.classList.remove('sidebar-collapsed');
-      navMenu.classList.remove('sidebar-collapsed', 'open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('title', 'Open navigation');
-    }
-  }
-
-  toggle.addEventListener('click', () => {
-    if (desktopQuery.matches) {
-      const collapsed = !document.body.classList.contains('sidebar-collapsed');
-      localStorage.setItem('techHQ-sidebar-collapsed', String(collapsed));
-      applyDesktopState(collapsed);
-      return;
-    }
-    const open = navMenu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
-  window.addEventListener('resize', syncMode);
-  syncMode();
-}
-
-// Restore saved preference
-function loadSavedTheme() {
-  const savedTheme = localStorage.getItem('techHQ-theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  
-  const themeBtn = document.getElementById('theme-btn');
-  if (themeBtn) {
-    themeBtn.textContent = savedTheme === 'light' ? '☀️' : '🌙';
-  }
-}
-
 initTopbarActions();
-initMenuToggle();
-loadSavedTheme();
+initCardInteractions();
 initApp();
 </script>
+<script src="../js/site-nav.js"></script>
+<script src="../js/accessibility.js"></script>
 </body>
 </html>

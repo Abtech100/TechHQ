@@ -15,6 +15,26 @@
     if (node) node.textContent = value == null ? '' : String(value);
   }
 
+  function safeExternalUrl(value, fallback = '') {
+    const raw = String(value || '').trim();
+    if (!raw) return fallback;
+    if (!/^https?:\/\//i.test(raw)) return fallback;
+    try {
+      const url = new URL(raw);
+      return ['http:', 'https:'].includes(url.protocol) ? url.href : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function safeMediaUrl(value, fallback = '') {
+    const raw = String(value || '').trim();
+    if (!raw) return fallback;
+    if (/^https?:\/\//i.test(raw)) return safeExternalUrl(raw, fallback);
+    if (/^\/(?!\/)/.test(raw) || /^data:image\/(?:png|jpe?g|gif|webp|avif);base64,/i.test(raw)) return raw;
+    return fallback;
+  }
+
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     Object.entries(attrs).forEach(([key, value]) => {
@@ -30,6 +50,6 @@
     return node;
   }
 
-  window.TechHQDom = { escapeHtml, setText, el };
+  window.TechHQDom = { escapeHtml, setText, safeExternalUrl, safeMediaUrl, el };
   window.escapeHtml = window.escapeHtml || escapeHtml;
 })();

@@ -2,37 +2,55 @@
  * API Service Module
  * Centralized API calls for all frontend requests
  */
+const DEFAULT_API_BASE = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
+  ? 'http://localhost:5000/api'
+  : '/api';
+
 class ApiService {
-  constructor(baseURL = window.TechHQConfig?.API_BASE || window.API_BASE || 'http://localhost:5000/api') {
+  constructor(baseURL = window.TechHQConfig?.API_BASE || window.API_BASE || DEFAULT_API_BASE) {
     this.baseURL = baseURL;
-    this.token = localStorage.getItem('techHQ_token') || localStorage.getItem('techHQ_admin_token');
+    this.token = sessionStorage.getItem('techHQ_token');
   }
 
   setToken(token) {
     this.token = token;
-    localStorage.setItem('techHQ_token', token);
+    sessionStorage.setItem('techHQ_token', token);
+    localStorage.removeItem('techHQ_token');
   }
 
   clearToken() {
     this.token = null;
+    sessionStorage.removeItem('techHQ_token');
+    sessionStorage.removeItem('techHQ_admin_token');
     localStorage.removeItem('techHQ_token');
     localStorage.removeItem('techHQ_admin_token');
   }
 
   async request(endpoint, options = {}) {
-    const headers = {
-      'Content-Type': 'application/json',
-      ...options.headers
-    };
+    const headers = { ...options.headers };
+    if (options.body && !(options.body instanceof FormData) && !headers['Content-Type']) {
+      headers['Content-Type'] = 'application/json';
+    }
 
-    if (this.token) {
+    const isPublicAuthRequest = /^\/auth\/(?:login|register|admin\/login)$/.test(endpoint);
+    if (this.token && !isPublicAuthRequest) {
       headers['Authorization'] = `Bearer ${this.token}`;
     }
 
+    const controller = new AbortController();
+    const externalSignal = options.signal;
+    const abortRequest = () => controller.abort(externalSignal?.reason);
+    if (externalSignal) {
+      if (externalSignal.aborted) abortRequest();
+      else externalSignal.addEventListener('abort', abortRequest, { once: true });
+    }
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch(`${this.baseURL}${endpoint}`, {
         ...options,
-        headers
+        headers,
+        credentials: 'include',
+        signal: controller.signal
       });
 
       const text = await response.text();
@@ -49,13 +67,20 @@ class ApiService {
         err.status = response.status;
         // attach validation errors (if any) for callers to inspect
         err.details = data.errors || data;
+        if (response.status === 401) {
+          this.clearToken();
+          window.dispatchEvent(new CustomEvent('techHQ:unauthorized', { detail: { endpoint } }));
+        }
         throw err;
       }
 
       return data;
     } catch (error) {
-      console.error(`API Error [${endpoint}]:`, error);
+      if (window.TechHQConfig?.DEBUG) console.error(`API Error [${endpoint}]:`, error);
       throw error;
+    } finally {
+      clearTimeout(timeout);
+      externalSignal?.removeEventListener('abort', abortRequest);
     }
   }
 
@@ -81,6 +106,27 @@ class ApiService {
     });
   }
 
+  async forgotPassword(email) {
+    return this.request('/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    });
+  }
+
+  async resetPassword(token, password) {
+    return this.request('/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify({ token, password })
+    });
+  }
+
+  async changePassword(currentPassword, password) {
+    return this.request('/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, password })
+    });
+  }
+
   async verifyToken() {
     return this.request('/auth/verify', { method: 'GET' });
   }
@@ -90,17 +136,20 @@ class ApiService {
     const formData = new FormData();
     formData.append('image', file);
 
-    const response = await fetch(`${this.baseURL}/upload`, {
-      method: 'POST',
-      body: formData,
-      headers: this.token ? { 'Authorization': `Bearer ${this.token}` } : {}
-    });
-
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || data.error || 'Upload failed');
-    this.lastUpload = data.file || data;
-    // Prefer returning a usable URL when available; fall back to key if not
-    return data.url || data.key || data;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(`${this.baseURL}/upload`, {
+        method: 'POST', body: formData, signal: controller.signal, credentials: 'include',
+        headers: this.token ? { 'Authorization': `Bearer ${this.token}` } : {}
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || data.error || 'Upload failed');
+      this.lastUpload = data.file || data;
+      return data.key || data.url || data;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   async getSignedFileUrl(key) {
@@ -133,10 +182,10 @@ class ApiService {
     };
   }
 
-  async updateLearningProgress(roadmapId, progress) {
+  async updateLearningProgress(roadmapId, progress, challengeId = null) {
     return this.request('/learning/progress', {
       method: 'POST',
-      body: JSON.stringify({ roadmapId, progress })
+      body: JSON.stringify({ ...(challengeId ? { challengeId } : { roadmapId }), progress })
     });
   }
   // ===== POSTS ENDPOINTS =====

@@ -3,6 +3,7 @@ const Post = require('../posts/posts.model');
 const Comment = require('../comments/comments.model');
 const Scholarship = require('../../models/Scholarship');
 const Hackathon = require('../../models/Hackathon');
+const { publicErrorMessage } = require('../../utils/errors');
 
 const pct = (part, total) => {
   if (!total) return 0;
@@ -88,7 +89,7 @@ exports.getDashboardStats = async (req, res) => {
       }
     });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(500).json({ status: 'error', message: publicErrorMessage(error, 'Admin request failed') });
   }
 };
 
@@ -194,7 +195,7 @@ exports.getAnalytics = async (req, res) => {
       }
     });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(500).json({ status: 'error', message: publicErrorMessage(error, 'Admin request failed') });
   }
 };
 
@@ -211,7 +212,7 @@ exports.getTagStats = async (req, res) => {
     ]);
     res.status(200).json({ status: 'success', data: { tags: stats } });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(500).json({ status: 'error', message: publicErrorMessage(error, 'Admin request failed') });
   }
 };
 
@@ -234,7 +235,7 @@ exports.renameTag = async (req, res) => {
       message: `Renamed tag in ${result.modifiedCount} posts`
     });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(500).json({ status: 'error', message: publicErrorMessage(error, 'Admin request failed') });
   }
 };
 
@@ -264,6 +265,6 @@ exports.mergeTags = async (req, res) => {
       message: `Merged ${sourceTag} into ${targetTag} across ${result.modifiedCount} posts`
     });
   } catch (error) {
-    res.status(500).json({ status: 'error', message: error.message });
+    res.status(500).json({ status: 'error', message: publicErrorMessage(error, 'Admin request failed') });
   }
 };

@@ -7,6 +7,17 @@
 const User = require('../auth/auth.model');
 const Post = require('../posts/posts.model');
 const Comment = require('../comments/comments.model');
+const { parsePagination, escapeRegex } = require('../../middleware/validation');
+const { signFileFields, signFileList } = require('../../services/upload');
+const { publicErrorMessage } = require('../../utils/errors');
+
+async function publicUserProfile(user) {
+  return signFileFields(user.getPublicProfile(), ['avatar']);
+}
+
+async function adminUserProfile(user) {
+  return signFileFields(user.getPrivateProfile(), ['avatar']);
+}
 
 /**
  * Get user profile
@@ -15,8 +26,8 @@ const Comment = require('../comments/comments.model');
 exports.getUserProfile = async (req, res) => {
   try {
     const user = await User.findById(req.params.id)
-      .populate('followers', 'name email avatar')
-      .populate('following', 'name email avatar');
+      .populate('followers', 'name avatar initials avatarColor isVerified')
+      .populate('following', 'name avatar initials avatarColor isVerified');
 
     if (!user) {
       return res.status(404).json({
@@ -33,14 +44,14 @@ exports.getUserProfile = async (req, res) => {
     res.status(200).json({
       status: 'success',
       data: {
-        user: user.getPublicProfile(),
-        recentPosts: posts
+        user: await publicUserProfile(user),
+        recentPosts: await signFileList(posts, ['image', 'coverImage'])
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch user profile'
+      message: publicErrorMessage(error, 'Failed to fetch user profile')
     });
   }
 };
@@ -62,9 +73,32 @@ exports.updateUserProfile = async (req, res) => {
     const { name, bio, avatar } = req.body;
     const updateData = {};
 
-    if (name) updateData.name = name;
-    if (bio) updateData.bio = bio;
-    if (avatar) updateData.avatar = avatar;
+    if (typeof name === 'string') {
+      const normalizedName = name.trim();
+      if (!normalizedName) {
+        return res.status(400).json({
+          status: 'error',
+          message: 'Display name cannot be empty'
+        });
+      }
+      updateData.name = normalizedName;
+      updateData.initials = normalizedName.split(/\s+/).map(word => word[0]).join('').toUpperCase().slice(0, 2);
+    }
+    if (typeof bio === 'string') updateData.bio = bio.trim().slice(0, 250);
+    if (typeof avatar === 'string') {
+      const normalizedAvatar = avatar.trim();
+      if (normalizedAvatar && !/^https?:\/\//i.test(normalizedAvatar) && !/^\/uploads\//i.test(normalizedAvatar) && !/^[a-z0-9/_-]+\.[a-z0-9]{2,8}$/i.test(normalizedAvatar)) {
+        return res.status(400).json({ status: 'error', message: 'Invalid avatar reference' });
+      }
+      updateData.avatar = normalizedAvatar;
+    }
+
+    if (!Object.keys(updateData).length) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'No profile changes were provided'
+      });
+    }
 
     const user = await User.findByIdAndUpdate(
       req.params.id,
@@ -82,12 +116,12 @@ exports.updateUserProfile = async (req, res) => {
     res.status(200).json({
       status: 'success',
       message: 'Profile updated successfully',
-      data: { user: user.getPublicProfile() }
+      data: { user: await publicUserProfile(user) }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to update profile'
+      message: publicErrorMessage(error, 'Failed to update profile')
     });
   }
 };
@@ -99,7 +133,7 @@ exports.updateUserProfile = async (req, res) => {
 exports.getAllUsers = async (req, res) => {
   try {
     const { page = 1, limit = 20, search, role, verified, status } = req.query;
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const pagination = parsePagination({ page, limit });
 
     let filter = {};
     if (role) filter.role = role;
@@ -108,40 +142,42 @@ exports.getAllUsers = async (req, res) => {
     if (verified === 'false') filter.isVerified = false;
     if (search) {
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } }
+        { name: { $regex: escapeRegex(search), $options: 'i' } },
+        { email: { $regex: escapeRegex(search), $options: 'i' } }
       ];
     }
 
     const users = await User.find(filter)
       .select('-password')
-      .skip(skip)
-      .limit(parseInt(limit))
+      .skip(pagination.skip)
+      .limit(pagination.limit)
       .sort({ createdAt: -1 });
 
     const total = await User.countDocuments(filter);
 
+    const userProfiles = await Promise.all(users.map(async user => ({
+      ...await adminUserProfile(user),
+      role: user.role,
+      status: user.status,
+      suspensionReason: user.suspensionReason
+    })));
+
     res.status(200).json({
       status: 'success',
       data: {
-        users: users.map(u => ({
-          ...u.getPublicProfile(),
-          role: u.role,
-          status: u.status,
-          suspensionReason: u.suspensionReason
-        })),
+        users: userProfiles,
         pagination: {
           total,
-          page: parseInt(page),
-          limit: parseInt(limit),
-          pages: Math.ceil(total / parseInt(limit))
+          page: pagination.page,
+          limit: pagination.limit,
+          pages: Math.ceil(total / pagination.limit)
         }
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch users'
+      message: publicErrorMessage(error, 'Failed to fetch users')
     });
   }
 };
@@ -186,7 +222,7 @@ exports.updateUserAdmin = async (req, res) => {
       message: 'User updated successfully',
       data: {
         user: {
-          ...user.getPublicProfile(),
+          ...await adminUserProfile(user),
           role: user.role,
           status: user.status,
           suspensionReason: user.suspensionReason
@@ -196,7 +232,7 @@ exports.updateUserAdmin = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to update user'
+      message: publicErrorMessage(error, 'Failed to update user')
     });
   }
 };
@@ -208,7 +244,7 @@ exports.updateUserAdmin = async (req, res) => {
 exports.resetUserPassword = async (req, res) => {
   try {
     const { password } = req.body;
-    if (!password || password.length < 8) {
+    if (!password || password.length < 8 || !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(password)) {
       return res.status(400).json({
         status: 'error',
         message: 'Password must be at least 8 characters'
@@ -233,7 +269,7 @@ exports.resetUserPassword = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to reset password'
+      message: publicErrorMessage(error, 'Failed to reset password')
     });
   }
 };
@@ -278,7 +314,7 @@ exports.deleteUserAdmin = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to delete user'
+      message: publicErrorMessage(error, 'Failed to delete user')
     });
   }
 };
@@ -294,20 +330,22 @@ exports.getTopContributors = async (req, res) => {
       .sort({ postsCount: -1 })
       .limit(10);
 
+    const contributors = await Promise.all(users.map(async user => ({
+      ...await publicUserProfile(user),
+      postsCount: user.postsCount,
+      totalLikes: user.totalLikes
+    })));
+
     res.status(200).json({
       status: 'success',
       data: {
-        contributors: users.map(u => ({
-          ...u.getPublicProfile(),
-          postsCount: u.postsCount,
-          totalLikes: u.totalLikes
-        }))
+        contributors
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch contributors'
+      message: publicErrorMessage(error, 'Failed to fetch contributors')
     });
   }
 };
@@ -335,24 +373,18 @@ exports.followUser = async (req, res) => {
       });
     }
 
-    const isFollowing = currentUser.following.includes(req.params.id);
+    const isFollowing = currentUser.following.some(id => id.toString() === String(req.params.id));
+    const currentUserUpdate = isFollowing
+      ? { $pull: { following: userToFollow._id } }
+      : { $addToSet: { following: userToFollow._id } };
+    const targetUserUpdate = isFollowing
+      ? { $pull: { followers: currentUser._id } }
+      : { $addToSet: { followers: currentUser._id } };
 
-    if (isFollowing) {
-      // Unfollow
-      currentUser.following = currentUser.following.filter(
-        id => id.toString() !== req.params.id
-      );
-      userToFollow.followers = userToFollow.followers.filter(
-        id => id.toString() !== req.userId
-      );
-    } else {
-      // Follow
-      currentUser.following.push(req.params.id);
-      userToFollow.followers.push(req.userId);
-    }
-
-    await currentUser.save();
-    await userToFollow.save();
+    await Promise.all([
+      User.findByIdAndUpdate(currentUser._id, currentUserUpdate),
+      User.findByIdAndUpdate(userToFollow._id, targetUserUpdate)
+    ]);
 
     res.status(200).json({
       status: 'success',
@@ -364,7 +396,7 @@ exports.followUser = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to follow user'
+      message: publicErrorMessage(error, 'Failed to follow user')
     });
   }
 };

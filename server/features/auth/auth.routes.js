@@ -6,7 +6,15 @@
 const express = require('express');
 const authController = require('./auth.controller');
 const { verifyToken } = require('../../middleware/auth');
-const { validateRegister, validateLogin, validateAdminLogin, handleValidationErrors } = require('../../middleware/validation');
+const {
+  validateRegister,
+  validateLogin,
+  validateAdminLogin,
+  validateForgotPassword,
+  validateResetPassword,
+  validateChangePassword,
+  handleValidationErrors
+} = require('../../middleware/validation');
 const router = express.Router();
 
 // Public routes
@@ -22,9 +30,11 @@ router.all('/admin/login', (req, res) => {
     message: 'Admin login only accepts POST requests'
   });
 });
-router.post('/forgot-password', authController.forgotPassword);
+router.post('/forgot-password', validateForgotPassword, handleValidationErrors, authController.forgotPassword);
+router.post('/reset-password', validateResetPassword, handleValidationErrors, authController.resetPassword);
 
 // Protected routes
 router.get('/verify', verifyToken, authController.verifyToken);
+router.post('/change-password', verifyToken, validateChangePassword, handleValidationErrors, authController.changePassword);
 
 module.exports = router;

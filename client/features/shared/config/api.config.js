@@ -8,7 +8,9 @@ const API_CONFIG = {
   // Base URL for API calls
   baseURL: (typeof process !== 'undefined' && process.env && process.env.API_URL)
     ? process.env.API_URL
-    : 'http://localhost:5000/api',
+    : ((typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname))
+      ? 'http://localhost:5000/api'
+      : '/api'),
   
   // API Endpoints
   endpoints: {
@@ -17,7 +19,9 @@ const API_CONFIG = {
       register: '/auth/register',
       login: '/auth/login',
       verify: '/auth/verify',
-      forgotPassword: '/auth/forgot-password'
+      forgotPassword: '/auth/forgot-password',
+      resetPassword: '/auth/reset-password',
+      changePassword: '/auth/change-password'
     },
     
     // Posts endpoints

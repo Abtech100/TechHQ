@@ -6,6 +6,10 @@
 
 const Comment = require('./comments.model');
 const Post = require('../posts/posts.model');
+const Setting = require('../../models/Setting');
+const { parsePagination, escapeRegex } = require('../../middleware/validation');
+const cache = require('../../services/cache');
+const { publicErrorMessage } = require('../../utils/errors');
 
 /**
  * Get all comments for admin moderation
@@ -14,19 +18,19 @@ const Post = require('../posts/posts.model');
 exports.getAllComments = async (req, res) => {
   try {
     const { page = 1, limit = 50, search, approved } = req.query;
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const pagination = parsePagination({ page, limit }, { defaultLimit: 50 });
     const filter = {};
 
-    if (search) filter.content = { $regex: search, $options: 'i' };
+    if (search) filter.content = { $regex: escapeRegex(search), $options: 'i' };
     if (approved === 'true') filter.approved = true;
     if (approved === 'false') filter.approved = false;
 
     const comments = await Comment.find(filter)
-      .populate({ path: 'author', select: 'name email avatar initials avatarColor isVerified role status' })
+      .populate({ path: 'author', select: 'name avatar initials avatarColor isVerified role status' })
       .populate({ path: 'post', select: 'title category' })
       .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(parseInt(limit));
+      .skip(pagination.skip)
+      .limit(pagination.limit);
 
     const total = await Comment.countDocuments(filter);
 
@@ -36,16 +40,16 @@ exports.getAllComments = async (req, res) => {
         comments,
         pagination: {
           total,
-          page: parseInt(page),
-          limit: parseInt(limit),
-          pages: Math.ceil(total / parseInt(limit))
+          page: pagination.page,
+          limit: pagination.limit,
+          pages: Math.ceil(total / pagination.limit)
         }
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch comments'
+      message: publicErrorMessage(error, 'Failed to fetch comments')
     });
   }
 };
@@ -60,7 +64,7 @@ exports.createComment = async (req, res) => {
 
     // Verify post exists
     const postExists = await Post.findById(post);
-    if (!postExists) {
+    if (!postExists || (!postExists.published && req.user?.role !== 'admin')) {
       return res.status(404).json({
         status: 'error',
         message: 'Post not found'
@@ -69,7 +73,7 @@ exports.createComment = async (req, res) => {
 
     // Verify parent comment exists if replying
     if (parentComment) {
-      const parentExists = await Comment.findById(parentComment);
+      const parentExists = await Comment.findOne({ _id: parentComment, post });
       if (!parentExists) {
         return res.status(404).json({
           status: 'error',
@@ -78,21 +82,29 @@ exports.createComment = async (req, res) => {
       }
     }
 
+    const filterSetting = await Setting.findOne({ key: 'keywordFilters' }).lean();
+    const filters = Array.isArray(filterSetting?.value)
+      ? filterSetting.value.map(value => String(value).toLowerCase()).filter(Boolean)
+      : [];
+    const approved = req.user?.role === 'admin' || !filters.some(filter => content.toLowerCase().includes(filter));
+
     const comment = new Comment({
       content,
       post,
       author: req.userId,
-      parentComment: parentComment || null
+      parentComment: parentComment || null,
+      approved
     });
 
     await comment.save();
     await comment.populate({
       path: 'author',
-      select: 'name email avatar initials avatarColor isVerified'
+      select: 'name avatar initials avatarColor isVerified'
     });
 
     // Update post comments count
     await Post.findByIdAndUpdate(post, { $inc: { commentsCount: 1 } });
+    cache.del('posts:public:');
 
     res.status(201).json({
       status: 'success',
@@ -102,7 +114,7 @@ exports.createComment = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to create comment'
+      message: publicErrorMessage(error, 'Failed to create comment')
     });
   }
 };
@@ -114,7 +126,7 @@ exports.createComment = async (req, res) => {
 exports.getPostComments = async (req, res) => {
   try {
     const { page = 1, limit = 20 } = req.query;
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const pagination = parsePagination({ page, limit });
 
     const comments = await Comment.find({
       post: req.params.postId,
@@ -123,35 +135,26 @@ exports.getPostComments = async (req, res) => {
     })
       .populate({
         path: 'author',
-        select: 'name email avatar initials avatarColor isVerified'
+        select: 'name avatar initials avatarColor isVerified'
       })
       .populate({
         path: 'likes',
         select: 'name'
       })
       .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(parseInt(limit));
+      .skip(pagination.skip)
+      .limit(pagination.limit);
 
     // Get nested replies for each comment
-    const commentsWithReplies = await Promise.all(
-      comments.map(async (comment) => {
-        const replies = await Comment.find({
-          parentComment: comment._id,
-          approved: true
-        })
-          .populate({
-            path: 'author',
-            select: 'name email avatar initials avatarColor isVerified'
-          })
-          .sort({ createdAt: 1 });
-
-        return {
-          ...comment.toObject(),
-          replies
-        };
-      })
-    );
+    const replies = await Comment.find({ parentComment: { $in: comments.map(comment => comment._id) }, approved: true })
+      .populate({ path: 'author', select: 'name avatar initials avatarColor isVerified' })
+      .sort({ createdAt: 1 });
+    const repliesByParent = replies.reduce((result, reply) => {
+      const key = reply.parentComment.toString();
+      (result[key] ||= []).push(reply);
+      return result;
+    }, {});
+    const commentsWithReplies = comments.map(comment => ({ ...comment.toObject(), replies: repliesByParent[comment._id.toString()] || [] }));
 
     const total = await Comment.countDocuments({
       post: req.params.postId,
@@ -165,16 +168,16 @@ exports.getPostComments = async (req, res) => {
         comments: commentsWithReplies,
         pagination: {
           total,
-          page: parseInt(page),
-          limit: parseInt(limit),
-          pages: Math.ceil(total / parseInt(limit))
+          page: pagination.page,
+          limit: pagination.limit,
+          pages: Math.ceil(total / pagination.limit)
         }
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to fetch comments'
+      message: publicErrorMessage(error, 'Failed to fetch comments')
     });
   }
 };
@@ -218,7 +221,7 @@ exports.updateComment = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to update comment'
+      message: publicErrorMessage(error, 'Failed to update comment')
     });
   }
 };
@@ -247,10 +250,16 @@ exports.deleteComment = async (req, res) => {
     }
 
     const postId = comment.post;
-    await Comment.findByIdAndDelete(req.params.id);
+    const idsToDelete = [comment._id];
+    for (let index = 0; index < idsToDelete.length; index += 1) {
+      const children = await Comment.find({ parentComment: idsToDelete[index] }).select('_id').lean();
+      idsToDelete.push(...children.map(child => child._id));
+    }
+    const { deletedCount } = await Comment.deleteMany({ _id: { $in: idsToDelete } });
 
     // Update post comments count
-    await Post.findByIdAndUpdate(postId, { $inc: { commentsCount: -1 } });
+    await Post.findByIdAndUpdate(postId, { $inc: { commentsCount: -(deletedCount || 0) } });
+    cache.del('posts:public:');
 
     res.status(200).json({
       status: 'success',
@@ -259,7 +268,7 @@ exports.deleteComment = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to delete comment'
+      message: publicErrorMessage(error, 'Failed to delete comment')
     });
   }
 };
@@ -270,39 +279,33 @@ exports.deleteComment = async (req, res) => {
  */
 exports.likeComment = async (req, res) => {
   try {
-    const comment = await Comment.findById(req.params.id);
-
+    let comment = await Comment.findOneAndUpdate(
+      { _id: req.params.id, likes: req.userId },
+      { $pull: { likes: req.userId }, $inc: { likesCount: -1 } },
+      { new: true }
+    );
+    const userLiked = Boolean(comment);
     if (!comment) {
-      return res.status(404).json({
-        status: 'error',
-        message: 'Comment not found'
-      });
+      comment = await Comment.findOneAndUpdate(
+        { _id: req.params.id, likes: { $ne: req.userId } },
+        { $addToSet: { likes: req.userId }, $inc: { likesCount: 1 } },
+        { new: true }
+      );
     }
-
-    const userLiked = comment.likes.includes(req.userId);
-
-    if (userLiked) {
-      comment.likes = comment.likes.filter(id => id.toString() !== req.userId);
-      comment.likesCount = Math.max(0, comment.likesCount - 1);
-    } else {
-      comment.likes.push(req.userId);
-      comment.likesCount++;
-    }
-
-    await comment.save();
+    if (!comment) return res.status(404).json({ status: 'error', message: 'Comment not found' });
 
     res.status(200).json({
       status: 'success',
       message: userLiked ? 'Comment unliked' : 'Comment liked',
       data: {
-        likesCount: comment.likesCount,
+        likesCount: Math.max(0, comment.likesCount),
         liked: !userLiked
       }
     });
   } catch (error) {
     res.status(500).json({
       status: 'error',
-      message: error.message || 'Failed to like comment'
+      message: publicErrorMessage(error, 'Failed to like comment')
     });
   }
 };

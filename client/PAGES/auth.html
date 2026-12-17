@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OPERATIVE ACCESS — Tech HQ</title>
+<meta name="referrer" content="no-referrer">
+<title>Sign in | TECHHQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -22,11 +23,12 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Rajdhani', sans-serif;
-  overflow: hidden;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
 }
 
 .bg-grid {
@@ -36,54 +38,73 @@ body {
     linear-gradient(90deg, rgba(0, 229, 255, 0.02) 1px, transparent 1px);
   background-size: 60px 60px;
   z-index: -1;
+  pointer-events: none;
 }
 
 .glow {
   position: absolute; width: 600px; height: 600px;
   background: radial-gradient(circle, rgba(0, 229, 255, 0.05) 0%, transparent 70%);
-  filter: blur(50px); z-index: -1;
+  filter: blur(50px); z-index: -1; pointer-events: none;
 }
 
 .auth-card {
-  width: min(450px, 90vw);
+  width: min(450px, 100%);
   background: var(--panel);
   backdrop-filter: blur(30px);
   border: 1px solid rgba(0, 229, 255, 0.15);
-  border-radius: 32px;
-  padding: 3.5rem;
+  border-radius: clamp(20px, 4vw, 32px);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
   box-shadow: 0 40px 100px rgba(0,0,0,0.8);
   animation: slideUp 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 
 @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-.auth-logo { font-family: 'Oxanium'; font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+.auth-logo { display: block; color: var(--text); text-decoration: none; font-family: 'Oxanium'; font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
 .auth-logo span { color: var(--pink); text-shadow: 0 0 15px rgba(255, 45, 120, 0.4); }
-.auth-subtitle { text-align: center; color: var(--muted); font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 3rem; font-family: 'IBM Plex Mono'; }
+.auth-subtitle { text-align: center; color: var(--muted); font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: clamp(1.5rem, 5vw, 3rem); font-family: 'IBM Plex Mono'; }
 
 .form-group { margin-bottom: 1.5rem; }
 .label { display: block; font-size: 0.75rem; font-family: 'IBM Plex Mono'; color: var(--cyan); margin-bottom: 0.6rem; letter-spacing: 0.1em; }
 .input {
   width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--line); border-radius: 14px;
-  padding: 1rem 1.2rem; color: var(--text); font-family: inherit; font-size: 1.1rem; outline: none; transition: 0.3s;
+  min-height: 50px; padding: 0.8rem 1rem; color: var(--text); font-family: inherit; font-size: 1.05rem; outline: none; transition: 0.3s;
 }
 .input:focus { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,229,255,0.1); }
+.input::placeholder { color: #64748b; }
+
+.password-field { position: relative; }
+.password-field .input { padding-right: 3.25rem; }
+.password-toggle { position: absolute; top: 50%; right: .65rem; transform: translateY(-50%); min-width: 38px; min-height: 34px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); font: 700 .7rem 'IBM Plex Mono'; cursor: pointer; }
+.password-toggle:hover, .password-toggle:focus-visible { color: var(--cyan); border-color: rgba(0,229,255,.28); background: rgba(0,229,255,.06); }
 
 .btn-auth {
   width: 100%; background: var(--cyan); color: #000; border: none; border-radius: 14px;
   padding: 1rem; font-family: 'Oxanium'; font-weight: 800; font-size: 1rem; cursor: pointer;
-  transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; margin-top: 1rem;
+  min-height: 50px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; margin-top: 1rem;
 }
 .btn-auth:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,229,255,0.3); }
+.btn-auth:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: none; }
 
-.toggle-btn { text-align: center; margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
-.toggle-btn span { color: var(--cyan); cursor: pointer; font-weight: 700; transition: 0.2s; }
-.toggle-btn span:hover { color: var(--pink); text-decoration: underline; }
+.toggle-btn { text-align: center; margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+.toggle-btn button { color: var(--cyan); cursor: pointer; font: inherit; font-weight: 700; background: none; border: 0; padding: 0; transition: 0.2s; }
+.toggle-btn button:hover, .toggle-btn button:focus-visible { color: var(--pink); text-decoration: underline; }
 
 .error-msg { background: rgba(255, 45, 120, 0.1); border-left: 3px solid var(--pink); color: var(--pink); padding: 0.8rem 1.2rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1.5rem; display: none; }
 
-.back-link { position: absolute; top: 2rem; left: 2rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: 0.2s; }
+.back-link { position: absolute; top: 2rem; left: max(1rem, env(safe-area-inset-left)); color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; transition: 0.2s; }
 .back-link:hover { color: var(--cyan); }
+
+@media (max-width: 520px) {
+  .auth-card { padding: 1.35rem; }
+  .auth-logo { font-size: 1.7rem; }
+  .auth-subtitle { font-size: .72rem; letter-spacing: .1em; }
+  .input { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card { animation: none; }
+}
 </style>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
@@ -92,123 +113,318 @@ body {
 <div class="bg-grid"></div>
 <div class="glow"></div>
 
-<header class="site-top-menu" aria-label="Primary site menu">
-  <a class="site-top-logo" href="TechHQ.html">TECH<span>HQ</span></a>
-  <nav class="site-top-links" aria-label="Site sections">
-    <a href="TechHQ.html">Home</a>
-    <a href="scholarships.html">Scholarships</a>
-    <a href="hackathons.html">Hackathons</a>
-    <a href="learning.html">Learning</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
-
-<a href="TechHQ.html" class="back-link">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-  BACK TO FEED
-</a>
-
-<div class="auth-card">
-  <div class="auth-logo">TECH<span>HQ</span></div>
+<main class="auth-card">
+  <h1 class="sr-only">Sign in to TechHQ</h1>
+  <div class="auth-logo" aria-label="TECHHQ">TECH<span>HQ</span></div>
   <div class="auth-subtitle" id="auth-subtitle">USER LOGIN</div>
 
-  <div id="error-msg" class="error-msg"></div>
+  <div id="error-msg" class="error-msg" role="alert" aria-live="assertive" hidden></div>
 
   <!-- LOGIN FORM -->
-  <form id="login-form">
+  <form id="login-form" novalidate>
     <div class="form-group">
-      <label class="label">EMAIL ADDRESS</label>
-      <input type="email" id="login-email" class="input" placeholder="operative@hq.io" required>
+      <label class="label" for="login-email">EMAIL ADDRESS</label>
+      <input type="email" id="login-email" name="email" class="input" placeholder="you@example.com" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
     </div>
     <div class="form-group">
-      <label class="label">PASSWORD</label>
-      <input type="password" id="login-password" class="input" placeholder="••••••••" required>
+      <label class="label" for="login-password">PASSWORD</label>
+      <div class="password-field">
+        <input type="password" id="login-password" name="password" class="input" placeholder="••••••••" autocomplete="current-password" maxlength="128" required>
+        <button class="password-toggle" type="button" data-password-target="login-password" aria-label="Show password" aria-pressed="false">SHOW</button>
+      </div>
     </div>
     <button type="submit" class="btn-auth">LOGIN</button>
   </form>
 
+  <div class="auth-links" id="forgot-area">
+    <button type="button" id="forgot-password-link">Forgot your password?</button>
+  </div>
+
+  <form id="forgot-form" hidden novalidate>
+    <div class="form-group">
+      <label class="label" for="forgot-email">EMAIL ADDRESS</label>
+      <input type="email" id="forgot-email" name="email" class="input" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+    </div>
+    <button type="submit" class="btn-auth">SEND RESET LINK</button>
+  </form>
+
+  <form id="reset-form" hidden novalidate>
+    <div class="form-group">
+      <label class="label" for="reset-password">NEW PASSWORD</label>
+      <div class="password-field">
+        <input type="password" id="reset-password" name="password" class="input" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Use at least 8 characters with uppercase, lowercase, and a number" required>
+        <button class="password-toggle" type="button" data-password-target="reset-password" aria-label="Show password" aria-pressed="false">SHOW</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label" for="reset-password-confirm">CONFIRM PASSWORD</label>
+      <input type="password" id="reset-password-confirm" class="input" autocomplete="new-password" minlength="8" maxlength="128" required>
+    </div>
+    <button type="submit" class="btn-auth">RESET PASSWORD</button>
+  </form>
+
+  <form id="change-form" hidden novalidate>
+    <div class="form-group">
+      <label class="label" for="current-password">CURRENT PASSWORD</label>
+      <div class="password-field">
+        <input type="password" id="current-password" class="input" autocomplete="current-password" maxlength="128" required>
+        <button class="password-toggle" type="button" data-password-target="current-password" aria-label="Show password" aria-pressed="false">SHOW</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label" for="change-password">NEW PASSWORD</label>
+      <div class="password-field">
+        <input type="password" id="change-password" class="input" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Use at least 8 characters with uppercase, lowercase, and a number" required>
+        <button class="password-toggle" type="button" data-password-target="change-password" aria-label="Show password" aria-pressed="false">SHOW</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label" for="change-password-confirm">CONFIRM PASSWORD</label>
+      <input type="password" id="change-password-confirm" class="input" autocomplete="new-password" minlength="8" maxlength="128" required>
+    </div>
+    <button type="submit" class="btn-auth">CHANGE PASSWORD</button>
+  </form>
+
   <!-- REGISTER FORM -->
-  <form id="register-form" style="display:none">
+  <form id="register-form" hidden novalidate>
     <div class="form-group">
-      <label class="label">FULL NAME</label>
-      <input type="text" id="reg-name" class="input" placeholder="OLAMILEKAN ADEBAYO" required>
+      <label class="label" for="reg-name">FULL NAME</label>
+      <input type="text" id="reg-name" name="name" class="input" placeholder="OLAMILEKAN ADEBAYO" autocomplete="name" maxlength="50" required>
     </div>
     <div class="form-group">
-      <label class="label">EMAIL ADDRESS</label>
-      <input type="email" id="reg-email" class="input" placeholder="example@domain.com" required>
+      <label class="label" for="reg-email">EMAIL ADDRESS</label>
+      <input type="email" id="reg-email" name="email" class="input" placeholder="example@domain.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
     </div>
     <div class="form-group">
-      <label class="label">PASSWORD</label>
-      <input type="password" id="reg-password" class="input" placeholder="••••••••" required>
+      <label class="label" for="reg-password">PASSWORD</label>
+      <div class="password-field">
+        <input type="password" id="reg-password" name="password" class="input" placeholder="••••••••" autocomplete="new-password" minlength="8" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Use at least 8 characters with uppercase, lowercase, and a number" required>
+        <button class="password-toggle" type="button" data-password-target="reg-password" aria-label="Show password" aria-pressed="false">SHOW</button>
+      </div>
     </div>
     <button type="submit" class="btn-auth">REGISTER</button>
   </form>
 
   <div class="toggle-btn" id="toggle-area">
-    New User? <span onclick="toggleForm('register')">Register</span>
+    <span id="toggle-copy">New User?</span> <button type="button" id="toggle-auth">Register</button>
   </div>
-</div>
+</main>
 
+<script src="../js/config.js"></script>
 <script src="../js/api.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+const loginForm = $('#login-form');
+const registerForm = $('#register-form');
+const toggleAuth = $('#toggle-auth');
+const forgotForm = $('#forgot-form');
+const resetForm = $('#reset-form');
+const changeForm = $('#change-form');
+const forgotArea = $('#forgot-area');
+const forgotLink = $('#forgot-password-link');
+
+[
+  ['#login-email', 'email', 'username'],
+  ['#login-password', 'password', 'current-password'],
+  ['#reg-name', 'name', 'name'],
+  ['#reg-email', 'email', 'email'],
+  ['#reg-password', 'password', 'new-password']
+].forEach(([selector, name, autocomplete]) => {
+  const field = $(selector);
+  field.name = name;
+  field.autocomplete = autocomplete;
+});
 
 function toggleForm(type) {
   if (type === 'register') {
-    $('#login-form').style.display = 'none';
-    $('#register-form').style.display = 'block';
+    loginForm.hidden = true;
+    registerForm.hidden = false;
     $('#auth-subtitle').textContent = 'IDENTITY REGISTRATION';
-    $('#toggle-area').innerHTML = 'Already registered? <span onclick="toggleForm(\'login\')">Sign In</span>';
+    $('#toggle-copy').textContent = 'Already registered?';
+    toggleAuth.textContent = 'Sign In';
+    toggleAuth.dataset.mode = 'login';
   } else {
-    $('#login-form').style.display = 'block';
-    $('#register-form').style.display = 'none';
+    loginForm.hidden = false;
+    registerForm.hidden = true;
     $('#auth-subtitle').textContent = 'USER LOGIN';
-    $('#toggle-area').innerHTML = 'New User? <span onclick="toggleForm(\'register\')">Register</span>';
+    $('#toggle-copy').textContent = 'New User?';
+    toggleAuth.textContent = 'Register';
+    toggleAuth.dataset.mode = 'register';
   }
-  $('#error-msg').style.display = 'none';
+  $('#error-msg').hidden = true;
+  $('#error-msg').textContent = '';
 }
 
 function showError(msg) {
   const el = $('#error-msg');
   el.textContent = msg;
-  el.style.display = 'block';
+  el.hidden = false;
 }
 
-$('#login-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const email = $('#login-email').value;
-  const password = $('#login-password').value;
-  
+async function submitAuthForm(form, submitter, request) {
+  if (!form.reportValidity()) return;
+  const originalText = submitter.textContent;
+  const passwordField = form.querySelector('input[type="password"]');
+  submitter.disabled = true;
+  submitter.setAttribute('aria-busy', 'true');
+  submitter.textContent = 'PLEASE WAIT…';
+  $('#error-msg').hidden = true;
+
   try {
-    const res = await api.login(email, password);
-    if (res.data.token) {
-      api.setToken(res.data.token);
-      localStorage.setItem('techHQ_user', JSON.stringify(res.data.user));
-      window.location.href = 'TechHQ.html';
+    const res = await request();
+    if (!res?.data?.token) {
+      passwordField.value = '';
+      showError('We could not establish a secure session. Please try again.');
+      return;
     }
+    api.setToken(res.data.token);
+    localStorage.setItem('techHQ_user', JSON.stringify(res.data.user || {}));
+    window.location.replace('TechHQ.html');
   } catch (err) {
-    showError(err.message.toUpperCase());
+    passwordField.value = '';
+    if (form === loginForm && err.status === 401) {
+      showError('Invalid email or password.');
+    } else if (err.status === 429) {
+      showError('Too many attempts. Please wait and try again later.');
+    } else {
+      showError('Authentication is temporarily unavailable. Please try again.');
+    }
+  } finally {
+    submitter.disabled = false;
+    submitter.removeAttribute('aria-busy');
+    submitter.textContent = originalText;
+  }
+}
+
+loginForm.addEventListener('submit', event => {
+  event.preventDefault();
+  submitAuthForm(loginForm, loginForm.querySelector('button[type="submit"]'), () => api.login($('#login-email').value.trim(), $('#login-password').value));
+});
+
+registerForm.addEventListener('submit', event => {
+  event.preventDefault();
+  submitAuthForm(registerForm, registerForm.querySelector('button[type="submit"]'), () => api.register($('#reg-name').value.trim(), $('#reg-email').value.trim(), $('#reg-password').value));
+});
+
+forgotLink.addEventListener('click', () => {
+  loginForm.hidden = true;
+  registerForm.hidden = true;
+  forgotForm.hidden = false;
+  resetForm.hidden = true;
+  forgotArea.hidden = true;
+  $('#toggle-area').hidden = true;
+  $('#auth-subtitle').textContent = 'PASSWORD RECOVERY';
+  $('#forgot-email').value = $('#login-email').value.trim();
+  $('#forgot-email').focus();
+});
+
+forgotForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!forgotForm.reportValidity()) return;
+  const submitter = forgotForm.querySelector('button[type="submit"]');
+  submitter.disabled = true;
+  submitter.setAttribute('aria-busy', 'true');
+  try {
+    await api.forgotPassword($('#forgot-email').value.trim());
+    showError('If an account exists for that email, a reset link will be sent shortly.');
+  } catch (error) {
+    showError(error.status === 429 ? 'Too many attempts. Please wait and try again later.' : 'We could not start password recovery. Please try again shortly.');
+  } finally {
+    submitter.disabled = false;
+    submitter.removeAttribute('aria-busy');
   }
 });
 
-$('#register-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const name = $('#reg-name').value;
-  const email = $('#reg-email').value;
-  const password = $('#reg-password').value;
-  
+resetForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!resetForm.reportValidity()) return;
+  const password = $('#reset-password').value;
+  if (password !== $('#reset-password-confirm').value) {
+    showError('Passwords do not match.');
+    return;
+  }
+  const submitter = resetForm.querySelector('button[type="submit"]');
+  submitter.disabled = true;
+  submitter.setAttribute('aria-busy', 'true');
   try {
-    const res = await api.register(name, email, password);
-    if (res.data.token) {
-      api.setToken(res.data.token);
-      localStorage.setItem('techHQ_user', JSON.stringify(res.data.user));
-      window.location.href = 'TechHQ.html';
-    }
-  } catch (err) {
-    showError(err.message.toUpperCase());
+    await api.resetPassword(new URLSearchParams(window.location.search).get('token') || '', password);
+    showError('Password reset successfully. You can now sign in.');
+    resetForm.hidden = true;
+    loginForm.hidden = false;
+    forgotArea.hidden = false;
+    $('#auth-subtitle').textContent = 'USER LOGIN';
+    $('#toggle-area').hidden = false;
+  } catch (error) {
+    showError(error.status === 400 ? 'This reset link is invalid or expired.' : 'Password reset is temporarily unavailable.');
+  } finally {
+    submitter.disabled = false;
+    submitter.removeAttribute('aria-busy');
   }
 });
+
+changeForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!changeForm.reportValidity()) return;
+  const password = $('#change-password').value;
+  if (password !== $('#change-password-confirm').value) {
+    showError('Passwords do not match.');
+    return;
+  }
+  const submitter = changeForm.querySelector('button[type="submit"]');
+  submitter.disabled = true;
+  submitter.setAttribute('aria-busy', 'true');
+  try {
+    await api.changePassword($('#current-password').value, password);
+    api.clearToken();
+    localStorage.removeItem('techHQ_user');
+    showError('Password changed successfully. Please sign in again.');
+    changeForm.reset();
+    setTimeout(() => window.location.replace('auth.html'), 900);
+  } catch (error) {
+    showError(error.status === 400 ? 'The current password is incorrect.' : 'Password change is temporarily unavailable.');
+  } finally {
+    submitter.disabled = false;
+    submitter.removeAttribute('aria-busy');
+  }
+});
+
+toggleAuth.addEventListener('click', () => toggleForm(toggleAuth.dataset.mode || 'register'));
+
+document.querySelectorAll('[data-password-target]').forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const field = document.getElementById(toggle.dataset.passwordTarget);
+    const showing = field.type === 'text';
+    field.type = showing ? 'password' : 'text';
+    toggle.textContent = showing ? 'SHOW' : 'HIDE';
+    toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    toggle.setAttribute('aria-pressed', String(!showing));
+  });
+});
+
+toggleAuth.dataset.mode = 'register';
+loginForm.hidden = false;
+registerForm.hidden = true;
+const resetToken = new URLSearchParams(window.location.search).get('token');
+const changeMode = new URLSearchParams(window.location.search).get('change-password') === '1';
+if (resetToken) {
+  loginForm.hidden = true;
+  registerForm.hidden = true;
+  forgotForm.hidden = true;
+  resetForm.hidden = false;
+  forgotArea.hidden = true;
+  $('#toggle-area').hidden = true;
+  $('#auth-subtitle').textContent = 'SET A NEW PASSWORD';
+} else if (changeMode) {
+  loginForm.hidden = true;
+  registerForm.hidden = true;
+  forgotForm.hidden = true;
+  resetForm.hidden = true;
+  changeForm.hidden = false;
+  forgotArea.hidden = true;
+  $('#toggle-area').hidden = true;
+  $('#auth-subtitle').textContent = 'CHANGE PASSWORD';
+}
 </script>
+<script src="../js/accessibility.js"></script>
 </body>
 </html>

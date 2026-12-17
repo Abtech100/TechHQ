@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TECHHQ brings technology news, scholarships, hackathons, community updates, and practical learning resources together for builders.">
 <title>Tech HQ — Your Tech Headquarters</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +23,7 @@
   --violet: #8b5cf6;
   --nav: 72px;
   --sidebar-width: 280px;
-  --hero-bg-image: url("http://localhost:5000/uploads/1781993727432-Hi%20tech%20background.jpg");
+  --hero-bg-image: none;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -198,8 +199,9 @@ nav {
   position: relative;
   z-index: 2;
   max-width: 960px;
-  text-align: left;
-  margin-right: auto;
+  width: min(100%, 960px);
+  text-align: center;
+  margin: 0 auto;
   animation: fadeUp 0.8s ease both;
 }
 
@@ -261,7 +263,7 @@ nav {
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   max-width: 640px;
-  margin: 0 0 2.5rem;
+  margin: 0 auto 2.5rem;
   line-height: 1.7;
 }
 
@@ -269,7 +271,7 @@ nav {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  justify-content: flex-start;
+  justify-content: center;
   margin-bottom: 3rem;
 }
 
@@ -314,9 +316,107 @@ nav {
 
 .hero-stats {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 3rem;
   flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: auto;
+    padding: clamp(4.5rem, 16vw, 7rem) 1rem 3.5rem;
+  }
+
+  .hero::before {
+    background-position: 58% center;
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(180deg, rgba(3, 5, 10, 0.84) 0%, rgba(3, 5, 10, 0.7) 55%, rgba(3, 5, 10, 0.96) 100%),
+      linear-gradient(180deg, rgba(3, 5, 10, 0.15) 0%, var(--bg) 100%);
+  }
+
+  .hero-content {
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-chip {
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+    padding: .45rem .75rem;
+    font-size: .64rem;
+    letter-spacing: .06em;
+    white-space: normal;
+    justify-content: center;
+  }
+
+  .hero-title {
+    margin-bottom: 1.1rem;
+    letter-spacing: -1px;
+  }
+
+  .hero-title .t1 {
+    font-size: clamp(1.55rem, 7vw, 2.35rem);
+  }
+
+  .hero-title .t2 {
+    font-size: clamp(2.35rem, 13vw, 4rem);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-sub {
+    max-width: 34rem;
+    margin: 0 auto 1.75rem;
+    font-size: clamp(.95rem, 4vw, 1.1rem);
+    line-height: 1.55;
+  }
+
+  .hero-cta {
+    width: min(100%, 26rem);
+    margin: 0 auto 2.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .7rem;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: .85rem 1rem;
+  }
+
+  .hero-stats {
+    width: min(100%, 26rem);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+  }
+
+  .hero-stats .hstat {
+    min-width: 0;
+    padding: .75rem .5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding-left: .75rem;
+    padding-right: .75rem;
+  }
+
+  .hero-title .t2 {
+    font-size: clamp(2.05rem, 12vw, 3.2rem);
+  }
+
+  .hero-stats {
+    gap: .55rem;
+  }
 }
 
 /* ===== TICKER ===== */
@@ -998,6 +1098,11 @@ footer {
   cursor: pointer;
   transition: 0.2s;
   font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: inherit;
 }
 
 .footer-link:hover {
@@ -1006,89 +1111,113 @@ footer {
 
 </style>
 <link rel="stylesheet" href="../css/styles.css">
-<base target="_parent">
 </head>
 <body>
 
 <!-- NAV -->
-<nav id="navmenu">
-  <div class="logo" onclick="filterCat('all')">TECH<span> HQ</span></div>
+<nav id="navmenu" aria-label="Primary navigation">
+  <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="navmenu">☰</button>
+        <a class="logo" href="TechHQ.html" aria-label="TECHHQ home">TECH<span>HQ</span></a>
   <div class="nav-links">
-      <a class="nav-link active" onclick="filterCat('all',this)">Home</a>
-      <a class="nav-link" onclick="filterCat('news',this)">Tech News</a>
+      <a class="nav-link active" href="TechHQ.html">Home</a>
       <a class="nav-link" href="scholarships.html">Scholarships</a>
       <a class="nav-link" href="hackathons.html">Hackathons</a>
       <a class="nav-link" href="learning.html">Learning</a>
-      <a class="nav-link" href="#" onclick="filterCat('community',this);return false;">Community</a>
+      <a class="nav-link" href="#community" data-filter="community">Community</a>
       <a class="nav-link" href="about.html">About</a>
       <a class="nav-link" href="contact.html">Contact</a>
   </div>
 </nav>
 
 <header class="topbar">
-  <div class="topbar-left">
-    <button class="menu-btn" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+  <div class="topbar-actions">
+    <div class="topbar-left">
+    <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation menu">☰</button>
     <button class="topbar-brand" type="button" onclick="filterCat('all')">TECH<span>HQ</span></button>
   </div>
-  <div class="topbar-actions">
-    
     <div class="search-wrap">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input class="search-input" type="text" placeholder="Search posts…">
+      <label class="sr-only" for="post-search">Search posts</label>
+      <input class="search-input" id="post-search" type="search" placeholder="Search posts…" autocomplete="off">
     </div>
     <button class="btn-post" id="post-btn">+ Post Update</button>
     <button class="icon-btn" aria-label="Notifications">🛎️</button>
     <div class="user-panel-wrap" id="user-panel-wrap">
-      <button class="user-panel-toggle" id="user-panel-toggle" type="button" aria-label="Open user control panel" aria-expanded="false" aria-controls="user-panel" title="User menu">
+    <button class="user-panel-toggle" id="user-panel-toggle" type="button" aria-label="Open user control panel" aria-expanded="false" aria-haspopup="dialog" aria-controls="user-panel" title="User menu">
         <span class="avatar" id="user-panel-avatar" style="background:#00e5ff">U</span>
       </button>
 
-      <div class="user-panel" id="user-panel" role="dialog" aria-modal="false" aria-labelledby="user-panel-name" aria-hidden="true">
-        <button class="modal-x" id="user-panel-close" aria-label="Close user panel" title="Close">✕</button>
+      <div class="user-panel" id="user-panel" role="dialog" aria-modal="false" aria-labelledby="user-panel-title" aria-hidden="true">
+        <div class="user-panel-bar">
+          <div>
+            <h2 class="user-panel-title" id="user-panel-title">Account center</h2>
+            <span class="user-panel-hint">Manage your TechHQ presence</span>
+          </div>
+          <button class="modal-x user-panel-close" id="user-panel-close" type="button" aria-label="Close user panel" title="Close">✕</button>
+        </div>
 
         <div class="user-panel-head">
-          <span class="avatar" id="user-panel-avatar-lg" style="background:#00e5ff;width:44px;height:44px">U</span>
-          <div>
-            <div style="display:flex;align-items:center;gap:.5rem">
+          <div class="user-panel-avatar-wrap">
+            <span class="avatar" id="user-panel-avatar-lg" style="background:#00e5ff">U</span>
+            <span class="user-panel-presence" aria-hidden="true"></span>
+          </div>
+          <div class="user-panel-identity">
+            <div class="user-panel-name-row">
               <div class="user-panel-name" id="user-panel-name">Guest</div>
-              <div id="user-state-label" style="font-size:.72rem;color:var(--text3);">Not signed in</div>
+              <div class="user-panel-state" id="user-state-label">Not signed in</div>
             </div>
             <div class="user-panel-email" id="user-panel-email">Sign in to manage your account</div>
-            <div id="user-role" style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Role: Visitor</div>
+            <div class="user-panel-role" id="user-role">Role: Visitor</div>
           </div>
         </div>
 
-        <div class="user-panel-stats">
-          <div class="user-panel-stat"><strong id="user-panel-posts">0</strong><span>Posts</span></div>
-          <div class="user-panel-stat"><strong id="user-panel-likes">0</strong><span>Likes</span></div>
-          <div class="user-panel-stat"><strong id="user-panel-saved">0</strong><span>Saved</span></div>
-        </div>
+        <dl class="user-panel-stats" aria-label="Account statistics">
+          <div class="user-panel-stat"><dd id="user-panel-posts">0</dd><dt>Posts</dt></div>
+          <div class="user-panel-stat"><dd id="user-panel-likes">0</dd><dt>Likes</dt></div>
+          <div class="user-panel-stat"><dd id="user-panel-saved">0</dd><dt>Saved</dt></div>
+        </dl>
 
-        <!-- Profile edit -->
-        <div class="user-panel-form">
-          <input id="user-panel-edit-name" placeholder="Display name" aria-label="Edit display name">
-          <textarea id="user-panel-edit-bio" rows="3" placeholder="Short bio" aria-label="Edit bio"></textarea>
-          <input id="user-panel-edit-avatar" placeholder="Avatar image URL" aria-label="Avatar URL">
-          <div style="display:flex;gap:.5rem;align-items:center">
-            <button class="btn-post" type="button" id="user-panel-save">Save Profile</button>
-            <button class="cta-secondary" type="button" id="user-panel-edit-profile">Edit Profile</button>
-            <button class="theme-btn" id="user-panel-logout" title="Logout" aria-label="Logout" style="background:rgba(255,45,120,.1);border-color:rgba(255,45,120,.3);color:#ff2d78">Logout</button>
+        <div class="user-panel-section user-panel-profile-section">
+          <h3 class="user-panel-section-title">Profile settings</h3>
+          <div class="user-panel-auth-note" id="user-panel-auth-note" hidden>
+            <strong>Sign in to personalize your profile</strong>
+            <p>Save your details, publish updates, and track your activity from one place.</p>
+            <a class="btn-post user-panel-signin" href="auth.html">Sign in</a>
           </div>
+          <form class="user-panel-form" id="user-panel-form">
+            <label for="user-panel-edit-name">Display name</label>
+            <input id="user-panel-edit-name" placeholder="Your display name" autocomplete="name">
+            <label for="user-panel-edit-bio">Short bio</label>
+            <textarea id="user-panel-edit-bio" rows="3" placeholder="Tell the community what you build" autocomplete="off"></textarea>
+            <div class="user-panel-avatar-field">
+              <span class="avatar user-panel-avatar-preview" id="user-panel-avatar-preview" aria-hidden="true">U</span>
+              <div class="user-panel-avatar-picker">
+                <label for="user-panel-edit-avatar">Profile image</label>
+                <input id="user-panel-edit-avatar" class="user-panel-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="user-panel-avatar-file-name">
+                <label class="user-panel-file-picker" for="user-panel-edit-avatar">Choose image</label>
+                <small id="user-panel-avatar-file-name" aria-live="polite">JPG, PNG, WebP or GIF · 5MB max</small>
+              </div>
+            </div>
+            <div class="user-panel-profile-actions">
+              <button class="btn-post" type="submit" id="user-panel-save">Save changes</button>
+              <button class="btn-secondary user-panel-logout" type="button" id="user-panel-logout" title="Log out">Log out</button>
+            </div>
+          </form>
         </div>
 
         <div class="user-panel-section">
-          <div class="user-panel-section-title">Navigation</div>
+          <h3 class="user-panel-section-title">Navigation</h3>
           <div class="user-panel-shortcuts">
-            <button class="user-panel-action" type="button" onclick="filterCat('all')" title="Dashboard"><span>Home</span><small>Feed</small></button>
+            <button class="user-panel-action" id="user-panel-home" type="button" title="Dashboard"><span>Home</span><small>Feed</small></button>
             <button class="user-panel-action" id="user-panel-my-posts" type="button" title="My posts"><span>My Posts</span><small>Activity</small></button>
-            <button class="user-panel-action" type="button" onclick="window.location.href='scholarships.html'" title="Scholarships"><span>Scholarships</span><small>Funding</small></button>
-            <button class="user-panel-action" type="button" onclick="handlePostClick()" title="Upload a post"><span>Post</span><small>Publish</small></button>
-            <button class="user-panel-action" type="button" onclick="document.getElementById('user-panel-edit-name')?.focus()" title="Profile settings"><span>Profile</span><small>Edit</small></button>
+            <button class="user-panel-action" id="user-panel-scholarships" type="button" title="Scholarships"><span>Scholarships</span><small>Funding</small></button>
+            <button class="user-panel-action" id="user-panel-create-post" type="button" title="Upload a post"><span>Post</span><small>Publish</small></button>
+            <button class="user-panel-action" id="user-panel-profile" type="button" title="Profile settings"><span>Profile</span><small>Edit</small></button>
           </div>
         </div>
 
         <div class="user-panel-section">
-          <div class="user-panel-section-title">Notifications</div>
+          <h3 class="user-panel-section-title">Notifications</h3>
           <button class="user-panel-notice" id="user-panel-notifications" type="button" title="View notifications">
             <span>Notifications</span>
             <strong id="notif-count">0</strong>
@@ -1096,7 +1225,7 @@ footer {
         </div>
 
         <div class="user-panel-section">
-          <div class="user-panel-section-title">Quick Actions</div>
+          <h3 class="user-panel-section-title">Quick Actions</h3>
           <div class="user-panel-actions">
             <button class="btn-secondary" id="user-panel-upload" type="button" title="Upload file">Upload</button>
             <button class="btn-secondary" id="user-panel-apply" type="button" title="Apply for scholarship">Apply</button>
@@ -1126,7 +1255,7 @@ footer {
   <canvas id="hero-canvas"></canvas>
   <div class="hero-glow"></div>
   <div class="hero-content">
-    <div class="hero-chip"><span class="dot"></span>Live — Nigeria & Africa's #1 Tech HQ</div>
+    <div class="hero-chip"><span class="dot"></span>A trusted hub for African technology</div>
     <h1 class="hero-title">
       <span class="t1" id="hero-title-1">Stay Ahead of the</span>
       <span class="t2" id="hero-title-2">Tech Revolution</span>
@@ -1148,7 +1277,7 @@ footer {
 </section>
 
 <!-- TICKER -->
-<div class="ticker-wrap" aria-hidden="true">
+<div class="ticker-wrap" aria-label="Latest updates">
   <div class="ticker" id="ticker-inner"></div>
 </div>
 
@@ -1184,7 +1313,7 @@ footer {
       <button class="filt-btn" onclick="window.location.href='hackathons.html'">⚡ Hackathons</button>
       <button class="filt-btn" onclick="window.location.href='learning.html'">📚 Learning</button>
     </div>
-    <div id="feed" class="feed"></div>
+    <div id="feed" class="feed" aria-live="polite" aria-busy="true">Loading posts…</div>
   </main>
 
   <!-- RIGHT SIDEBAR -->
@@ -1195,9 +1324,7 @@ footer {
     </div>
     <div class="s-card">
       <div class="s-head">// Upcoming Hackathons</div>
-      <div class="hack-item"><div class="hack-name">HackNaija 2025</div><div class="hack-dl">⏰ Deadline: May 30, 2025</div><div class="hack-prize">💰 ₦5,000,000 Prize</div></div>
-      <div class="hack-item"><div class="hack-name">African Dev Cup</div><div class="hack-dl">⏰ Deadline: Jun 15, 2025</div><div class="hack-prize">💰 $100,000 Prize</div></div>
-      <div class="hack-item"><div class="hack-name">MLH Global Hack</div><div class="hack-dl">⏰ Deadline: Jul 1, 2025</div><div class="hack-prize">💰 $25,000 Prize</div></div>
+      <div id="upcoming-hackathons" aria-live="polite">Loading opportunities…</div>
     </div>
     <div class="s-card">
       <div class="s-head">// Top Contributors</div>
@@ -1206,27 +1333,28 @@ footer {
   </aside>
 </div>
 <!-- CREATE POST MODAL -->
-<div class="modal-bg" id="modal-bg">
-  <div class="modal">
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="create-modal-title" aria-hidden="true">
+  <div class="modal" tabindex="-1">
     <div class="modal-head">
-      <div class="modal-ttl">// Post a Tech Update</div>
-      <button class="modal-x" onclick="closeModal()">✕</button>
+      <div class="modal-ttl" id="create-modal-title">// Post a Tech Update</div>
+      <button class="modal-x" type="button" onclick="closeModal()" aria-label="Close post editor">✕</button>
     </div>
     <div class="modal-body">
+      <div class="post-edit-notice" id="post-edit-notice" hidden></div>
       <!-- Image Upload -->
       <div class="form-group">
-        <label class="form-label">Cover Image <span style="color:var(--muted);font-weight:400;">(Optional)</span></label>
+        <label class="form-label" for="post-image">Cover Image <span style="color:var(--muted);font-weight:400;">(Optional)</span></label>
         <input type="file" id="post-image" accept="image/*" hidden>
         <div class="upload-area" id="upload-area">
           <span>📸 Drag & drop or click to upload cover image (optional)</span>
-          <img id="image-preview" style="max-height: 200px; margin-top: 12px; border-radius: 12px; display: none; width: 100%; object-fit: cover;">
+          <img id="image-preview" alt="Selected cover image preview" style="max-height: 200px; margin-top: 12px; border-radius: 12px; display: none; width: 100%; object-fit: cover;">
         </div>
         <small style="color:var(--muted); font-size:0.75rem;">Auto-compressed • Max 1200px width</small>
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Category</label>
+          <label class="form-label" for="p-cat">Category</label>
           <select class="form-ctrl" id="p-cat">
             <option value="news">📡 Tech News</option>
             <option value="scholarship">🎓 Scholarship</option>
@@ -1236,45 +1364,45 @@ footer {
           </select>
         </div>
         <div class="form-group" id="author-field">
-          <label class="form-label">Your Name</label>
+          <label class="form-label" for="p-author">Your Name</label>
           <input class="form-ctrl" type="text" id="p-author" placeholder="e.g. Amara Chukwu">
         </div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">Title</label>
+        <label class="form-label" for="p-title">Title</label>
         <input class="form-ctrl" type="text" id="p-title" placeholder="What's happening in tech?">
       </div>
 
       <div class="form-group">
-        <label class="form-label">Content</label>
+        <label class="form-label" for="p-content">Content</label>
         <textarea class="form-ctrl" id="p-content" placeholder="Share the details, links, and insights…"></textarea>
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Tags (comma separated)</label>
+          <label class="form-label" for="p-tags">Tags (comma separated)</label>
           <input class="form-ctrl" type="text" id="p-tags" placeholder="#AI, #Python">
         </div>
         <div class="form-group">
-          <label class="form-label">Source URL (optional)</label>
+          <label class="form-label" for="p-url">Source URL (optional)</label>
           <input class="form-ctrl" type="url" id="p-url" placeholder="https://…">
         </div>
       </div>
     </div>
 
     <div class="modal-foot">
-      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-      <button class="btn-sub" onclick="submitPost()">Publish Update →</button>
+      <button class="btn-cancel" type="button" onclick="closeModal()">Cancel</button>
+      <button class="btn-sub" id="post-submit-btn" type="button" onclick="submitPost()">Publish Update →</button>
     </div>
   </div>
 </div>
 <!-- VIEW POST MODAL -->
-<div class="modal-bg" id="view-modal-bg">
-  <div class="modal" style="max-width: 720px;">
+<div class="modal-bg" id="view-modal-bg" role="dialog" aria-modal="true" aria-labelledby="view-category" aria-hidden="true">
+  <div class="modal" tabindex="-1" style="max-width: 720px;">
     <div class="modal-head">
       <div class="modal-ttl" id="view-category">// Post Details</div>
-      <button class="modal-x" onclick="closeViewModal()">✕</button>
+      <button class="modal-x" type="button" onclick="closeViewModal()" aria-label="Close post details">✕</button>
     </div>
     <div class="modal-body" id="view-modal-body" style="padding: 2rem;">
       <!-- Dynamically filled by JS -->
@@ -1291,30 +1419,21 @@ footer {
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">TECH<span> HQ</span></div>
-  <div class="footer-sub">// Your tech headquarters, all in one place</div>
+  <div class="footer-sub">Your tech headquarters, all in one place</div>
   <div class="footer-links">
-    <span class="footer-link" onclick="filterCat('news')">Tech News</span>
-    <span class="footer-link" onclick="filterCat('scholarship')">Scholarships</span>
-    <span class="footer-link" onclick="filterCat('hackathon')">Hackathons</span>
-    <span class="footer-link" onclick="filterCat('learning')">Learning</span>
-    <span class="footer-link" onclick="filterCat('community')">Community</span>
-    <span class="footer-link" onclick="handlePostClick()">Post Update</span>
+    <button class="footer-link" type="button" onclick="filterCat('news')">Tech News</button>
+    <button class="footer-link" type="button" onclick="filterCat('scholarship')">Scholarships</button>
+    <button class="footer-link" type="button" onclick="filterCat('hackathon')">Hackathons</button>
+    <button class="footer-link" type="button" onclick="filterCat('learning')">Learning</button>
+    <button class="footer-link" type="button" onclick="filterCat('community')">Community</button>
+    <button class="footer-link" type="button" onclick="handlePostClick()">Post Update</button>
   </div>
 </footer>
 
 <script src="../js/config.js"></script>
-<script>
-  (function(){
-    const apiBase = (window.TechHQConfig && window.TechHQConfig.API_BASE)
-      ? String(window.TechHQConfig.API_BASE).replace(/\/api\/?$/,'')
-      : window.location.origin;
-    const imgPath = '/uploads/1781993727432-Hi%20tech%20background.jpg';
-    const url = apiBase.replace(/\/$/,'') + imgPath;
-    document.documentElement.style.setProperty('--hero-bg-image', `url("${url}")`);
-  })();
-</script>
 <script src="../js/dom.js"></script>
 <script src="../js/api.js"></script>
+<script src="../js/particles.js"></script>
 <script>
 (function(){/* dev patches removed for production */})();
 
@@ -1324,13 +1443,16 @@ let isAuthenticated = false;
 
 // ===== AUTH FUNCTIONS =====
 async function checkAuth() {
-  const token = localStorage.getItem('techHQ_token');
+  const token = sessionStorage.getItem('techHQ_token') || localStorage.getItem('techHQ_token');
   const savedUser = localStorage.getItem('techHQ_user');
   
   if (token && savedUser) {
     try {
       api.setToken(token);
-      currentUser = JSON.parse(savedUser);
+      const savedProfile = JSON.parse(savedUser);
+      const response = await api.verifyToken();
+      currentUser = response.data?.user || savedProfile;
+      localStorage.setItem('techHQ_user', JSON.stringify(currentUser));
       isAuthenticated = true;
       updateAuthUI();
       return true;
@@ -1370,15 +1492,25 @@ function logout() {
   localStorage.removeItem('techHQ_token');
   localStorage.removeItem('techHQ_user');
   api.clearToken();
+  liked.clear();
   currentUser = null;
   isAuthenticated = false;
   updateAuthUI();
-  showToast('✓ Logged out successfully');
+  showToast('Logged out successfully');
   setTimeout(() => {
     window.location.href = 'auth.html';
   }, 1000);
 }
 window.logout = logout;
+window.addEventListener('techHQ:unauthorized', () => {
+  if (!isAuthenticated) return;
+  currentUser = null;
+  isAuthenticated = false;
+  liked.clear();
+  localStorage.removeItem('techHQ_user');
+  updateAuthUI();
+  showToast('Your session expired. Please sign in again.');
+});
 
 function handlePostClick() {
   if (!isAuthenticated) {
@@ -1400,21 +1532,121 @@ function userInitials(user=currentUser) {
   return (user?.initials || name.split(' ').map(w=>w[0]).join('')).toUpperCase().slice(0,2) || 'U';
 }
 
+function safeMediaUrl(value) {
+  const raw = String(value || '').trim();
+  if (/^data:image\/(?:png|gif|jpe?g|webp);base64,/i.test(raw)) return raw;
+  if (raw.startsWith('/')) return raw;
+  return window.TechHQDom?.safeExternalUrl(raw, '') || '';
+}
+
 function setPanelAvatar(el, user=currentUser) {
   if (!el) return;
   const initials = userInitials(user);
-  const color = user?.avatarColor || '#00e5ff';
-  // Render image with fallback to initials without replacing element node
-  if (user?.avatar) {
-    el.innerHTML = `<img src="${escapeHtml(user.avatar)}" alt="${escapeHtml(user.name || 'User')}" onerror="this.remove(); thisInsertFallback(this.parentElement, '${initials}', '${color}')">`;
+  const color = /^#[0-9a-f]{3,8}$/i.test(user?.avatarColor || '') ? user.avatarColor : '#00e5ff';
+  el.replaceChildren();
+  const imageUrl = safeMediaUrl(user?.avatar);
+  if (imageUrl) {
+    const image = document.createElement('img');
+    image.src = imageUrl;
+    image.alt = user?.name || 'User avatar';
+    image.addEventListener('error', () => thisInsertFallback(el, initials, color), { once: true });
+    el.appendChild(image);
   } else {
-    el.innerHTML = `<span class="avatar" style="background:${color};width:100%;height:100%;display:flex;align-items:center;justify-content:center">${initials}</span>`;
+    thisInsertFallback(el, initials, color);
   }
+}
+
+function setPanelAvatarPreview(src) {
+  const elements = [
+    document.getElementById('user-panel-avatar'),
+    document.getElementById('user-panel-avatar-lg'),
+    document.getElementById('user-panel-avatar-preview')
+  ].filter(Boolean);
+  elements.forEach(el => {
+    el.replaceChildren();
+    const image = document.createElement('img');
+    image.src = src;
+    image.alt = 'Selected avatar preview';
+    image.addEventListener('error', () => setPanelAvatar(el), { once: true });
+    el.appendChild(image);
+  });
+}
+
+let pendingAvatarFile = null;
+let pendingAvatarPreviewUrl = '';
+
+function resetPendingAvatar() {
+  if (pendingAvatarPreviewUrl) URL.revokeObjectURL(pendingAvatarPreviewUrl);
+  pendingAvatarFile = null;
+  pendingAvatarPreviewUrl = '';
+  const input = document.getElementById('user-panel-edit-avatar');
+  const fileName = document.getElementById('user-panel-avatar-file-name');
+  if (input) input.value = '';
+  if (fileName) fileName.textContent = 'JPG, PNG, WebP or GIF · 5MB max';
+}
+
+function selectPanelAvatar(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    resetPendingAvatar();
+    showToast('Please choose an image file', '⚠️');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    resetPendingAvatar();
+    showToast('Avatar images must be 5MB or smaller', '⚠️');
+    return;
+  }
+  if (pendingAvatarPreviewUrl) URL.revokeObjectURL(pendingAvatarPreviewUrl);
+  pendingAvatarFile = file;
+  pendingAvatarPreviewUrl = URL.createObjectURL(file);
+  setPanelAvatarPreview(pendingAvatarPreviewUrl);
+  document.getElementById('user-panel-avatar-file-name').textContent = file.name;
 }
 
 function thisInsertFallback(parent, initials, color){
   if(!parent) return;
-  parent.innerHTML = `<span class="avatar" style="background:${color};width:100%;height:100%;display:flex;align-items:center;justify-content:center">${initials}</span>`;
+  const fallback = document.createElement('span');
+  fallback.className = 'avatar';
+  fallback.textContent = initials;
+  fallback.style.background = color;
+  fallback.style.width = '100%';
+  fallback.style.height = '100%';
+  fallback.style.display = 'flex';
+  fallback.style.alignItems = 'center';
+  fallback.style.justifyContent = 'center';
+  parent.replaceChildren(fallback);
+}
+
+async function loadUpcomingHackathons() {
+  const container = document.getElementById('upcoming-hackathons');
+  if (!container) return;
+  try {
+    const response = await api.getHackathons({ status: 'open', limit: 3, sortBy: 'deadline' });
+    const events = (response.data?.hackathons || []).slice(0, 3);
+    container.replaceChildren();
+    if (!events.length) {
+      container.textContent = 'No upcoming events available.';
+      return;
+    }
+    events.forEach(event => {
+      const item = document.createElement('div');
+      item.className = 'hack-item';
+      const name = document.createElement('div');
+      name.className = 'hack-name';
+      name.textContent = event.title || 'Upcoming hackathon';
+      const deadline = document.createElement('div');
+      deadline.className = 'hack-dl';
+      deadline.textContent = event.deadline ? `Deadline: ${new Date(event.deadline).toLocaleDateString()}` : 'Deadline to be announced';
+      const prize = document.createElement('div');
+      prize.className = 'hack-prize';
+      prize.textContent = event.prizeLabel || (event.prize ? `Prize pool: ${event.prize.toLocaleString()}` : 'Prize details available');
+      item.append(name, deadline, prize);
+      container.appendChild(item);
+    });
+  } catch (error) {
+    container.textContent = 'Upcoming events are temporarily unavailable.';
+  }
 }
 
 function renderUserPanel() {
@@ -1426,6 +1658,10 @@ function renderUserPanel() {
   const editName = document.getElementById('user-panel-edit-name');
   const editBio = document.getElementById('user-panel-edit-bio');
   const editAvatar = document.getElementById('user-panel-edit-avatar');
+  const avatarPreview = document.getElementById('user-panel-avatar-preview');
+  const avatarFileName = document.getElementById('user-panel-avatar-file-name');
+  const profileForm = document.getElementById('user-panel-form');
+  const authNote = document.getElementById('user-panel-auth-note');
   const saveBtn = document.getElementById('user-panel-save');
   const myPostsBtn = document.getElementById('user-panel-my-posts');
   const logoutBtn = document.getElementById('user-panel-logout');
@@ -1435,8 +1671,13 @@ function renderUserPanel() {
 
   setPanelAvatar(document.getElementById('user-panel-avatar'));
   setPanelAvatar(document.getElementById('user-panel-avatar-lg'));
+  if (!pendingAvatarFile) setPanelAvatar(avatarPreview);
 
   if (!isAuthenticated || !currentUser) {
+    resetPendingAvatar();
+    setPanelAvatar(avatarPreview);
+    if (profileForm) profileForm.hidden = true;
+    if (authNote) authNote.hidden = false;
     if (nameEl) nameEl.textContent = 'Guest';
     if (emailEl) emailEl.textContent = 'Sign in to manage your account';
     if (postsEl) postsEl.textContent = '0';
@@ -1449,6 +1690,8 @@ function renderUserPanel() {
     return;
   }
 
+  if (profileForm) profileForm.hidden = false;
+  if (authNote) authNote.hidden = true;
   const id = userId();
   const mine = allPosts.filter(p => p.authorId === id || p.author === currentUser.name);
   const totalLikes = mine.reduce((sum, p) => sum + (Number(p.likes) || 0), 0);
@@ -1459,7 +1702,9 @@ function renderUserPanel() {
   if (savedEl) savedEl.textContent = String(liked.size);
   if (editName && editName.value === '') editName.value = currentUser.name || '';
   if (editBio && editBio.value === '') editBio.value = currentUser.bio || '';
-  if (editAvatar && editAvatar.value === '') editAvatar.value = currentUser.avatar || '';
+  if (avatarFileName && !pendingAvatarFile) avatarFileName.textContent = currentUser.avatar
+    ? 'Current image saved · choose a new file to replace it'
+    : 'JPG, PNG, WebP or GIF · 5MB max';
   if (stateLabel) stateLabel.textContent = 'Signed in';
   if (roleLabel) roleLabel.textContent = `Role: ${currentUser.role || 'Member'}`;
   if (notifCount) notifCount.textContent = String(currentUser.notifications?.length || 0);
@@ -1473,7 +1718,7 @@ function showMyPosts() {
   activeFilter = 'all';
   document.getElementById('feed-title').textContent = 'My Posts';
   renderFeed();
-  document.getElementById('user-panel')?.classList.remove('open');
+  setUserPanelOpen(false);
   document.querySelector('.main-wrap')?.scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -1481,19 +1726,34 @@ async function saveUserPanelProfile() {
   if (!isAuthenticated || !currentUser) return;
   const id = userId();
   if (!id) return showToast('Could not find your user id');
+  const saveButton = document.getElementById('user-panel-save');
   const data = {
     name: document.getElementById('user-panel-edit-name')?.value.trim(),
-    bio: document.getElementById('user-panel-edit-bio')?.value.trim(),
-    avatar: document.getElementById('user-panel-edit-avatar')?.value.trim()
+    bio: document.getElementById('user-panel-edit-bio')?.value.trim()
   };
+  if (saveButton) saveButton.disabled = true;
   try {
+    if (pendingAvatarFile) {
+      showToast('Uploading avatar...', '⚙️');
+      const compressed = await compressImage(pendingAvatarFile, 512, 0.86);
+      const uploadFile = compressed?.blob
+        ? new File([compressed.blob], 'avatar.jpg', { type: compressed.blob.type || 'image/jpeg' })
+        : pendingAvatarFile;
+      const upload = await api.uploadImage(uploadFile);
+      const avatarKey = api.lastUpload?.key || (typeof upload === 'string' ? upload : upload?.key || upload?.url);
+      if (!avatarKey) throw new Error('Avatar upload did not return an image');
+      data.avatar = avatarKey;
+    }
     const res = await api.updateUserProfile(id, data);
     currentUser = { ...currentUser, ...(res.data?.user || data) };
     localStorage.setItem('techHQ_user', JSON.stringify(currentUser));
+    resetPendingAvatar();
     updateAuthUI();
     showToast('Profile updated');
   } catch (error) {
     showToast(error.message);
+  } finally {
+    if (saveButton && isAuthenticated) saveButton.disabled = false;
   }
 }
 
@@ -1503,6 +1763,10 @@ let allPosts = [];
 let activeFilter = 'all';
 let activeSearch = '';
 let sortMode = 'latest';
+const POST_EDIT_WINDOW_MS = 15 * 60 * 1000;
+let editingPostId = null;
+let activeViewPostId = null;
+let commentsRequestId = 0;
 const liked = new Set();
 const TRENDING = [];
 const TAGS = [];
@@ -1524,28 +1788,60 @@ function normalizePost(p){
   const authorInitials = typeof p.author === 'object' && p.author?.initials
     ? p.author.initials
     : authorName.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const postId = p._id || p.id;
+  const currentUserId = userId();
+  if (isAuthenticated && currentUserId && Array.isArray(p.likes)
+    && p.likes.some(like => String(like?._id || like) === String(currentUserId))) {
+    liked.add(String(postId));
+  }
 
   const createdAt = p.createdAt ? new Date(p.createdAt) : new Date();
   return {
-    id: p._id || p.id,
+    id: postId,
     category: p.category || 'news',
     featured: Boolean(p.featured),
     title: p.title || 'Untitled update',
     excerpt: p.excerpt || p.content || '',
     content: p.content || '',                    // full content
-    image: p.image || p.coverImage || null,
+    image: safeMediaUrl(p.image || p.coverImage),
     author: authorName,
-    authorId: typeof p.author === 'object' ? p.author?._id : null,
+    authorId: typeof p.author === 'object' ? p.author?._id : p.author || null,
     ai: authorInitials,
-    ac: (typeof p.author === 'object' && p.author?.avatarColor) || ['#00e5ff','#00ff88','#a78bfa','#f59e0b','#ff2d78'][Math.floor(Math.random()*5)],
+    ac: /^#[0-9a-f]{3,8}$/i.test(typeof p.author === 'object' ? p.author?.avatarColor || '' : '')
+      ? p.author.avatarColor
+      : ['#00e5ff','#00ff88','#a78bfa','#f59e0b','#ff2d78'][Math.floor(Math.random()*5)],
     date: createdAt.toLocaleDateString(),
     ts: createdAt.getTime(),
     likes: Number(p.likesCount ?? p.likes ?? 0),
     comments: Number(p.commentsCount ?? 0),
     views: Number(p.views ?? 0),
     tags: Array.isArray(p.tags) ? p.tags : [],
+    sourceUrl: p.sourceUrl || '',
     icon: categoryIcon[p.category] || '📝'
   };
+}
+
+function isSameUser(firstId, secondId) {
+  return Boolean(firstId && secondId && String(firstId) === String(secondId));
+}
+
+function isPostOwner(post) {
+  return Boolean(isAuthenticated && currentUser && isSameUser(post?.authorId, userId()));
+}
+
+function postEditRemainingMs(post) {
+  return POST_EDIT_WINDOW_MS - (Date.now() - Number(post?.ts || 0));
+}
+
+function canEditPost(post) {
+  return isPostOwner(post) && postEditRemainingMs(post) > 0;
+}
+
+function formatEditRemaining(post) {
+  const remaining = postEditRemainingMs(post);
+  if (remaining <= 0) return 'Editing closed';
+  if (remaining < 60000) return `${Math.ceil(remaining / 1000)}s left`;
+  return `${Math.ceil(remaining / 60000)}m left`;
 }
 
 function renderFeed(){
@@ -1567,7 +1863,7 @@ function renderFeed(){
     return;
   }
   feed.innerHTML = data.map((p, i) => `
-    <div class="post-card ${p.featured?'featured':''}" style="animation-delay:${i*0.045}s" onclick="viewPost('${p.id}')">
+    <article class="post-card ${p.featured?'featured':''}" style="animation-delay:${i*0.045}s" data-post-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="Open post: ${escapeHtml(p.title)}">
       <div class="card-meta">
         <span class="cat-badge ${catClass[p.category]||'badge-news'}">${escapeHtml(catLabel[p.category]||'📝 Update')}</span>
         <span class="card-date">${escapeHtml(p.date)}</span>
@@ -1575,7 +1871,7 @@ function renderFeed(){
       </div>
       ${p.image ? `
         <div class="post-image-container">
-          <img src="${p.image}" class="post-image" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onerror="this.remove();">
+          <img src="${escapeHtml(p.image)}" class="post-image" width="1200" height="675" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onerror="this.remove();">
         </div>
       ` : ''}
       <div class="card-title">${escapeHtml(p.icon)} ${escapeHtml(p.title)}</div>
@@ -1591,29 +1887,168 @@ function renderFeed(){
           <span class="author-name">${escapeHtml(p.author)}</span>
         </div>
         <div class="card-actions">
-          <span class="act-btn ${liked.has(p.id)?'liked':''}" onclick="event.stopImmediatePropagation(); toggleLike('${escapeHtml(p.id)}',event)">♥ <span>${p.likes||0}</span></span>
-          <span class="act-btn">💬 ${p.comments||0}</span>
+          <button class="act-btn ${liked.has(String(p.id))?'liked':''}" id="like-${escapeHtml(p.id)}" type="button" data-like-id="${escapeHtml(p.id)}" aria-label="${liked.has(String(p.id)) ? 'Unlike' : 'Like'} ${escapeHtml(p.title)}">♥ <span>${p.likes||0}</span></button>
+          <button class="act-btn" type="button" data-comment-id="${escapeHtml(p.id)}" aria-label="View comments on ${escapeHtml(p.title)}">💬 <span>${p.comments||0}</span></button>
           <span class="act-btn">👁 ${typeof p.views==='number'?p.views.toLocaleString():p.views||'0'}</span>
+          ${canEditPost(p) ? `<button class="act-btn post-edit-btn" type="button" data-edit-id="${escapeHtml(p.id)}" aria-label="Edit ${escapeHtml(p.title)}">✎ Edit <span>(${formatEditRemaining(p)})</span></button>` : ''}
         </div>
       </div>
-    </div>
+    </article>
   `).join('');
 }
 
+function commentAuthorDetails(comment) {
+  const author = typeof comment?.author === 'object' ? comment.author : {};
+  const name = author.name || 'Tech HQ member';
+  const initials = (author.initials || name.split(' ').map(word => word[0]).join('')).toUpperCase().slice(0, 2) || 'U';
+  const color = /^#[0-9a-f]{3,8}$/i.test(author.avatarColor || '') ? author.avatarColor : '#00e5ff';
+  return { name, initials, color };
+}
+
+function formatCommentDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 'Just now' : date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function renderComment(comment, isReply = false) {
+  const author = commentAuthorDetails(comment);
+  const replies = Array.isArray(comment.replies) ? comment.replies : [];
+  return `
+    <article class="comment-item${isReply ? ' comment-reply' : ''}">
+      <div class="comment-meta">
+        <div class="comment-avatar" style="background:${escapeHtml(author.color)}">${escapeHtml(author.initials)}</div>
+        <span class="comment-author">${escapeHtml(author.name)}</span>
+        <time class="comment-date" datetime="${escapeHtml(comment.createdAt || '')}">${escapeHtml(formatCommentDate(comment.createdAt))}</time>
+      </div>
+      <p class="comment-content">${escapeHtml(comment.content || '')}</p>
+      ${replies.length ? `<div class="comment-replies">${replies.map(reply => renderComment(reply, true)).join('')}</div>` : ''}
+    </article>
+  `;
+}
+
+function renderComments(comments = [], loading = false, total = comments.length) {
+  const list = document.getElementById('comments-list');
+  const count = document.getElementById('comments-count');
+  if (count) count.textContent = `${Number(total) || 0} ${Number(total) === 1 ? 'comment' : 'comments'}`;
+  if (!list) return;
+  if (loading) {
+    list.innerHTML = '<div class="comments-loading">Loading discussion…</div>';
+    return;
+  }
+  list.innerHTML = comments.length
+    ? comments.map(comment => renderComment(comment)).join('')
+    : '<div class="comments-empty">No comments yet. Start the conversation.</div>';
+}
+
+async function loadComments(postId) {
+  const requestId = ++commentsRequestId;
+  const post = allPosts.find(item => String(item.id) === String(postId)) || posts.find(item => String(item.id) === String(postId));
+  renderComments([], true, post?.comments || 0);
+  try {
+    const response = await api.getPostComments(postId);
+    if (requestId !== commentsRequestId || String(activeViewPostId) !== String(postId)) return;
+    const comments = response.data?.comments || [];
+    const total = response.data?.pagination?.total ?? comments.length;
+    renderComments(comments, false, total);
+  } catch (error) {
+    if (requestId !== commentsRequestId) return;
+    const list = document.getElementById('comments-list');
+    if (list) list.innerHTML = '<div class="comments-empty">Comments could not be loaded. Please try again.</div>';
+    console.warn('Comments could not be loaded:', error);
+  }
+}
+
+function updateLocalCommentCount(postId, amount = 1) {
+  const sourcePost = allPosts.find(post => String(post.id) === String(postId));
+  const visiblePost = posts.find(post => String(post.id) === String(postId));
+  if (sourcePost) sourcePost.comments = Math.max(0, Number(sourcePost.comments || 0) + amount);
+  if (visiblePost && visiblePost !== sourcePost) visiblePost.comments = Math.max(0, Number(visiblePost.comments || 0) + amount);
+}
+
+async function recordPostView(postId) {
+  try {
+    const response = await api.getPost(postId);
+    const serverPost = response.data?.post;
+    const views = Number(serverPost?.views);
+    if (!Number.isFinite(views)) return;
+
+    const sourcePost = allPosts.find(post => String(post.id) === String(postId));
+    const visiblePost = posts.find(post => String(post.id) === String(postId));
+    if (sourcePost) sourcePost.views = views;
+    if (visiblePost && visiblePost !== sourcePost) visiblePost.views = views;
+    renderFeed();
+  } catch (error) {
+    console.warn('Post view could not be recorded:', error);
+  }
+}
+
+async function submitComment(event, submittedForm = event.target?.closest?.('#comment-form')) {
+  event.preventDefault();
+  if (!isAuthenticated) {
+    window.location.href = 'auth.html';
+    return;
+  }
+  const form = submittedForm;
+  if (!form) return;
+  const postId = form.dataset.postId;
+  const input = form.querySelector('textarea');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const content = input?.value.trim() || '';
+  if (!postId || !content) {
+    input?.focus();
+    return;
+  }
+  if (content.length > 1000) {
+    showToast('Comments must be 1000 characters or fewer', '⚠️');
+    return;
+  }
+  if (submitButton) submitButton.disabled = true;
+  try {
+    await api.createComment({ post: postId, content });
+    input.value = '';
+    updateLocalCommentCount(postId);
+    renderFeed();
+    await loadComments(postId);
+    showToast('Comment posted');
+  } catch (error) {
+    showToast(error.message || 'Could not post your comment', '⚠️');
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+}
+
 function viewPost(id) {
-  const post = posts.find(p => p.id === id);
+  const post = posts.find(p => String(p.id) === String(id));
   if (!post) return;
+  activeViewPostId = post.id;
+
+  const commentComposer = isAuthenticated ? `
+    <form class="comment-form" id="comment-form" data-post-id="${escapeHtml(post.id)}" aria-label="Add a comment">
+      <label class="sr-only" for="comment-content">Your comment</label>
+      <textarea class="form-ctrl" id="comment-content" maxlength="1000" required placeholder="Share a thoughtful response…"></textarea>
+      <div class="comment-form-actions">
+        <span class="comment-helper">Be respectful. Maximum 1000 characters.</span>
+        <button class="btn-sub" type="submit">Post comment</button>
+      </div>
+    </form>
+  ` : `
+    <div class="comment-login">
+      <span>Sign in to join the discussion.</span>
+      <button class="comment-login-btn" type="button" data-comment-login>Sign in to comment</button>
+    </div>
+  `;
 
   const html = `
     <div style="margin-bottom:1.5rem">
-      ${post.image ? `<img src="${post.image}" class="view-modal-image" alt="${escapeHtml(post.title)}" loading="lazy" decoding="async" onerror="this.remove();">` : ''}
+      ${post.image ? `<img src="${escapeHtml(post.image)}" class="view-modal-image" width="1200" height="675" alt="${escapeHtml(post.title)}" loading="lazy" decoding="async" onerror="this.remove();">` : ''}
     </div>
-    <div style="margin-bottom:1rem">
+    <div style="margin-bottom:1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
       <span class="cat-badge ${catClass[post.category]||'badge-news'}">${escapeHtml(catLabel[post.category])}</span>
+      ${canEditPost(post) ? `<button class="act-btn post-edit-btn" type="button" data-modal-edit-id="${escapeHtml(post.id)}">✎ Edit post (${formatEditRemaining(post)})</button>` : ''}
     </div>
     <h2 style="font-family:'Oxanium'; font-size:1.8rem; margin-bottom:1rem;">${escapeHtml(post.title)}</h2>
     <div style="color:var(--muted); margin-bottom:2rem; font-size:0.95rem;">
-      By <strong>${escapeHtml(post.author)}</strong> • ${post.date}
+      By <strong>${escapeHtml(post.author)}</strong> • ${escapeHtml(post.date)}
     </div>
     <div style="line-height:1.75; font-size:1.05rem; color:var(--text);">
       ${escapeHtml(post.content || post.excerpt)}
@@ -1624,12 +2059,22 @@ function viewPost(id) {
         ${post.tags.map(t => `<span class="tag" style="margin:4px 4px 0 0">${escapeHtml(t)}</span>`).join('')}
       </div>
     ` : ''}
+    <section class="comments-section" aria-labelledby="comments-title">
+      <div class="comments-heading">
+        <h3 class="comments-title" id="comments-title">Discussion</h3>
+        <span class="comments-count" id="comments-count">${post.comments || 0} ${post.comments === 1 ? 'comment' : 'comments'}</span>
+      </div>
+      <div class="comments-list" id="comments-list" aria-live="polite"><div class="comments-loading">Loading discussion…</div></div>
+      ${commentComposer}
+    </section>
   `;
   document.getElementById('view-modal-body').innerHTML = html;
-  document.getElementById('view-modal-bg').classList.add('open');
+  setModalState('view-modal-bg', true);
+  recordPostView(post.id);
+  loadComments(post.id);
 }
 function closeViewModal() {
-  document.getElementById('view-modal-bg').classList.remove('open');
+  setModalState('view-modal-bg', false);
 }
 // Safe view modal background click handler
 function initViewModal() {
@@ -1637,8 +2082,48 @@ function initViewModal() {
   if (viewModal) {
     viewModal.addEventListener('click', function(e) {
       if (e.target === this) closeViewModal();
+      const loginButton = e.target.closest('[data-comment-login]');
+      if (loginButton) window.location.href = 'auth.html';
+      const editButton = e.target.closest('[data-modal-edit-id]');
+      if (editButton) openEditPost(editButton.dataset.modalEditId, editButton);
+    });
+    viewModal.addEventListener('submit', event => {
+      if (event.target.matches('#comment-form')) submitComment(event);
     });
   }
+}
+
+function initFeedInteractions() {
+  const feed = document.getElementById('feed');
+  if (!feed) return;
+  feed.addEventListener('click', event => {
+    const likeButton = event.target.closest('[data-like-id]');
+    if (likeButton) {
+      toggleLike(likeButton.dataset.likeId, event);
+      return;
+    }
+    const commentButton = event.target.closest('[data-comment-id]');
+    if (commentButton) {
+      event.stopPropagation();
+      viewPost(commentButton.dataset.commentId);
+      return;
+    }
+    const editButton = event.target.closest('[data-edit-id]');
+    if (editButton) {
+      event.stopPropagation();
+      openEditPost(editButton.dataset.editId, editButton);
+      return;
+    }
+    const card = event.target.closest('[data-post-id]');
+    if (card) viewPost(card.dataset.postId);
+  });
+  feed.addEventListener('keydown', event => {
+    if (!['Enter', ' '].includes(event.key)) return;
+    const card = event.target.closest('[data-post-id]');
+    if (!card || event.target.closest('button')) return;
+    event.preventDefault();
+    viewPost(card.dataset.postId);
+  });
 }
 
 function renderCounts(){
@@ -1660,7 +2145,7 @@ function renderTrending(){
   document.getElementById('trending-list').innerHTML = trendingData.map((t,i)=>`
     <div class="trend-item">
       <div class="trend-num">0${i+1}</div>
-      <div><div class="trend-title">${t.title}</div><div class="trend-meta">${t.meta}</div></div>
+      <div><div class="trend-title">${escapeHtml(t.title)}</div><div class="trend-meta">${escapeHtml(t.meta)}</div></div>
     </div>
   `).join('');
 }
@@ -1671,23 +2156,23 @@ function renderContributors(){
   ];
   document.getElementById('contributors').innerHTML = contribData.map(c=>`
     <div class="contrib-row">
-      <div class="avatar" style="background:${c.ac};width:32px;height:32px;font-size:.72rem">${c.ai}</div>
-      <div class="contrib-info"><div class="contrib-name">${c.name}</div><div class="contrib-posts">${c.posts} posts</div></div>
+      <div class="avatar" style="background:${/^#[0-9a-f]{3,8}$/i.test(c.ac || '') ? c.ac : '#00e5ff'};width:32px;height:32px;font-size:.72rem">${escapeHtml(c.ai)}</div>
+      <div class="contrib-info"><div class="contrib-name">${escapeHtml(c.name)}</div><div class="contrib-posts">${escapeHtml(c.posts)} posts</div></div>
     </div>
   `).join('');
 }
 
 function renderTags(){
   const tagsData = TAGS.length > 0 ? TAGS : ['#AI','#React','#Python','#Node.js','#Web3','#Cloud','#DevOps','#Nigeria','#Africa'];
-  document.getElementById('tag-cloud').innerHTML = tagsData.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('tag-cloud').innerHTML = tagsData.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('');
 }
 
 function renderTicker(){
   const tickerData = TICKER_ITEMS.length > 0 ? TICKER_ITEMS : [
     'Welcome to Tech HQ!','Share your tech updates','Discover scholarships and hackathons','Connect with the tech community','Browse learning resources',
-    'OpenAI releases GPT-5 with multimodal reasoning','Google AI Scholarship: Applications open','HackNaija 2025 registration opens soon','React 19 officially released','Meta unveils AR glasses with real-time AI'
+    'OpenAI releases GPT-5 with multimodal reasoning','Google AI Scholarship: Applications open','New hackathon opportunities are being added','React 19 officially released','Meta unveils AR glasses with real-time AI'
   ];
-  const items = [...tickerData,...tickerData].map(t=>`<span class="tick-item"><span class="tick-dot">◆</span>${t}</span>`).join('');
+  const items = [...tickerData,...tickerData].map(t=>`<span class="tick-item"><span class="tick-dot">◆</span>${escapeHtml(t)}</span>`).join('');
   document.getElementById('ticker-inner').innerHTML = items;
 }
 
@@ -1697,7 +2182,7 @@ function filterCat(cat, navEl, sideEl){
   posts = [...allPosts];
   document.querySelectorAll('.nav-link').forEach(el=>el.classList.remove('active'));
   if(navEl) navEl.classList.add('active');
-  else document.querySelector(`.nav-link[onclick*="'${cat}'"]`)?.classList.add('active');
+  else document.querySelector(`.nav-link[data-filter="${cat}"]`)?.classList.add('active');
   document.querySelectorAll('.cat-btn').forEach(el=>el.classList.remove('active'));
   if(sideEl) sideEl.classList.add('active');
   else document.querySelector(`.cat-btn[onclick*="'${cat}'"]`)?.classList.add('active');
@@ -1722,29 +2207,40 @@ function setSort(mode,el){
   renderFeed();
 }
 
-function toggleLike(id,e){
+async function toggleLike(id,e){
   e.stopPropagation();
-  const p=posts.find(x=>x.id===id);
-  if(!p)return;
-  const btn=document.getElementById('like-'+id);
-  if(!btn)return;
-  
-  if(liked.has(id)){
-    liked.delete(id);
-    p.likes--;
-    btn.classList.remove('liked');
-  }else{
-    liked.add(id);
-    p.likes++;
-    btn.classList.add('liked');
+  const normalizedId = String(id);
+  if (!isAuthenticated) {
+    showToast('Please sign in to like posts', '⚠️');
+    return;
   }
-  
-  if(btn.querySelector('span')){
-    btn.querySelector('span').textContent=p.likes||0;
+  const p = posts.find(post => String(post.id) === normalizedId);
+  if (!p || p.likePending) return;
+  const btn = document.getElementById(`like-${id}`);
+  if (!btn) return;
+
+  p.likePending = true;
+  btn.disabled = true;
+  try {
+    const response = await api.likePost(id);
+    const likeData = response.data || {};
+    const likesCount = Number(likeData.likesCount);
+    const sourcePost = allPosts.find(post => String(post.id) === normalizedId);
+    const visiblePost = posts.find(post => String(post.id) === normalizedId);
+    if (Number.isFinite(likesCount)) {
+      if (sourcePost) sourcePost.likes = likesCount;
+      if (visiblePost && visiblePost !== sourcePost) visiblePost.likes = likesCount;
+    }
+    if (likeData.liked) liked.add(normalizedId);
+    else liked.delete(normalizedId);
+    renderFeed();
+    renderUserPanel();
+  } catch (error) {
+    showToast(error.message || 'Could not update your like', '⚠️');
+  } finally {
+    p.likePending = false;
+    if (btn.isConnected) btn.disabled = false;
   }
-  
-  // Send like to backend
-  api.likePost(id).catch(err=>console.warn('Like failed:',err));
 }
 
 function sharePost(title,e){
@@ -1762,8 +2258,93 @@ function sharePost(title,e){
 }
 
 // ===== MODAL =====
-function openModal(){document.getElementById('modal-bg').classList.add('open');}
-function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+let lastModalTrigger = null;
+function setModalState(id, open, trigger = null) {
+  const overlay = document.getElementById(id);
+  if (!overlay) return;
+  const dialog = overlay.querySelector('.modal');
+  if (open) {
+    lastModalTrigger = trigger || document.activeElement;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    window.setTimeout(() => (dialog.querySelector('button, input, textarea, select') || dialog).focus(), 0);
+  } else {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastModalTrigger && document.contains(lastModalTrigger)) lastModalTrigger.focus();
+  }
+}
+
+function resetPostEditor() {
+  editingPostId = null;
+  currentUploadUrl = '';
+  const title = document.getElementById('create-modal-title');
+  const submitButton = document.getElementById('post-submit-btn');
+  const notice = document.getElementById('post-edit-notice');
+  const preview = document.getElementById('image-preview');
+  const imageInput = document.getElementById('post-image');
+  const authorField = document.getElementById('author-field');
+  if (title) title.textContent = '// Post a Tech Update';
+  if (submitButton) submitButton.textContent = 'Publish Update →';
+  if (notice) {
+    notice.hidden = true;
+    notice.textContent = '';
+  }
+  if (preview) {
+    preview.removeAttribute('src');
+    preview.style.display = 'none';
+  }
+  if (imageInput) imageInput.value = '';
+  if (authorField) authorField.style.display = isAuthenticated ? 'none' : 'flex';
+  ['p-title', 'p-content', 'p-author', 'p-tags', 'p-url'].forEach(id => {
+    const field = document.getElementById(id);
+    if (field) field.value = '';
+  });
+  const category = document.getElementById('p-cat');
+  if (category) category.value = 'news';
+}
+
+function openModal(trigger = null) {
+  resetPostEditor();
+  setModalState('modal-bg', true, trigger);
+}
+
+function openEditPost(id, trigger = null) {
+  const post = allPosts.find(item => String(item.id) === String(id)) || posts.find(item => String(item.id) === String(id));
+  if (!post) return;
+  if (!canEditPost(post)) {
+    showToast('This post can no longer be edited. The 15-minute window has closed.', '⚠️');
+    renderFeed();
+    return;
+  }
+  closeViewModal();
+  resetPostEditor();
+  editingPostId = post.id;
+  document.getElementById('create-modal-title').textContent = '// Edit Your Post';
+  document.getElementById('post-submit-btn').textContent = 'Save Changes →';
+  const notice = document.getElementById('post-edit-notice');
+  notice.hidden = false;
+  notice.textContent = `You can edit this post for ${formatEditRemaining(post)}. Changes are limited to the post content and cover image.`;
+  document.getElementById('p-title').value = post.title || '';
+  document.getElementById('p-content').value = post.content || '';
+  document.getElementById('p-cat').value = post.category || 'news';
+  document.getElementById('p-tags').value = (post.tags || []).join(', ');
+  document.getElementById('p-url').value = post.sourceUrl || '';
+  document.getElementById('p-author').value = currentUser?.name || post.author || '';
+  const preview = document.getElementById('image-preview');
+  if (post.image && preview) {
+    currentUploadUrl = post.image;
+    preview.src = post.image;
+    preview.style.display = 'block';
+  }
+  const authorField = document.getElementById('author-field');
+  if (authorField) authorField.style.display = 'none';
+  setModalState('modal-bg', true, trigger);
+}
+
+function closeModal(){setModalState('modal-bg', false);}
 document.getElementById('modal-bg').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
 async function submitPost() {
@@ -1773,35 +2354,42 @@ async function submitPost() {
     showToast('Title and content are required', '⚠️');
     return;
   }
-  const author = isAuthenticated ? currentUser.name : document.getElementById('p-author').value.trim() || 'Anonymous';
   const category = document.getElementById('p-cat').value;
   const rawTags = document.getElementById('p-tags').value.split(',').map(t => t.trim()).filter(Boolean);
   const sourceUrl = document.getElementById('p-url').value.trim() || null;
 
-  const newPost = {
+  const postData = {
     title,
     content,
-    author,
     category,
     tags: rawTags,
     sourceUrl,
-    image: currentUploadUrl || null   // ← Optional image
+    image: currentUploadUrl || null
   };
+  const submitButton = document.getElementById('post-submit-btn');
+  const isEditing = Boolean(editingPostId);
+  if (submitButton) submitButton.disabled = true;
   try {
-    const response = await api.createPost(newPost);
+    const response = isEditing
+      ? await api.updatePost(editingPostId, postData)
+      : await api.createPost({ ...postData, author: isAuthenticated ? currentUser.name : document.getElementById('p-author').value.trim() || 'Anonymous' });
+    const savedPost = normalizePost(response.data?.post || response.data);
+    if (isEditing) {
+      const replacePost = collection => {
+        const index = collection.findIndex(post => String(post.id) === String(savedPost.id));
+        if (index >= 0) collection[index] = savedPost;
+      };
+      replacePost(allPosts);
+      replacePost(posts);
+    } else {
+      allPosts.unshift(savedPost);
+      posts.unshift(savedPost);
+    }
     closeModal();
-    posts.unshift(normalizePost(response.data.post || response.data));
+    resetPostEditor();
     renderFeed();
     renderCounts();
-    showToast('✓ Your update has been published!');
-    
-    // Reset form
-    currentUploadUrl = '';
-    document.getElementById('image-preview').style.display = 'none';
-    ['p-title','p-content','p-author','p-tags','p-url'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = '';
-    });
+    showToast(isEditing ? '✓ Your post was updated.' : '✓ Your update has been published!');
   } catch (error) {
     console.warn('Error creating post:', error);
     if (error && error.details) console.warn('Validation details:', error.details);
@@ -1814,6 +2402,8 @@ async function submitPost() {
       userMsg = error.message;
     }
     showToast(userMsg, '⚠️');
+  } finally {
+    if (submitButton) submitButton.disabled = false;
   }
 }
 
@@ -1830,7 +2420,7 @@ function cssUrl(value) {
 }
 
 function apiOrigin() {
-  return (window.TechHQConfig?.API_BASE || window.API_BASE || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
+  return (window.TechHQConfig?.API_BASE || window.API_BASE || '/api').replace(/\/api\/?$/, '');
 }
 
 function resolveMediaUrl(value) {
@@ -1883,47 +2473,13 @@ async function applyHeroSettings() {
   }
 }
 
-// ===== PARTICLES =====
-const canvas=document.getElementById('hero-canvas');
-const ctx=canvas?.getContext('2d');
-let particles=[];
-
-function resizeCanvas(){if(!canvas)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;}
-
-function initParticles(){
-  if(!canvas)return;
-  particles=[];
-  const n=Math.min(90,Math.floor(canvas.width/11));
-  for(let i=0;i<n;i++) particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.8+.8,a:Math.random()*.45+.15});
-}
-
-function drawParticles(){
-  if(!canvas||!ctx)return;
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  for(let i=0;i<particles.length;i++){
-    for(let j=i+1;j<particles.length;j++){
-      const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<110){ctx.beginPath();ctx.strokeStyle=`rgba(0,229,255,${.11*(1-d/110)})`;ctx.lineWidth=.5;ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}
-    }
-  }
-  particles.forEach(p=>{
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(0,229,255,${p.a})`;ctx.fill();
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>canvas.width)p.vx*=-1;if(p.y<0||p.y>canvas.height)p.vy*=-1;
-  });
-  requestAnimationFrame(drawParticles);
-}
-
-window.addEventListener('resize',()=>{resizeCanvas();initParticles();});
-if(canvas&&ctx){resizeCanvas();initParticles();drawParticles();}
-
 // ===== INIT =====
 async function initApp(){
   // Check authentication
   await checkAuth();
   updateAuthUI();
   await applyHeroSettings();
+  document.getElementById('feed')?.setAttribute('aria-busy', 'true');
 
   try {
     // Fetch posts from backend
@@ -1958,7 +2514,9 @@ async function initApp(){
     showToast('⚠ Could not load posts from server');
   }
   
+  document.getElementById('feed')?.setAttribute('aria-busy', 'false');
   renderFeed();renderCounts();renderTrending();renderContributors();renderTags();renderTicker();renderUserPanel();
+  loadUpcomingHackathons();
 }
 
 let currentUploadUrl = '';
@@ -2047,6 +2605,22 @@ function toggleTheme() {
 }
 window.toggleTheme = toggleTheme;
 
+function setUserPanelOpen(open, restoreFocus = false) {
+  const panel = document.getElementById('user-panel');
+  const toggle = document.getElementById('user-panel-toggle');
+  if (!panel || !toggle) return;
+  panel.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close user control panel' : 'Open user control panel');
+  panel.setAttribute('aria-hidden', String(!open));
+  panel.setAttribute('aria-modal', 'false');
+  if (open) {
+    requestAnimationFrame(() => panel.querySelector('button:not([disabled]), input:not([disabled]), textarea:not([disabled])')?.focus());
+  } else if (restoreFocus) {
+    toggle.focus();
+  }
+}
+
 function initTopbarActions(){
   const themeBtn = document.getElementById('theme-btn');
   const postBtn = document.getElementById('post-btn');
@@ -2054,8 +2628,14 @@ function initTopbarActions(){
   const logoutBtnTop = document.getElementById('logout-btn'); // topbar quick logout
   const userPanelToggle = document.getElementById('user-panel-toggle');
   const userPanel = document.getElementById('user-panel');
+  const panelForm = document.getElementById('user-panel-form');
   const panelSave = document.getElementById('user-panel-save');
+  const panelAvatarInput = document.getElementById('user-panel-edit-avatar');
+  const panelHome = document.getElementById('user-panel-home');
   const panelMyPosts = document.getElementById('user-panel-my-posts');
+  const panelScholarships = document.getElementById('user-panel-scholarships');
+  const panelCreatePost = document.getElementById('user-panel-create-post');
+  const panelProfile = document.getElementById('user-panel-profile');
   const panelLogout = document.getElementById('user-panel-logout');
   const panelClose = document.getElementById('user-panel-close');
   const panelUpload = document.getElementById('user-panel-upload');
@@ -2067,59 +2647,102 @@ function initTopbarActions(){
   if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
   if(postBtn) postBtn.addEventListener('click', handlePostClick);
   if(searchInput) searchInput.addEventListener('input', e => doSearch(e.target.value));
+  document.querySelector('[data-filter="community"]')?.addEventListener('click', event => {
+    event.preventDefault();
+    filterCat('community', event.currentTarget);
+  });
   if(logoutBtnTop) logoutBtnTop.addEventListener('click', logout);
   if(userPanelToggle) userPanelToggle.addEventListener('click', e => {
     e.stopPropagation();
-    const open = userPanel?.classList.toggle('open');
-    const expanded = userPanelToggle.getAttribute('aria-expanded') === 'true';
-    userPanelToggle.setAttribute('aria-expanded', String(!expanded));
-    if(userPanel){
-      userPanel.setAttribute('aria-hidden', String(!userPanel.classList.contains('open')));
-      userPanel.setAttribute('aria-modal', String(userPanel.classList.contains('open')));
-    }
+    setUserPanelOpen(!userPanel?.classList.contains('open'));
   });
   if(panelClose) panelClose.addEventListener('click', e => {
     e.stopPropagation();
-    userPanel?.classList.remove('open');
-    userPanelToggle?.setAttribute('aria-expanded', 'false');
-    userPanel?.setAttribute('aria-hidden','true');
+    setUserPanelOpen(false, true);
   });
   if(userPanel) userPanel.addEventListener('click', e => e.stopPropagation());
-  if(panelSave) panelSave.addEventListener('click', saveUserPanelProfile);
-  if(panelMyPosts) panelMyPosts.addEventListener('click', showMyPosts);
-  if(panelLogout) panelLogout.addEventListener('click', logout);
-  if(panelUpload) panelUpload.addEventListener('click', handlePostClick);
-  if(panelApply) panelApply.addEventListener('click', () => { window.location.href = 'scholarships.html'; });
-  if(panelSaved) panelSaved.addEventListener('click', () => showToast('Saved opportunities will appear here'));
-  if(panelChangePass) panelChangePass.addEventListener('click', () => { window.location.href = 'auth.html'; });
-  if(panelNotifications) panelNotifications.addEventListener('click', () => showToast('No new notifications'));
+  if(panelForm) panelForm.addEventListener('submit', event => {
+    event.preventDefault();
+    saveUserPanelProfile();
+  });
+  if(panelAvatarInput) panelAvatarInput.addEventListener('change', event => {
+    selectPanelAvatar(event.target.files?.[0]);
+  });
+  if(panelHome) panelHome.addEventListener('click', () => {
+    filterCat('all');
+    setUserPanelOpen(false, true);
+  });
+  if(panelMyPosts) panelMyPosts.addEventListener('click', () => {
+    showMyPosts();
+    setUserPanelOpen(false, true);
+  });
+  if(panelScholarships) panelScholarships.addEventListener('click', () => {
+    setUserPanelOpen(false);
+    window.location.href = 'scholarships.html';
+  });
+  if(panelCreatePost) panelCreatePost.addEventListener('click', () => {
+    setUserPanelOpen(false);
+    handlePostClick();
+  });
+  if(panelProfile) panelProfile.addEventListener('click', () => {
+    document.getElementById('user-panel-edit-name')?.focus();
+  });
+  if(panelLogout) panelLogout.addEventListener('click', () => {
+    setUserPanelOpen(false);
+    logout();
+  });
+  if(panelUpload) panelUpload.addEventListener('click', () => {
+    setUserPanelOpen(false);
+    handlePostClick();
+  });
+  if(panelApply) panelApply.addEventListener('click', () => {
+    setUserPanelOpen(false);
+    window.location.href = 'scholarships.html';
+  });
+  if(panelSaved) panelSaved.addEventListener('click', () => {
+    setUserPanelOpen(false, true);
+    showToast('Saved opportunities will appear here');
+  });
+  if(panelChangePass) panelChangePass.addEventListener('click', () => {
+    setUserPanelOpen(false);
+    window.location.href = 'auth.html?change-password=1';
+  });
+  if(panelNotifications) panelNotifications.addEventListener('click', () => {
+    setUserPanelOpen(false, true);
+    showToast('No new notifications');
+  });
   document.addEventListener('click', () => {
-    userPanel?.classList.remove('open');
-    if(userPanelToggle) userPanelToggle.setAttribute('aria-expanded','false');
-    if(userPanel) userPanel.setAttribute('aria-hidden','true');
+    setUserPanelOpen(false);
   });
   // close panel with Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      userPanel?.classList.remove('open');
-      if(userPanelToggle) userPanelToggle.setAttribute('aria-expanded','false');
-      if(userPanel) userPanel.setAttribute('aria-hidden','true');
+      if (document.getElementById('modal-bg')?.classList.contains('open')) closeModal();
+      if (document.getElementById('view-modal-bg')?.classList.contains('open')) closeViewModal();
+      if (document.getElementById('user-panel')?.classList.contains('open')) setUserPanelOpen(false, true);
     }
   });
 }
 
 function initMenuToggle(){
   const toggle = document.getElementById('menu-toggle');
+  const navToggle = document.getElementById('nav-menu-toggle');
   const navMenu = document.getElementById('navmenu');
   if(!toggle||!navMenu) return;
   const desktopQuery = window.matchMedia('(min-width: 1001px)');
+
+  function setToggleState(expanded, title) {
+    [toggle, navToggle].filter(Boolean).forEach(button => {
+      button.setAttribute('aria-expanded', String(expanded));
+      if (title) button.setAttribute('title', title);
+    });
+  }
 
   function applyDesktopState(collapsed) {
     document.body.classList.toggle('sidebar-collapsed', collapsed);
     navMenu.classList.toggle('sidebar-collapsed', collapsed);
     navMenu.classList.remove('open');
-    toggle.setAttribute('aria-expanded', String(!collapsed));
-    toggle.setAttribute('title', collapsed ? 'Open navigation' : 'Close navigation');
+    setToggleState(!collapsed, collapsed ? 'Open navigation' : 'Close navigation');
   }
 
   function syncMode() {
@@ -2128,8 +2751,7 @@ function initMenuToggle(){
     } else {
       document.body.classList.remove('sidebar-collapsed');
       navMenu.classList.remove('sidebar-collapsed', 'open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('title', 'Open navigation');
+      setToggleState(false, 'Open navigation');
     }
   }
 
@@ -2141,10 +2763,11 @@ function initMenuToggle(){
       return;
     }
     const open = navMenu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
+    setToggleState(open, open ? 'Close navigation' : 'Open navigation');
   });
 
   window.addEventListener('resize', syncMode);
+  if (navToggle) navToggle.addEventListener('click', () => toggle.click());
   syncMode();
 }
 
@@ -2161,12 +2784,13 @@ function loadSavedTheme() {
 
 initTopbarActions();
 initMenuToggle();
-toggleTheme();
 loadSavedTheme();
 initImageUpload();
 initViewModal();       
+initFeedInteractions();
 initApp();
 </script>
+<script src="../js/accessibility.js"></script>
 </body>
 </html>
 

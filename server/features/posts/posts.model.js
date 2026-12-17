@@ -93,11 +93,10 @@ postSchema.index({ tags: 1 });
 postSchema.index({ title: 'text', content: 'text' }); // Full-text search
 
 // Pre-save hook to generate excerpt if not provided
-postSchema.pre('save', function(next) {
+postSchema.pre('save', async function() {
   if (!this.excerpt) {
     this.excerpt = this.content.substring(0, 500).trim() + '...';
   }
-  next();
 });
 
 // Method to get post with author details
@@ -105,7 +104,7 @@ postSchema.statics.getWithAuthor = async function(id) {
   return this.findById(id)
     .populate({
       path: 'author',
-      select: 'name email avatar initials avatarColor isVerified'
+      select: 'name avatar initials avatarColor isVerified'
     })
     .populate({
       path: 'likes',

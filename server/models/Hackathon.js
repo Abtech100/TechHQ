@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const isMediaReference = value => !value || /^https?:\/\//i.test(value) || /^\/uploads\//i.test(value) || /^[a-z0-9/_-]+\.[a-z0-9]{2,8}$/i.test(value);
 
 const hackathonSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },
@@ -21,8 +22,8 @@ const hackathonSchema = new mongoose.Schema({
   participants: { type: Number, default: 0 },
   description: { type: String, default: '' },
   requirements: [{ type: String }],
-  image: { type: String, default: '' },
-  link: { type: String, default: '#' },
+  image: { type: String, default: '', validate: { validator: isMediaReference, message: 'Image must be a valid media reference' } },
+  link: { type: String, default: '#', validate: { validator: value => value === '#' || /^https?:\/\//i.test(value), message: 'Link must be an HTTP(S) URL' } },
   clicks: { type: Number, default: 0 }
 }, { timestamps: true });
 

@@ -1,17 +1,27 @@
 (function () {
   function initSiteNavigation() {
     const toggle = document.getElementById('menu-toggle');
+    const navToggle = document.getElementById('nav-menu-toggle');
     const navMenu = document.getElementById('navmenu');
     if (!toggle || !navMenu) return;
 
+    toggle.setAttribute('aria-controls', navMenu.id);
+    if (navToggle) navToggle.setAttribute('aria-controls', navMenu.id);
     const desktopQuery = window.matchMedia('(min-width: 1001px)');
+
+    function setToggleState(expanded, title) {
+      [toggle, navToggle].filter(Boolean).forEach(button => {
+        button.setAttribute('aria-expanded', String(expanded));
+        button.setAttribute('aria-label', expanded ? 'Close navigation menu' : 'Open navigation menu');
+        button.setAttribute('title', title);
+      });
+    }
 
     function applyDesktopState(collapsed) {
       document.body.classList.toggle('sidebar-collapsed', collapsed);
       navMenu.classList.toggle('sidebar-collapsed', collapsed);
       navMenu.classList.remove('open');
-      toggle.setAttribute('aria-expanded', String(!collapsed));
-      toggle.setAttribute('title', collapsed ? 'Open navigation' : 'Close navigation');
+      setToggleState(!collapsed, collapsed ? 'Open navigation' : 'Close navigation');
     }
 
     function syncMode() {
@@ -21,8 +31,12 @@
       }
       document.body.classList.remove('sidebar-collapsed');
       navMenu.classList.remove('sidebar-collapsed', 'open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('title', 'Open navigation');
+      setToggleState(false, 'Open navigation');
+    }
+
+    function toggleMobileMenu() {
+      const open = navMenu.classList.toggle('open');
+      setToggleState(open, open ? 'Close navigation' : 'Open navigation');
     }
 
     toggle.addEventListener('click', function () {
@@ -32,11 +46,26 @@
         applyDesktopState(collapsed);
         return;
       }
-      const open = navMenu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
+      toggleMobileMenu();
+    });
+    if (navToggle) navToggle.addEventListener('click', () => toggle.click());
+
+    navMenu.addEventListener('click', event => {
+      if (!desktopQuery.matches && event.target.closest('a')) {
+        navMenu.classList.remove('open');
+        setToggleState(false, 'Open navigation');
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+        navMenu.classList.remove('open');
+        setToggleState(false, 'Open navigation');
+        toggle.focus();
+      }
     });
 
     window.addEventListener('resize', syncMode);
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', syncMode);
     syncMode();
   }
 
@@ -44,7 +73,7 @@
     const savedTheme = localStorage.getItem('techHQ-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     const themeBtn = document.getElementById('theme-btn');
-    if (themeBtn) themeBtn.textContent = savedTheme === 'light' ? 'Light' : 'Dark';
+    if (themeBtn) themeBtn.textContent = savedTheme === 'light' ? '\u2600\uFE0F' : '\uD83C\uDF19';
   }
 
   function toggleTheme() {
@@ -62,10 +91,16 @@
     toggleTheme: toggleTheme
   };
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function initialize() {
     initSiteNavigation();
     loadSavedTheme();
     const themeBtn = document.getElementById('theme-btn');
     if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  } else {
+    initialize();
+  }
 })();

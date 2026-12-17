@@ -18,6 +18,8 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Please provide an email'],
       unique: true,
+      lowercase: true,
+      trim: true,
       match: [/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/, 'Please provide a valid email']
     },
     password: {
@@ -45,7 +47,7 @@ const userSchema = new mongoose.Schema(
       maxlength: 250
     },
     avatar: {
-      type: String, // URL to avatar image
+      type: String, // Stored upload key or trusted image URL
       default: null
     },
     initials: {
@@ -79,6 +81,14 @@ const userSchema = new mongoose.Schema(
         userAgent: String
       }
     ],
+    passwordResetTokenHash: {
+      type: String,
+      select: false
+    },
+    passwordResetExpires: {
+      type: Date,
+      select: false
+    },
     followers: [{
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User'
@@ -100,16 +110,11 @@ const userSchema = new mongoose.Schema(
 );
 
 // Hash password before saving
-userSchema.pre('save', async function(next) {
-  if (!this.isModified('password')) return next();
-  
-  try {
-    const salt = await bcryptjs.genSalt(10);
-    this.password = await bcryptjs.hash(this.password, salt);
-    next();
-  } catch (error) {
-    next(error);
-  }
+userSchema.pre('save', async function() {
+  if (!this.isModified('password')) return;
+
+  const salt = await bcryptjs.genSalt(10);
+  this.password = await bcryptjs.hash(this.password, salt);
 });
 
 // Method to compare passwords
@@ -119,11 +124,10 @@ userSchema.methods.matchPassword = async function(enteredPassword) {
 
 // Method to get public profile
 userSchema.methods.getPublicProfile = function() {
-    return {
-      _id: this._id,
-      name: this.name,
-      email: this.email,
-      bio: this.bio,
+  return {
+    _id: this._id,
+    name: this.name,
+    bio: this.bio,
     avatar: this.avatar,
     initials: this.initials,
     avatarColor: this.avatarColor,
@@ -132,6 +136,15 @@ userSchema.methods.getPublicProfile = function() {
     followersCount: this.followers.length,
     followingCount: this.following.length,
     createdAt: this.createdAt
+  };
+};
+
+userSchema.methods.getPrivateProfile = function() {
+  return {
+    ...this.getPublicProfile(),
+    email: this.email,
+    role: this.role,
+    status: this.status
   };
 };
 
