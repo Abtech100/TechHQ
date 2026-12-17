@@ -49,6 +49,8 @@ Users can create profiles, publish posts, comment, like content, follow contribu
 │   ├── scripts/              Operational scripts
 │   └── server.js             Express application entry point
 ├── docker-compose.yml         Local MongoDB and API stack
+├── docker-compose.production.yml  Production API container
+├── docker.env.example         Production environment template
 ├── vercel.json                Static deployment configuration
 └── README.md
 ```
@@ -163,11 +165,21 @@ Production requires:
 - SMTP configuration for password recovery and notification emails.
 - Monitoring, logging, rate-limit review, and credential rotation.
 
-Docker Compose can start MongoDB and the API together for local environments:
+For local development, Docker Compose can start MongoDB and the API together:
 
 ```bash
 docker compose up --build
 ```
+
+For deployment, use `docker-compose.production.yml`. It runs only the API container and expects a managed MongoDB instance, private R2 storage, and a reverse proxy or hosting platform to provide HTTPS:
+
+```bash
+cp docker.env.example .env.production
+# Replace every placeholder in .env.production.
+docker compose --env-file .env.production -f docker-compose.production.yml up --build -d
+```
+
+The production Compose file binds the API to `127.0.0.1` by default, runs as a non-root user with a read-only filesystem, drops Linux capabilities, rotates container logs, and persists only the local upload fallback volume. Set `API_BIND_ADDRESS=0.0.0.0` only when the deployment platform requires direct container access.
 
 ## License
 

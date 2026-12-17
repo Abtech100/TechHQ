@@ -1,41 +1,33 @@
-# Multi-stage build for Node.js server
-FROM node:22-alpine AS builder
+# Production image for the TechHQ API.
+FROM node:22-alpine AS dependencies
 
 WORKDIR /app
 
-# Copy package files
 COPY package*.json ./
-
-# Install dependencies
 RUN npm ci --omit=dev && npm cache clean --force
 
-# Production stage
-FROM node:22-alpine
+FROM node:22-alpine AS production
 
 WORKDIR /app
 
-# Set environment to production
-ENV NODE_ENV=production
+ENV NODE_ENV=production \
+    PORT=5000
 
-# Copy dependencies from builder
-COPY --from=builder /app/node_modules ./node_modules
-
-# Copy application code
-COPY . .
-
-# Create non-root user for security
 RUN addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001 && \
+    mkdir -p /app/uploads && \
     chown -R nodejs:nodejs /app
+
+COPY --from=dependencies --chown=nodejs:nodejs /app/node_modules ./node_modules
+COPY --chown=nodejs:nodejs . .
 
 USER nodejs
 
-# Expose port
 EXPOSE 5000
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD node -e "require('http').get('http://localhost:5000/api/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD node -e "const http=require('http'); const port=Number(process.env.PORT||5000); const req=http.get({host:'127.0.0.1',port,path:'/api/health/ready'}, res=>{res.resume(); process.exit(res.statusCode===200?0:1)}); req.setTimeout(4000,()=>{req.destroy();process.exit(1)}); req.on('error',()=>process.exit(1));"
 
-# Start server
-CMD ["npm", "start"]
+STOPSIGNAL SIGTERM
+
+CMD ["node", "server.js"]
