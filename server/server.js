@@ -101,9 +101,10 @@ const localOrigins = [
   'http://127.0.0.1:5000',
   'http://127.0.0.1:5500',
 ];
+const configuredOrigins = [...config.allowedOrigins, config.clientUrl].filter(Boolean);
 const allowedOrigins = Array.from(new Set(isProduction
-  ? config.allowedOrigins
-  : [...config.allowedOrigins, ...localOrigins, process.env.CLIENT_URL].filter(Boolean)));
+  ? configuredOrigins
+  : [...configuredOrigins, ...localOrigins].filter(Boolean)));
 const corsOptions = {
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
