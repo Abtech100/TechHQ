@@ -10,7 +10,7 @@ const API_CONFIG = {
     ? process.env.API_URL
     : ((typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname))
       ? 'http://localhost:5000/api'
-      : '/api'),
+      : 'https://techhq.onrender.com/api'),
   
   // API Endpoints
   endpoints: {

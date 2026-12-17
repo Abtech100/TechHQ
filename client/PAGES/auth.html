@@ -265,6 +265,9 @@ async function submitAuthForm(form, submitter, request) {
   if (!form.reportValidity()) return;
   const originalText = submitter.textContent;
   const passwordField = form.querySelector('input[type="password"]');
+  const clearPassword = () => {
+    if (passwordField) passwordField.value = '';
+  };
   submitter.disabled = true;
   submitter.setAttribute('aria-busy', 'true');
   submitter.textContent = 'PLEASE WAIT…';
@@ -273,7 +276,7 @@ async function submitAuthForm(form, submitter, request) {
   try {
     const res = await request();
     if (!res?.data?.token) {
-      passwordField.value = '';
+      clearPassword();
       showError('We could not establish a secure session. Please try again.');
       return;
     }
@@ -281,7 +284,7 @@ async function submitAuthForm(form, submitter, request) {
     localStorage.setItem('techHQ_user', JSON.stringify(res.data.user || {}));
     window.location.replace('TechHQ.html');
   } catch (err) {
-    passwordField.value = '';
+    clearPassword();
     if (form === loginForm && err.status === 401) {
       showError('Invalid email or password.');
     } else if (err.status === 429) {

@@ -369,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const adminTokenKey = 'techHQ_admin_token';
   const adminUserKey  = 'techHQ_admin_user';
   // Set your backend base URL here (or in window.__TECHHQ_API__ before this script runs)
-  const API_BASE = window.__TECHHQ_API__ || window.TechHQConfig?.API_BASE || (/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ? 'http://localhost:5000/api' : '/api');
+  const API_BASE = window.__TECHHQ_API__ || window.TechHQConfig?.API_BASE || (/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ? 'http://localhost:5000/api' : 'https://techhq.onrender.com/api');
 
   const state = {
     posts:[], users:[], comments:[], reports:[],

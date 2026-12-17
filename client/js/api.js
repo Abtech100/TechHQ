@@ -4,7 +4,7 @@
  */
 const DEFAULT_API_BASE = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
   ? 'http://localhost:5000/api'
-  : '/api';
+  : 'https://techhq.onrender.com/api';
 
 class ApiService {
   constructor(baseURL = window.TechHQConfig?.API_BASE || window.API_BASE || DEFAULT_API_BASE) {

@@ -2420,7 +2420,7 @@ function cssUrl(value) {
 }
 
 function apiOrigin() {
-  return (window.TechHQConfig?.API_BASE || window.API_BASE || '/api').replace(/\/api\/?$/, '');
+  return (window.TechHQConfig?.API_BASE || window.API_BASE || 'https://techhq.onrender.com/api').replace(/\/api\/?$/, '');
 }
 
 function resolveMediaUrl(value) {
